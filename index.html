@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STEF_302 — Stefan · Lycéen & Creative Technologist</title>
-<meta name="description" content="Stefan (Stef_302), lycéen & creative technologist. Le numérique comme refuge, l'infini comme terrain de jeu.">
+<title>STEF_302 — Stefan · Lycéen &amp; Creative Technologist</title>
+<meta name="description" content="Stefan (Stef_302), lycéen &amp; creative technologist. Le numérique comme refuge, l'infini comme terrain de jeu.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' fill='%23050505'/%3E%3Cpath fill='%23ecfa05' d='M482,454l98,-219h311l-116,123h-90l-22,42h170l-0,4-385,284h-4l-0,-5 143,-228-0,-2-105,-0zM322,62h586l-124,125h-397l-19,47h167l-112,259h97l-22,40h-396l121,-125h152l18,-49h-117l-76,-90-0,-9 51,-134 71,-65z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,10 +34,13 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.svg-defs{position:absolute}
+.text-ink{color:var(--ink)}
 
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.75}
 .grain{position:fixed;inset:-100px;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='0.7'/></svg>")}
 @media (prefers-reduced-motion:no-preference){.grain{animation:grain .9s steps(4) infinite}@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-40px,30px)}50%{transform:translate(30px,-50px)}75%{transform:translate(-30px,-20px)}100%{transform:translate(0,0)}}}
+@media (max-width:860px),(pointer:coarse){.grain{animation:none;opacity:.035}}
 
 #cursor{position:fixed;top:0;left:0;z-index:500;pointer-events:none;mix-blend-mode:difference;display:none}
 .js #cursor{display:block}
@@ -146,9 +149,16 @@ body.revealed #hud{opacity:1;pointer-events:auto}
 #hud nav{display:flex;gap:clamp(.9rem,2vw,1.8rem);font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
 #hud nav a{color:var(--dim);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 #hud nav a:hover{color:var(--ink);border-color:var(--ink)}
+#hud .menu-toggle{display:none;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line2);font:500 10px var(--mono);letter-spacing:.15em;color:var(--ink);text-transform:uppercase}
+#hud .menu-toggle span{font-size:16px;line-height:1}
 #hud .cta{font-family:var(--mono);font-size:11px;letter-spacing:.15em;border:1px solid var(--ink);color:var(--ink);padding:9px 16px;text-transform:uppercase;transition:background .2s,color .2s}
 #hud .cta:hover{background:var(--ink);color:var(--bg)}
-@media (max-width:960px){#hud nav{display:none}}
+@media (max-width:960px){
+  #hud .menu-toggle{display:inline-flex}
+  #hud nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:8px clamp(14px,3vw,32px);background:rgba(5,5,5,.97);border-bottom:1px solid var(--line)}
+  #hud nav.open{display:flex;flex-direction:column;gap:0}
+  #hud nav.open a{padding:12px 0;border-bottom:1px solid var(--line)}
+}
 
 /* STRUCTURE */
 main{position:relative;z-index:2}
@@ -158,6 +168,8 @@ section{padding:clamp(90px,12vw,160px) clamp(18px,5vw,72px);position:relative}
 .sec-no::before{content:"";width:40px;height:1px;background:var(--ink)}
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
+html:not(.js) .rv{opacity:1;transform:none}
+html.motion-ready .rv{transition:none}
 
 /* HERO */
 #hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hud) + 50px);overflow:hidden;position:relative}
@@ -172,6 +184,7 @@ section{padding:clamp(90px,12vw,160px) clamp(18px,5vw,72px);position:relative}
   @keyframes fl1{to{transform:translateY(-4vh) rotate(6deg)}}
   @keyframes fl2{to{transform:translateY(3vh) rotate(-8deg)}}
 }
+@media (max-width:860px),(pointer:coarse){.inf-float{animation:none}}
 .hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--ink);text-transform:uppercase;margin-bottom:1.8rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .hero-eyebrow::before{content:"";width:40px;height:1px;background:var(--ink)}
 .hero-eyebrow .dot{width:8px;height:8px;background:var(--ink);box-shadow:0 0 12px var(--ink)}
@@ -434,6 +447,9 @@ body.revealed .hero-title .line:nth-child(4) > span{transform:none;transition-de
 @media (max-width:760px){#statsWidget{height:680px}.stats-widget-link{justify-content:flex-start}}
 
 /* PROCESS */
+.process-heading{font-family:var(--disp);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.15;text-transform:uppercase;max-width:30ch;margin-bottom:1.5rem}
+.process-heading em{font-family:var(--serif);font-style:italic;color:var(--ink);text-transform:lowercase;font-weight:400}
+.process-intro{color:var(--dim);max-width:60ch}
 .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:3rem}
 @media (max-width:900px){.process-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.process-grid{grid-template-columns:1fr}}
@@ -447,6 +463,7 @@ body.revealed .hero-title .line:nth-child(4) > span{transform:none;transition-de
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 .contact-title{font-family:var(--disp);font-size:clamp(2.8rem,7vw,5.5rem);line-height:.92;text-transform:uppercase}
+.contact-confirm-email{color:var(--ink)}
 .contact-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink);text-transform:lowercase}
 .contact-meta{margin-top:2.5rem;font-family:var(--mono);font-size:12px;color:var(--dim);line-height:2.4}
 .contact-meta b{color:var(--bone);font-weight:500}
@@ -483,6 +500,22 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 .foot-grid a:hover{color:var(--ink);padding-left:6px}
 .foot-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.2rem clamp(18px,5vw,72px);border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--dim)}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  section{padding:72px 16px}
+  #hero{padding-inline:16px}
+  .hero-title{font-size:clamp(2.35rem,11.5vw,4.4rem)}
+  .hero-eyebrow{font-size:9px;letter-spacing:.2em;gap:.65rem}
+  .hero-eyebrow::before{width:24px}
+  #hud{gap:.5rem;padding-inline:12px}
+  #hud .logo{gap:.45rem;font-size:1rem}
+  #hud .logo-mark{width:26px;height:26px}
+  #hud .menu-toggle,#hud .cta{padding:8px 9px;font-size:9px;letter-spacing:.1em}
+  .age-box{padding:14px}
+  .age-box .age-value .int{font-size:30px}
+  .contact-title{font-size:clamp(2.3rem,12vw,4rem)}
+  .stats-widget-frame{margin-top:1.25rem}
+  #statsWidget{height:720px}
+}
 
 #toasts{position:fixed;left:18px;bottom:80px;z-index:260;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .toast{font-family:var(--mono);font-size:11px;letter-spacing:.1em;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 14px;animation:tin .3s ease}
@@ -493,7 +526,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
   .rv,.p-card{opacity:1!important;transform:none!important;transition:none!important}
   .hero-title .line>span{transform:none!important;transition:none!important}
   .marquee-track,.math-track,.foot-track{animation:none!important}
-  .grain{animation:none!important}
+  .grain,.shard,.spark{animation:none!important}
   #intro{display:none!important}
   .inf-float{animation:none!important}
   #rew{display:none!important}
@@ -503,7 +536,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 <body>
 <script>document.documentElement.className+=' js';</script>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true">
   <symbol id="sfmark" viewBox="0 0 1000 1000">
     <g fill="currentColor">
       <path d="M481.901,453.823l98.541,-219.407l311.301,0.042l-116.463,123.181l-89.583,-0.104l-22.406,42.391l170.31,0.254l-0.022,4.474l-385.252,284.307l-4.427,0.051l-0.019,-4.554l143.3,-228.295l-0.024,-2.267l-105.255,-0.073Z"/>
@@ -535,7 +568,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
           <li>Mathématiques</li>
           <li>Bureautique : Word, Excel</li>
         </ul>
-        <h2>Badges & langues</h2>
+        <h2>Badges &amp; langues</h2>
         <div class="cv-badges">
           <span>FR — natif</span><span>RO — courant</span><span>中文 — HSK 2</span>
           <span>HTML/CSS — autodidacte</span><span>Node.js — autodidacte</span><span>Maths — passion</span>
@@ -547,7 +580,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
     </div>
     <div class="cv-foot">CV_stefan_final_v2.pdf — page 1/1</div>
   </div>
-  <button class="skip-intro" id="skipIntro">Passer ▸</button>
+  <button class="skip-intro" id="skipIntro" type="button">Passer ▸</button>
 </div>
 
 <svg id="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -563,7 +596,10 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 
 <header id="hud">
   <a class="logo" href="#hero"><svg class="logo-mark" aria-hidden="true"><use href="#sfmark"/></svg>STEF<em>_302</em></a>
-  <nav>
+  <button class="menu-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Ouvrir la navigation">
+    MENU <span aria-hidden="true">+</span>
+  </button>
+  <nav id="primaryNav" aria-label="Navigation principale">
     <a href="#manifeste">Refuge</a>
     <a href="#expertise">Expertise</a>
     <a href="#badges">Badges</a>
@@ -585,7 +621,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
   <div class="seal" aria-hidden="true">
     <svg class="ring" viewBox="0 0 200 200">
       <defs><path id="cir" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-      <text><textPath href="#cir">STEF_302 • LYCÉEN & CREATIVE TECHNOLOGIST • STEFAN • ∞ • </textPath></text>
+      <text><textPath href="#cir">STEF_302 • LYCÉEN &amp; CREATIVE TECHNOLOGIST • STEFAN • ∞ • </textPath></text>
     </svg>
     <svg class="seal-logo"><use href="#sfmark"/></svg>
   </div>
@@ -597,7 +633,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
     <span class="line"><span class="acid">mon terrain.</span></span>
   </h1>
   <div class="hero-bottom">
-    <p class="hero-lead"><strong>Stefan (Stef_302), lycéen & Creative Technologist.</strong> Timide dans la vraie vie, absolu dans le numérique. J'aime les maths, les concepts qui n'existent pas encore, et le côté <em>soft</em> du monde — là où les créations sont infinies et irréelles. Je montre peu. Ce que je montre est <em>forgé</em>.</p>
+    <p class="hero-lead"><strong>Stefan (Stef_302), lycéen &amp; Creative Technologist.</strong> Timide dans la vraie vie, absolu dans le numérique. J'aime les maths, les concepts qui n'existent pas encore, et le côté <em>soft</em> du monde — là où les créations sont infinies et irréelles. Je montre peu. Ce que je montre est <em>forgé</em>.</p>
     <div class="age-box">
       <div class="age-label"><span>// ÂGE — TEMPS RÉEL · 50 DÉCIMALES</span><b id="ageHz">60 Hz</b></div>
       <div class="age-value">
@@ -605,8 +641,8 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
         <span class="dec" id="ageDec">.<span class="tick">00000000000000000000000000000000000000000000000000</span></span>
       </div>
       <div class="age-formula">
-        <b>f(t)</b> = (t − t₀) ÷ <b>31 556 952 000</b> ms · t₀ gardé privé<br>
-        actualisé à chaque frame
+        f(t) = (t − t₀) ÷ <b>31 556 952 000</b> ms<br>
+        Âge exact · actualisé à chaque frame
       </div>
     </div>
   </div>
@@ -614,7 +650,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marqueeTrack">
-    <span>STEF_302</span><span class="italic">— le numérique comme refuge —</span><span>CRÉATIONS INFINIES</span><span class="italic">— irréelles & forgées —</span><span>BEYOND FLAT SCREENS</span><span class="italic">— pure monolith —</span>
+    <span>STEF_302</span><span class="italic">— le numérique comme refuge —</span><span>CRÉATIONS INFINIES</span><span class="italic">— irréelles &amp; forgées —</span><span>BEYOND FLAT SCREENS</span><span class="italic">— pure monolith —</span>
   </div>
 </div>
 <div class="mathstrip" aria-hidden="true">
@@ -628,7 +664,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
   <p class="sec-no rv"><b>01</b> <span class="sn-t">LE REFUGE</span></p>
   <div class="manifeste-grid">
     <aside class="manifeste-side rv">
-      <div class="big">Le web<br>est <em>plat.</em><br><span style="color:var(--ink)">Mon monde</span><br>est ∞.</div>
+      <div class="big">Le web<br>est <em>plat.</em><br><span class="text-ink">Mon monde</span><br>est ∞.</div>
     </aside>
     <div class="manifeste-main rv">
       <p>Le numérique est mon <strong>refuge</strong>. Un espace où les créations sont infinies, irréelles, sans permission à demander. Côté <em>soft</em>, tout est possible : un fichier, une idée, et un monde entier qui compile.</p>
@@ -645,9 +681,9 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 <section id="expertise">
   <p class="sec-no rv"><b>02</b> <span class="sn-t">CE QUE JE FORGE</span></p>
   <div class="expertise-list">
-    <article class="exp rv"><span class="e-no">01</span><div><h3>Sites & landing spectaculaires</h3><div class="e-desc">Des pages qui arrêtent le scroll. Pensées pour marquer, bâties pour durer. Zéro template, zéro compromis.</div></div><span class="e-tag">BRAND · LANDING</span></article>
-    <article class="exp rv"><span class="e-no">02</span><div><h3>Expériences immersives & concepts ∞</h3><div class="e-desc">Scènes interactives, narrations spatiales, prototypes de concepts qui n'existent pas encore. Le navigateur comme espace.</div></div><span class="e-tag">3D · CONCEPTS</span></article>
-    <article class="exp rv"><span class="e-no">03</span><div><h3>Outils & scripts Node.js</h3><div class="e-desc">Automatisation, petits serveurs, générateurs — des outils forgés pour gagner du temps et résoudre des vrais problèmes.</div></div><span class="e-tag">NODE · OUTILS</span></article>
+    <article class="exp rv"><span class="e-no">01</span><div><h3>Sites &amp; landing spectaculaires</h3><div class="e-desc">Des pages qui arrêtent le scroll. Pensées pour marquer, bâties pour durer. Zéro template, zéro compromis.</div></div><span class="e-tag">BRAND · LANDING</span></article>
+    <article class="exp rv"><span class="e-no">02</span><div><h3>Expériences immersives &amp; concepts ∞</h3><div class="e-desc">Scènes interactives, narrations spatiales, prototypes de concepts qui n'existent pas encore. Le navigateur comme espace.</div></div><span class="e-tag">3D · CONCEPTS</span></article>
+    <article class="exp rv"><span class="e-no">03</span><div><h3>Outils &amp; scripts Node.js</h3><div class="e-desc">Automatisation, petits serveurs, générateurs — des outils forgés pour gagner du temps et résoudre des vrais problèmes.</div></div><span class="e-tag">NODE · OUTILS</span></article>
     <article class="exp rv"><span class="e-no">04</span><div><h3>Direction artistique digitale</h3><div class="e-desc">Identité numérique, typographie radicale, contrastes assumés — une grammaire visuelle complète, pas une décoration.</div></div><span class="e-tag">ART DIRECTION</span></article>
     <article class="exp rv"><span class="e-no">05</span><div><h3>Code compris, pas copié</h3><div class="e-desc">Chaque bogue debuggé et compris avant d'être corrigé. Chaque ligne assumée. C'est lent. C'est pour ça que c'est solide.</div></div><span class="e-tag">RIGUEUR</span></article>
   </div>
@@ -655,7 +691,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 
 <div class="crack" aria-hidden="true"></div>
 <section id="badges">
-  <p class="sec-no rv"><b>03</b> <span class="sn-t">BADGES & LANGUES</span></p>
+  <p class="sec-no rv"><b>03</b> <span class="sn-t">BADGES &amp; LANGUES</span></p>
   <div class="badges">
     <div class="badge rv"><span class="b-code">LANG-01</span><div class="b-sym">中文</div><h4>HSK 2</h4><p>Certification de chinois niveau 2 — apprise par curiosité pure.</p></div>
     <div class="badge rv"><span class="b-code">LANG-02</span><div class="b-sym">RO</div><h4>Română</h4><p>Roumain courant — les racines, la famille, l'autre moitié du cerveau.</p></div>
@@ -678,7 +714,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
       <p>
         Édite le tableau <code>MANIFEST_FILES</code> en haut du script<br>
         avec les noms de tes fichiers <code>.json</code> posés à côté de ce HTML.<br><br>
-        <b style="color:var(--ink)">OU</b> crée un dossier <code>manifests/</code> et lance un serveur local<br>(<code>python -m http.server</code>) pour l'auto-découverte complète.
+        <b class="text-ink">OU</b> crée un dossier <code>manifests/</code> et lance un serveur local<br>(<code>python -m http.server</code>) pour l'auto-découverte complète.
       </p>
     </div>
   </div>
@@ -692,7 +728,6 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
   <div class="stats-widget-frame rv">
     <iframe id="statsWidget" src="stef%20stats.html?embed=1" title="Widgets de statistiques GitHub de Stef302" loading="lazy">
       Votre navigateur ne prend pas en charge les cadres intégrés.
-      <a href="stef%20stats.html">Ouvrir le tableau de bord GitHub complet</a>.
     </iframe>
   </div>
   <p class="stats-widget-link rv"><a class="btn" href="stef%20stats.html">Ouvrir la veille complète ↗</a></p>
@@ -701,10 +736,10 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 <div class="crack" aria-hidden="true"></div>
 <section id="process">
   <p class="sec-no rv"><b>06</b> <span class="sn-t">COMMENT JE FORGE</span></p>
-  <div style="font-family:var(--disp);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.15;text-transform:uppercase;max-width:30ch;margin-bottom:1.5rem" class="rv">
-    Un process <em style="font-family:var(--serif);font-style:italic;color:var(--ink);text-transform:lowercase;font-weight:400">honnête</em>, de l'idée à la mise en ligne.
+  <div class="process-heading rv">
+    Un process <em>honnête</em>, de l'idée à la mise en ligne.
   </div>
-  <p class="rv" style="color:var(--dim);max-width:60ch">Quatre phases, zéro boîte noire. Et une règle absolue : aucun code que je ne saurais expliquer.</p>
+  <p class="rv process-intro">Quatre phases, zéro boîte noire. Et une règle absolue : aucun code que je ne saurais expliquer.</p>
   <div class="process-grid">
     <div class="proc rv"><div class="p-no">01</div><h4>Écoute</h4><p>Objectifs, contraintes, envies. Je pose les questions qui fâchent — timidité comprise, par écrit si besoin.</p></div>
     <div class="proc rv"><div class="p-no">02</div><h4>Concept</h4><p>Direction artistique, wireframes, prototypes. Validation avant la première ligne de code.</p></div>
@@ -729,7 +764,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
     </div>
     <div class="rv">
       <form id="trForm" novalidate>
-        <div class="field"><label for="f-nom">Nom <b>*</b></label><input id="f-nom" name="nom" required autocomplete="name"></div>
+        <div class="field"><label for="f-nom">Nom <b>*</b></label><input id="f-nom" name="nom" type="text" required autocomplete="name"></div>
         <div class="field"><label for="f-mail">Email <b>*</b></label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
         <div class="field"><label for="f-type">Type de projet</label>
           <select id="f-type" name="type">
@@ -742,7 +777,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
       </form>
       <div class="tr-sent" id="trSent" hidden>
         <h3>✅ Transmission envoyée</h3>
-        <p>Votre message a été envoyé directement à <b style="color:var(--ink)">stefansachel@gmail.com</b> via FormSubmit. Je reviens vers vous sous 48h.</p>
+        <p>Votre message a été envoyé directement à <b class="contact-confirm-email">stefansachel@gmail.com</b> via FormSubmit. Je reviens vers vous sous 48h.</p>
         <div class="actions">
           <button class="btn ghosted" id="trAgain" type="button">ENVOYER UN AUTRE MESSAGE</button>
           <a class="btn" href="#" data-mail>✉ MAILTO DIRECT (SECOURS)</a>
@@ -760,12 +795,12 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
     </div>
   </div>
   <div class="foot-grid">
-    <div><h5>// LE REFUGE</h5><p>Lycéen & creative technologist.<br>Le numérique comme refuge, l'infini comme terrain.<br>Je montre peu. Je forge beaucoup.</p></div>
+    <div><h5>// LE REFUGE</h5><p>Lycéen &amp; creative technologist.<br>Le numérique comme refuge, l'infini comme terrain.<br>Je montre peu. Je forge beaucoup.</p></div>
     <div><h5>// NAVIGATION</h5><a href="#manifeste">Refuge</a><a href="#expertise">Expertise</a><a href="#badges">Badges</a><a href="#archive">Projets</a><a href="#github-stats">Stats GitHub</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
     <div><h5>// AILLEURS</h5><a href="#" data-mail="text">…</a><a href="#hero">Haut de page ↑</a></div>
   </div>
   <div class="foot-base">
-    <span>© 2026 STEF_302 (STEFAN) — LYCÉEN & CREATIVE TECHNOLOGIST</span>
+    <span>© 2026 STEF_302 (STEFAN) — LYCÉEN &amp; CREATIVE TECHNOLOGIST</span>
     <span>BUILD 5.6 · VINYLE · 1 FILE</span>
   </div>
 </footer>
@@ -786,18 +821,51 @@ const MANIFEST_FILES = [
   'projet-3.json',
   'projets-batch.json',
 ];
-/* 🔒 PRIVÉ — jamais affiché à l'écran */
-const BIRTH_DATE = new Date('2011-01-28T15:30:00');
+const BIRTH_DATE = new Date('2011-01-28T15:26:00');
+const BIRTH_MS = BIRTH_DATE.getTime();
+const MS_PER_YEAR = 365.2425 * 24 * 60 * 60 * 1000;
+let rewUntil = 0;
+const REW_SPAN = 1400;
 /* ============================================ */
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STACK_MOTION = matchMedia('(min-width: 861px) and (pointer: fine)');
 const MOBILE_RENDER = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+let motionAnimate = null;
+function loadMotion(){
+  if(RM) return;
+  import('https://cdn.jsdelivr.net/npm/motion@15.0.3/mini/+esm')
+    .then(({animate})=>{
+      motionAnimate=animate;
+      document.documentElement.classList.add('motion-ready');
+    })
+    .catch(error=>console.warn('Motion.dev indisponible : les animations CSS restent actives.',error));
+}
+if(!RM){
+  if('requestIdleCallback' in window) requestIdleCallback(loadMotion,{timeout:2500});
+  else setTimeout(loadMotion,900);
+}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const rnd = (a,b) => a + Math.random()*(b-a);
+
+const navToggle = $('#navToggle');
+const primaryNav = $('#primaryNav');
+function setNavOpen(open){
+  primaryNav.classList.toggle('open',open);
+  navToggle.setAttribute('aria-expanded',String(open));
+  navToggle.setAttribute('aria-label',open?'Fermer la navigation':'Ouvrir la navigation');
+  navToggle.querySelector('span').textContent=open?'−':'+';
+}
+navToggle.addEventListener('click',()=>setNavOpen(navToggle.getAttribute('aria-expanded')!=='true'));
+primaryNav.addEventListener('click',e=>{if(e.target.closest('a'))setNavOpen(false);});
+document.addEventListener('click',e=>{
+  if(navToggle.getAttribute('aria-expanded')==='true'&&!e.target.closest('#hud'))setNavOpen(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setNavOpen(false);});
+matchMedia('(min-width: 961px)').addEventListener('change',()=>setNavOpen(false));
 
 $$('[data-mail]').forEach(a=>{
   a.href = 'mailto:'+CONTACT_EMAIL;
@@ -811,10 +879,7 @@ function toast(msg, err){
   setTimeout(()=>{t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(()=>t.remove(),420);},3200);
 }
 
-/* ÂGE LIVE 50 DÉCIMALES */
-const BIRTH_MS = BIRTH_DATE.getTime();
-const MS_PER_YEAR = 365.2425 * 24 * 60 * 60 * 1000;
-let rewUntil = 0; const REW_SPAN = 1400;
+/* Âge exact mis à jour en temps réel. */
 function updateAge(){
   let years = (Date.now() - BIRTH_MS) / MS_PER_YEAR;
   const now = performance.now();
@@ -824,50 +889,56 @@ function updateAge(){
   $('#ageInt').textContent = int;
   $('#ageDec').innerHTML = '.<span class="tick">'+dec+'</span>';
 }
-updateAge(); setInterval(updateAge, 16);
+updateAge(); setInterval(updateAge, RM ? 1000 : 16);
 
 /* CURSOR + ÉTINCELLES */
 const cursor = $('#cursor');
 const sparks = [];
+let cursorRaf=0,sparkRaf=0,sparkLast=0;
+function sparkLoop(now){
+  const dt=Math.min((now-sparkLast)/1000,.1);
+  sparkLast=now;
+  for(let i=sparks.length-1;i>=0;i--){
+    const s=sparks[i];
+    s.life+=dt; s.x+=s.vx*dt; s.y+=s.vy*dt; s.vy+=240*dt;
+    const f=clamp(1-s.life/.6,0,1);
+    s.el.style.opacity=f;
+    s.el.style.transform=`translate(${s.x-s.ox}px,${s.y-s.oy}px)`;
+    if(f<=0){s.el.remove();sparks.splice(i,1);}
+  }
+  if(sparks.length)sparkRaf=requestAnimationFrame(sparkLoop);
+  else sparkRaf=0;
+}
 if(matchMedia('(pointer:fine)').matches && !RM){
   document.body.classList.add('has-cursor');
   let tx=innerWidth/2, ty=innerHeight/2, cx=tx, cy=ty;
   let lm_x=0, lm_y=0, lm_t=0;
+  function cursorLoop(){
+    cursorRaf=0;
+    if(document.hidden||document.body.classList.contains('rew-cursor-off'))return;
+    cx+=(tx-cx)*.22; cy+=(ty-cy)*.22;
+    cursor.style.transform=`translate(${cx}px,${cy}px)`;
+    if(Math.abs(tx-cx)+Math.abs(ty-cy)>.1)cursorRaf=requestAnimationFrame(cursorLoop);
+  }
   addEventListener('mousemove', e=>{
     tx=e.clientX; ty=e.clientY;
     const now=performance.now(), dt=Math.max(now-lm_t,1);
     const sp=Math.hypot(e.clientX-lm_x, e.clientY-lm_y)/dt;
-    if(sp>1.1 && Math.random()<.45 && sparks.length<36 && !document.body.classList.contains('rew-cursor-off')){
+    if(sp>1.1 && Math.random()<.45 && sparks.length<24 && !document.body.classList.contains('rew-cursor-off')){
       const el=document.createElement('div'); el.className='spark';
       el.style.left=e.clientX+'px'; el.style.top=e.clientY+'px';
       document.body.appendChild(el);
       sparks.push({el, ox:e.clientX, oy:e.clientY, x:e.clientX, y:e.clientY, vx:rnd(-70,70), vy:rnd(-70,70), life:0});
+      if(!sparkRaf){sparkLast=now;sparkRaf=requestAnimationFrame(sparkLoop);}
     }
     lm_x=e.clientX; lm_y=e.clientY; lm_t=now;
+    if(!cursorRaf)cursorRaf=requestAnimationFrame(cursorLoop);
   }, {passive:true});
-  (function loop(){
-    if(!document.body.classList.contains('rew-cursor-off')){
-      cx+=(tx-cx)*.22; cy+=(ty-cy)*.22;
-      cursor.style.transform=`translate(${cx}px,${cy}px)`;
-    }
-    requestAnimationFrame(loop);
-  })();
   $$('a,button,input,textarea,select,.exp,.proc,.badge').forEach(el=>{
     el.addEventListener('mouseenter',()=>cursor.classList.add('hot'));
     el.addEventListener('mouseleave',()=>cursor.classList.remove('hot'));
   });
 }
-(function sparkLoop(){
-  for(let i=sparks.length-1;i>=0;i--){
-    const s=sparks[i];
-    s.life+=.016; s.x+=s.vx*.016; s.y+=s.vy*.016; s.vy+=240*.016;
-    const f=clamp(1-s.life/.6,0,1);
-    s.el.style.opacity=f;
-    s.el.style.transform=`translate(${s.x-s.ox}px,${s.y-s.oy}px)`;
-    if(f<=0){ s.el.remove(); sparks.splice(i,1); }
-  }
-  requestAnimationFrame(sparkLoop);
-})();
 
 /* SONS */
 function boom(){
@@ -911,7 +982,7 @@ let phase = 0, timers = [], detonated = false, mode = 'cv';
 const later = (fn,ms) => timers.push(setTimeout(fn,ms));
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
-const COLS=7, ROWS=5;
+const COLS=MOBILE_RENDER?4:7, ROWS=MOBILE_RENDER?3:5;
 let pts=[], midH=[], midV=[];
 function buildGrid(){
   const vw=innerWidth, vh=innerHeight;
@@ -998,7 +1069,7 @@ function detonate(){
   const ck=$('#cracks'); if(ck) ck.remove();
 
   const debris=[];
-  for(let i=0;i<56;i++){
+  for(let i=0;i<(MOBILE_RENDER?24:56);i++){
     const el=document.createElement('div');
     el.className='debris';
     const s=rnd(5,16);
@@ -1142,7 +1213,10 @@ function scramble(el){
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting) return;
-  e.target.classList.add('in');
+  if(motionAnimate&&e.target.classList.contains('rv')&&!RM){
+    motionAnimate(e.target,{opacity:[0,1],transform:['translateY(30px)','translateY(0px)']},{duration:.7,ease:[.2,.8,.2,1]});
+    e.target.classList.add('in');
+  }else e.target.classList.add('in');
   const t=e.target.querySelector('.sn-t');
   if(t && !t.dataset.done){ t.dataset.done=1; scramble(t); }
   io.unobserve(e.target);
@@ -1192,24 +1266,45 @@ gl_FragColor=vec4(col,1.);}`;
     const loc=gl.getAttribLocation(p,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     uT=gl.getUniformLocation(p,'u_time'); uR=gl.getUniformLocation(p,'u_res');
     uM=gl.getUniformLocation(p,'u_mouse'); uK=gl.getUniformLocation(p,'u_kick');
-    function resize(){const d=Math.min(devicePixelRatio||1,MOBILE_RENDER ? 0.75 : 1.5);canvas.width=innerWidth*d;canvas.height=innerHeight*d;gl.viewport(0,0,canvas.width,canvas.height);}
-    resize(); addEventListener('resize',resize);
-    addEventListener('mousemove',e=>{mouse.tx=(e.clientX-innerWidth/2)/innerHeight;mouse.ty=(innerHeight/2-e.clientY)/innerHeight;},{passive:true});
-    let fr=0, lf=performance.now(), lastRender=0;
-    (function loop(now){
-      if(!document.hidden && (!MOBILE_RENDER || now-lastRender>=1000/30)){
-        mouse.x+=(mouse.tx-mouse.x)*.06; mouse.y+=(mouse.ty-mouse.y)*.06; kick*=.95;
-        gl.uniform2f(uR,canvas.width,canvas.height);
-        gl.uniform1f(uT,(now-startTime)/1000);
-        gl.uniform2f(uM,mouse.x,mouse.y);
-        gl.uniform1f(uK,kick);
-        gl.drawArrays(gl.TRIANGLES,0,3);
-        lastRender=now;
-        fr++;
+    let renderFrame=null, renderRaf=0, fr=0, lastMetric=performance.now(), lastRender=0;
+    function resize(){
+      const d=Math.min(devicePixelRatio||1,MOBILE_RENDER?0.65:1.25);
+      canvas.width=Math.max(1,Math.floor(innerWidth*d));canvas.height=Math.max(1,Math.floor(innerHeight*d));
+      gl.viewport(0,0,canvas.width,canvas.height);
+      if(RM&&renderFrame)renderFrame(performance.now());
+    }
+    resize(); addEventListener('resize',resize,{passive:true});
+    if(!MOBILE_RENDER)addEventListener('mousemove',e=>{
+      mouse.tx=(e.clientX-innerWidth/2)/innerHeight;
+      mouse.ty=(innerHeight/2-e.clientY)/innerHeight;
+    },{passive:true});
+    renderFrame=now=>{
+      if(!RM){mouse.x+=(mouse.tx-mouse.x)*.06;mouse.y+=(mouse.ty-mouse.y)*.06;kick*=.95;}
+      gl.uniform2f(uR,canvas.width,canvas.height);
+      gl.uniform1f(uT,(now-startTime)/1000);
+      gl.uniform2f(uM,mouse.x,mouse.y);
+      gl.uniform1f(uK,kick);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    };
+    function loop(now){
+      if(document.hidden){renderRaf=0;return;}
+      if(now-lastRender>=1000/(MOBILE_RENDER?30:45)){
+        renderFrame(now);lastRender=now;fr++;
       }
-      if(now-lf>500){ const hz=$('#ageHz'); if(hz) hz.textContent=Math.round(fr*1000/(now-lf))+' Hz'; fr=0; lf=now; }
-      requestAnimationFrame(loop);
-    })(performance.now());
+      if(now-lastMetric>=1000){
+        const hz=$('#ageHz');if(hz)hz.textContent=Math.round(fr*1000/(now-lastMetric))+' Hz';
+        fr=0;lastMetric=now;
+      }
+      renderRaf=requestAnimationFrame(loop);
+    }
+    function startRender(){if(!RM&&!document.hidden&&!renderRaf)renderRaf=requestAnimationFrame(loop);}
+    function stopRender(){if(renderRaf)cancelAnimationFrame(renderRaf);renderRaf=0;}
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden)stopRender();
+      else if(RM)renderFrame(performance.now());
+      else startRender();
+    });
+    if(RM)renderFrame(performance.now());else startRender();
   }catch(e){ gl=null; }
 }
 
@@ -1247,9 +1342,20 @@ function updateStack(){
     }
   }
 }
+let stackUpdateRaf=0;
+let stackVisible=false;
+function scheduleStackUpdate(){
+  if(!stackVisible||stackUpdateRaf)return;
+  stackUpdateRaf=requestAnimationFrame(()=>{stackUpdateRaf=0;updateStack();});
+}
 let stackMotionEnabled=STACK_MOTION.matches && !RM;
-addEventListener('scroll',updateStack,{passive:true});
-addEventListener('resize',updateStack,{passive:true});
+const stackObserver=new IntersectionObserver(entries=>{
+  stackVisible=entries[0].isIntersecting;
+  if(stackVisible)scheduleStackUpdate();
+},{rootMargin:'120px 0px'});
+stackObserver.observe($('#stack'));
+addEventListener('scroll',scheduleStackUpdate,{passive:true});
+addEventListener('resize',scheduleStackUpdate,{passive:true});
 
 /* JSON MANIFESTS */
 function slug(s){return (s||'project').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32)||'project';}
@@ -1257,7 +1363,7 @@ function escA(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 function buildCard(p,idx){
   const art=document.createElement('article');
   art.className='p-card'; art.style.setProperty('--i',idx%6);
-  const img=p.img&&/^https?:/i.test(p.img)?p.img:`https://picsum.photos/seed/${slug(p.title)}/1000/720`;
+  const img=p.img&&/^https?:/i.test(p.img)?escA(p.img):`https://picsum.photos/seed/${slug(p.title)}/1000/720`;
   const tags=(p.tags||[]).slice(0,4).map(t=>`<span class="chip">${escA(t)}</span>`).join('');
   const metrics=(p.metrics||[]).map(m=>`<span class="chip"><b>${escA(m.value)}</b> ${escA(m.label)}</span>`).join('');
   const foot=(p.link&&/^https?:/i.test(p.link))

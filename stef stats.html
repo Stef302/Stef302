@@ -4,16 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SF PULSE ⚡ Veille GitHub — Stef302</title>
-<meta name="description" content="Tableau de bord de veille GitHub pour Stef302 : commits, versions, statistiques et graphiques du dernier projet modifié. Thème jaune fluo & noir inspiré de Team Vitality.">
+<meta name="description" content="Tableau de bord de veille GitHub pour Stef302 : commits, versions, statistiques et graphiques du dernier projet modifié. Thème jaune fluo &amp; noir inspiré de Team Vitality.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' fill='%23070803'/%3E%3Cpath d='M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z' fill='%23EDFF00'/%3E%3Cpath d='M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z' fill='%23EDFF00'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/anton@latest/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow@latest/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow@latest/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow@latest/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow-condensed@latest/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow-condensed@latest/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/jetbrains-mono@latest/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/jetbrains-mono@latest/700.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --volt:#EDFF00;--volt-hot:#FBFF4D;--volt-deep:#B8CC00;
@@ -51,6 +46,7 @@ button{font-family:inherit}
 @keyframes drift1{from{transform:translate(0,0) rotate(0)}to{transform:translate(46px,-60px) rotate(7deg)}}
 @keyframes drift2{from{transform:translate(0,0) rotate(0)}to{transform:translate(-52px,48px) rotate(-6deg)}}
 #grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+@media (max-width:900px),(pointer:coarse){.shard,#grain{animation:none}.shard{opacity:.28}#grain{opacity:.025}}
 #siteHeader{position:fixed;top:0;left:0;right:0;z-index:50;min-height:var(--hh);display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:0 clamp(14px,3vw,32px);background:rgba(7,8,3,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);height:var(--hh)}
 .brand svg{width:32px;height:32px;filter:drop-shadow(0 0 8px rgba(237,255,0,.45))}
@@ -86,14 +82,10 @@ button{font-family:inherit}
 #settingsPop::before{content:'';position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--volt);border-left:2px solid var(--volt)}
 #settingsPop h3{font:400 17px var(--disp);color:var(--volt);transform:skewX(-6deg);margin-bottom:14px}
 #settingsPop label{display:block;font:700 11px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
-#settingsPop select,#settingsPop input[type=password]{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--txt);padding:9px 11px;font:500 13px var(--body)}
-#settingsPop select:focus,#settingsPop input:focus{border-color:var(--volt);outline:none}
+#settingsPop select{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--txt);padding:9px 11px;font:500 13px var(--body)}
+#settingsPop select:focus{border-color:var(--volt);outline:none}
 .ckrow{display:flex!important;align-items:center;gap:9px;cursor:pointer;text-transform:none!important;letter-spacing:.04em!important;font:600 13px var(--body)!important;color:var(--txt)!important}
 .ckrow input{accent-color:var(--volt);width:16px;height:16px}
-.tokrow{display:flex;gap:8px}
-.tokrow input{flex:1;font-family:var(--mono);font-size:12px}
-.hint{font-size:11.5px;color:var(--dim);margin-top:7px}
-.hint button{background:none;border:none;color:var(--info);cursor:pointer;font-size:11.5px;text-decoration:underline;padding:0}
 .rateinfo{font:600 12px var(--mono);color:var(--volt-deep);background:var(--inset);border:1px dashed var(--line);padding:9px 11px;margin:14px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;transform:skewX(-10deg);background:var(--volt);color:var(--ink);border:1px solid var(--volt);padding:11px 20px;font:700 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s var(--ease);text-decoration:none}
 .btn:hover{background:var(--volt-hot);transform:skewX(-10deg) translateY(-2px);box-shadow:0 0 24px rgba(237,255,0,.4)}
@@ -120,11 +112,13 @@ section[id]{scroll-margin-top:calc(var(--hh) + 18px)}
 .nb-in p{flex:1;min-width:220px;font:500 13.5px var(--body);color:var(--txt)}
 .nb-btns{display:flex;gap:8px;align-items:center}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
+.rv.d05{--d:.05s}.rv.d06{--d:.06s}.rv.d08{--d:.08s}.rv.d10{--d:.1s}.rv.d12{--d:.12s}.rv.d16{--d:.16s}.rv.d20{--d:.2s}
 .rv.in{opacity:1;transform:none}
+html:not(.js) .rv{opacity:1;transform:none}
+html.motion-ready .rv{transition:none}
 .hero{display:grid;grid-template-columns:320px 1fr;border:1px solid var(--line);background:#050602;position:relative;overflow:hidden}
-.hero-lines{position:relative;min-height:400px;animation:fadeIn 1s both .05s}
-.hero-lines svg{position:absolute;inset:0;width:100%;height:100%}
-.hero-slab{position:relative;margin-left:-64px;clip-path:polygon(64px 0,100% 0,100% 100%,0 100%);background:linear-gradient(100deg,#F7FF33 0%,#EAF700 48%,#C6D600 100%);padding:30px 36px 26px 104px;color:var(--ink);overflow:hidden;animation:slabIn .85s var(--ease) both .12s}
+.hero-lines{position:relative;min-height:400px;background:#EAFF00 url("eclairs-bandes.svg") left center/auto 100% no-repeat;animation:fadeIn 1s both .05s}
+.hero-slab{position:relative;margin-left:-64px;clip-path:polygon(64px 0,100% 0,100% 100%,0 100%);background:linear-gradient(100deg,#EAFF00 0%,#EAF700 48%,#C6D600 100%);padding:30px 36px 26px 104px;color:var(--ink);overflow:hidden;animation:slabIn .85s var(--ease) both .12s}
 @keyframes slabIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes nameIn{from{opacity:0;transform:skewX(-6deg) translateX(-34px)}to{opacity:1;transform:skewX(-6deg)}}
@@ -172,8 +166,9 @@ a.hm0:hover{color:var(--ink);text-decoration:underline}
 .kdelta.eq{color:var(--dim);border-color:var(--line)}
 .kspark{position:absolute;right:8px;bottom:8px;opacity:.9}
 /* structure */
-.cols{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:10px;min-width:0}
 .col-r{display:grid;gap:22px;min-width:0}
+.panel,.hero-slab{min-width:0}
 .sec-head{position:relative;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 12px}
 .sec-head h2{font:400 clamp(24px,3vw,34px) var(--disp);text-transform:uppercase;transform:skewX(-6deg)}
 .sec-head h2 .slash{color:var(--volt);margin-right:6px}
@@ -189,7 +184,7 @@ a.hm0:hover{color:var(--ink);text-decoration:underline}
 .ph .sp{flex:1}
 .pnote{font:500 11px var(--body);color:var(--dim);margin-top:9px}
 .newbtn{display:inline-flex;align-items:center;gap:6px;background:var(--volt);color:var(--ink);border:none;font:800 11px var(--cond);letter-spacing:.1em;padding:7px 11px;cursor:pointer;transform:skewX(-10deg);animation:glowPulse 2s infinite}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 6px rgba(237,255,0,.4)}50%{box-shadow:0 0 22px rgba(237,255,0,.8)}}
+@keyframes glowPulse{0%,100%{transform:skewX(-10deg) scale(1)}50%{transform:skewX(-10deg) scale(1.035)}}
 .ctools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .sel-wrap select,.stats-ctl select{appearance:none;-webkit-appearance:none;background:var(--inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23EDFF00' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);color:var(--txt);font:600 13px var(--cond);letter-spacing:.05em;padding:9px 34px 9px 12px;cursor:pointer;max-width:230px}
 .sel-wrap select:focus,.stats-ctl select:focus{border-color:var(--volt);outline:none}
@@ -326,6 +321,11 @@ a.hm0:hover{color:var(--ink);text-decoration:underline}
 .hm-f{width:13px;height:13px;visibility:hidden}
 .hm-foot{display:flex;align-items:center;gap:8px;justify-content:flex-end;font:600 10px var(--cond);color:var(--dim);margin-top:8px;letter-spacing:.08em;text-transform:uppercase}
 .hm-foot i{width:11px;height:11px;display:inline-block}
+.hm-foot i:nth-of-type(1){background:#14170A;outline:1px solid #1E2210}
+.hm-foot i:nth-of-type(2){background:rgba(237,255,0,.28)}
+.hm-foot i:nth-of-type(3){background:rgba(237,255,0,.5)}
+.hm-foot i:nth-of-type(4){background:rgba(237,255,0,.75)}
+.hm-foot i:nth-of-type(5){background:var(--volt)}
 .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
 .rec{background:var(--inset);border:1px solid var(--line);padding:8px 10px;transition:.2s}
 .rec:hover{border-color:var(--line-v)}
@@ -354,13 +354,17 @@ a.hm0:hover{color:var(--ink);text-decoration:underline}
 .cmp-name{font:600 12px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
 .cmp-name i{width:8px;height:8px;border-radius:50%;flex:none}
 .cmp-track{height:12px;background:var(--inset);border:1px solid var(--line);position:relative;overflow:hidden}
-.cmp-bar{position:absolute;inset:0 auto 0 0;width:0;transition:width .7s var(--ease)}
+.cmp-bar{position:absolute;inset:0 auto 0 0;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 .cmp-val{font:700 11px var(--cond);color:var(--mut);text-align:right;white-space:nowrap}
 #chartTip{position:fixed;z-index:96;pointer-events:none;background:#0C0E05;border:1px solid var(--volt);color:var(--txt);font:600 12px var(--cond);letter-spacing:.04em;padding:7px 10px;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 14px rgba(237,255,0,.15);opacity:0;transition:opacity .12s;white-space:pre-line}
 #chartTip.show{opacity:1}
 #chartTip b{color:var(--volt)}
 .cum-leg{display:flex;gap:14px;flex-wrap:wrap;font:600 11px var(--cond);letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin-top:6px}
 .cum-leg i{width:14px;height:3px;display:inline-block;vertical-align:3px;margin-right:5px}
+.cum-leg .key-volt{background:var(--volt)}
+.cum-leg .key-info{background:var(--info)}
+#rangeTabs{margin:0}
+.noscript-warning{position:fixed;inset:auto 12px 12px;z-index:200;background:#EDFF00;color:#0A0B04;padding:14px;font-weight:700}
 footer{position:relative;z-index:1;background:#0A0C04;border-top:1px solid var(--line);padding:36px clamp(14px,3vw,36px) 22px;margin-top:26px}
 .fgrid{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:28px}
 .fbrand{display:flex;gap:12px;align-items:flex-start}
@@ -393,7 +397,7 @@ kbd{font:700 11px var(--mono);border:1px solid var(--line);background:var(--inse
  .nav{order:3;flex:1 0 100%;overflow-x:auto;margin:0;border-top:1px solid var(--line);padding:4px 0 6px;scrollbar-width:none}
  .nav::-webkit-scrollbar{display:none}
  .hero{grid-template-columns:1fr}
- .hero-lines{min-height:120px;height:120px}
+ .hero-lines{min-height:120px;height:120px;background-position:center;background-size:cover}
  .hero-slab{margin-left:0;margin-top:-34px;clip-path:polygon(0 34px,100% 0,100% 100%,0 100%);padding:52px 18px 22px}
  .cut-top,.cut-bot{display:none}
  .hero-wm{width:200px;height:200px;right:-40px;bottom:-30px}
@@ -404,14 +408,27 @@ kbd{font:700 11px var(--mono);border:1px solid var(--line);background:var(--inse
  .status span{display:none}.status{padding:7px 8px}.livechip{padding:7px 8px}
  .kpis{grid-template-columns:repeat(2,1fr)}
  .hero-stats{gap:12px 20px}.hstat b{font-size:21px}
+ main{padding-inline:10px}
+ .hero-slab{padding-inline:14px}
+ .panel{padding:13px 12px}
+ .search-wrap{min-width:100%}
+ .stats-ctl{gap:7px}
+ .stats-ctl select{max-width:100%;flex:1}
+ .stats-ctl .cov{width:100%}
+ .commit{grid-template-columns:30px minmax(0,1fr);gap:8px;padding-inline:5px}
+ .cavatar{width:30px;height:30px}
+ .cmeta{gap:6px}
+ .sha{font-size:9px}
+ .idx-bg{font-size:64px;top:-16px}
  #toastHost{right:12px;left:12px;max-width:none}
  .asset{grid-template-columns:1fr auto auto}.asset .ad{display:none}
  .rec-grid{grid-template-columns:1fr}
- .cmp-row{grid-template-columns:92px 1fr 64px}
+ .cmp-row{grid-template-columns:minmax(76px,92px) minmax(30px,1fr) 64px;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
- .ticker-track{animation:none}
+ .shard,.ticker-track,.newbtn,.isnew .cnode,.sk,.status.s-ok .dot,.pulse::after{animation:none!important}
+ .rv,.hero-lines,.hero-slab,.hero-name,.commit,.kpi,.repo,.toast{transition:none!important}
+ .hm-c,.cmp-bar,.btn,.tab,.ibtn,.livechip{transition:none!important}
  html{scroll-behavior:auto}
 }
 html.stats-embed body{min-height:0}
@@ -438,7 +455,11 @@ html.stats-embed .kpi .ks{white-space:normal}
  html.stats-embed .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
-<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("stats-embed");</script>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+document.documentElement.classList.add("js");
+if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("stats-embed");
+</script>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"></div>
@@ -456,16 +477,16 @@ html.stats-embed .kpi .ks{white-space:normal}
   </nav>
   <div class="hctl">
     <div id="statusChip" class="status s-warn" title="État de la synchronisation"><i class="dot"></i><span id="statusTxt">SYNC</span></div>
-    <button id="liveChip" class="livechip" data-action="toggle-live" title="Veille automatique on/off"><span id="liveTxt">LIVE · 90s</span></button>
-    <button id="btnRefresh" class="ibtn refresh" data-action="refresh" aria-label="Rafraîchir (R)" title="Rafraîchir (R)">
+    <button id="liveChip" class="livechip" type="button" data-action="toggle-live" title="Veille automatique on/off"><span id="liveTxt">LIVE · 90s</span></button>
+    <button id="btnRefresh" class="ibtn refresh" type="button" data-action="refresh" aria-label="Rafraîchir (R)" title="Rafraîchir (R)">
       <svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle class="rbg" cx="16" cy="16" r="13"/><circle id="ringFg" class="rfg" cx="16" cy="16" r="13" stroke-dasharray="81.68" stroke-dashoffset="0" transform="rotate(-90 16 16)"/></svg>
       <svg class="ic ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
     </button>
-    <button id="btnSound" class="ibtn" data-action="toggle-sound" aria-label="Son (M)" aria-pressed="true" title="Son (M)">
+    <button id="btnSound" class="ibtn" type="button" data-action="toggle-sound" aria-label="Son (M)" aria-pressed="true" title="Son (M)">
       <svg id="icoSoundOn" class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
       <svg id="icoSoundOff" class="ic hide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg>
     </button>
-    <button id="btnSettings" class="ibtn" data-action="open-settings" aria-label="Réglages" title="Réglages">
+    <button id="btnSettings" class="ibtn" type="button" data-action="open-settings" aria-label="Réglages" title="Réglages">
       <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7m-10 10-2.1 2.1"/></svg>
     </button>
   </div>
@@ -474,11 +495,8 @@ html.stats-embed .kpi .ks{white-space:normal}
     <label for="intervalSelect">Intervalle d'actualisation</label>
     <select id="intervalSelect"><option value="30">30 secondes</option><option value="60">60 secondes</option><option value="90" selected>90 secondes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select>
     <label class="ckrow"><input type="checkbox" id="notifyToggle"> Notifications bureau (nouveaux commits)</label>
-    <label for="tokenInput">Jeton GitHub (optionnel)</label>
-    <div class="tokrow"><input id="tokenInput" type="password" placeholder="ghp_… → 5 000 req/h" autocomplete="off"><button class="btn tiny" data-action="save-token">OK</button></div>
-    <p class="hint">Stocké uniquement dans ce navigateur. <button data-action="clear-token">Retirer le jeton</button></p>
     <div id="rateInfo" class="rateinfo">API : —</div>
-    <button class="btn ghost danger full" data-action="clear-cache">Vider le cache local</button>
+    <button class="btn ghost danger full" type="button" data-action="clear-cache">Vider le cache local</button>
   </div>
 </header>
 
@@ -487,16 +505,7 @@ html.stats-embed .kpi .ks{white-space:normal}
 
   <section id="projet" aria-label="Dernier projet modifié">
     <div class="hero">
-      <div class="hero-lines" aria-hidden="true">
-        <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice">
-          <g stroke="#EDFF00">
-            <line x1="-20" y1="-40" x2="312" y2="208" stroke-width="3" opacity=".4"/><line x1="-20" y1="12" x2="312" y2="209" stroke-width="6" opacity=".75"/><line x1="-20" y1="56" x2="312" y2="209" stroke-width="2" opacity=".45"/><line x1="-20" y1="96" x2="312" y2="210" stroke-width="9" opacity=".9"/><line x1="-20" y1="132" x2="312" y2="210" stroke-width="4" opacity=".55"/><line x1="-20" y1="162" x2="312" y2="210" stroke-width="12" opacity="1"/><line x1="-20" y1="186" x2="312" y2="210" stroke-width="3" opacity=".5"/><line x1="-20" y1="210" x2="312" y2="210" stroke-width="14" opacity="1"/><line x1="-20" y1="236" x2="312" y2="211" stroke-width="5" opacity=".6"/><line x1="-20" y1="264" x2="312" y2="211" stroke-width="10" opacity=".95"/><line x1="-20" y1="296" x2="312" y2="211" stroke-width="3" opacity=".45"/><line x1="-20" y1="332" x2="312" y2="212" stroke-width="7" opacity=".8"/><line x1="-20" y1="374" x2="312" y2="212" stroke-width="4" opacity=".5"/><line x1="-20" y1="422" x2="312" y2="212" stroke-width="8" opacity=".85"/><line x1="-20" y1="470" x2="312" y2="213" stroke-width="3" opacity=".4"/>
-          </g>
-          <polygon points="236,148 360,186 360,164" fill="#050602"/><polygon points="228,268 360,236 360,256" fill="#050602"/>
-          <rect x="303" y="185" width="56" height="56" fill="#050602" transform="rotate(45 331 213)"/>
-          <g transform="translate(300,182) scale(0.062)"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#EDFF00"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#EDFF00"/></g>
-        </svg>
-      </div>
+      <div class="hero-lines" aria-hidden="true"></div>
       <div class="hero-slab">
         <div class="cut-top" aria-hidden="true"></div><div class="cut-bot" aria-hidden="true"></div>
         <svg class="hero-wm" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#0A0B04"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#0A0B04"/></svg>
@@ -507,7 +516,7 @@ html.stats-embed .kpi .ks{white-space:normal}
         <div id="heroStats" class="hero-stats"></div>
         <div class="hero-ctas">
           <a id="aGithub" class="btn ink" href="https://github.com/Stef302" target="_blank" rel="noopener">VOIR SUR GITHUB ↗</a>
-          <button class="btn inkline" data-action="copy-clone">COPIER GIT CLONE</button>
+          <button class="btn inkline" type="button" data-action="copy-clone">COPIER GIT CLONE</button>
           <a id="aZip" class="btn inkline" href="https://github.com/Stef302" target="_blank" rel="noopener">ZIP ↓</a>
         </div>
         <div class="hero-meta">
@@ -534,7 +543,7 @@ html.stats-embed .kpi .ks{white-space:normal}
   <div class="cols">
     <section id="commits">
       <div class="sec-head rv"><h2><span class="slash">//</span>COMMITS</h2><span class="sec-sub">Flux du projet suivi</span><span class="idx-bg">01</span></div>
-      <div class="panel rv" style="--d:.08s">
+      <div class="panel rv d08">
         <div class="ph"><span class="ptitle"><i>◆</i> DERNIERS COMMITS</span><span id="commitCount" class="pcount">—</span><span class="sp"></span><span id="newWrap"></span></div>
         <div class="ctools">
           <span class="sel-wrap"><select id="branchSelect" aria-label="Branche suivie"></select></span>
@@ -542,27 +551,27 @@ html.stats-embed .kpi .ks{white-space:normal}
             <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input id="searchInput" type="search" placeholder="Filtrer les commits…  ( / )" aria-label="Filtrer les commits"><span id="filterCount"></span>
           </span>
-          <button class="ibtn" data-action="copy-summary" aria-label="Copier le résumé Markdown" title="Résumé Markdown"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
-          <button class="ibtn" data-action="export" aria-label="Exporter en JSON" title="Export JSON"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg></button>
+          <button class="ibtn" type="button" data-action="copy-summary" aria-label="Copier le résumé Markdown" title="Résumé Markdown"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
+          <button class="ibtn" type="button" data-action="export" aria-label="Exporter en JSON" title="Export JSON"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg></button>
         </div>
         <div id="feedFilters"></div>
         <div id="commitList" aria-live="polite"></div>
-        <button id="btnLoadMore" class="btn ghost full" data-action="loadmore" hidden>CHARGER PLUS</button>
+        <button id="btnLoadMore" class="btn ghost full" type="button" data-action="loadmore" hidden>CHARGER PLUS</button>
         <p id="endCap" class="endcap" hidden>— FIN DU FLUX CHARGÉ —</p>
       </div>
     </section>
 
     <div class="col-r">
       <section id="versions">
-        <div class="sec-head rv"><h2><span class="slash">//</span>VERSIONS</h2><span class="sec-sub">Releases & tags</span><span class="idx-bg">02</span></div>
-        <div class="panel rv" style="--d:.12s">
-          <div class="tabs"><button id="tabReleases" class="tab on" data-action="tab" data-tab="releases">RELEASES <b>0</b></button><button id="tabTags" class="tab" data-action="tab" data-tab="tags">TAGS <b>0</b></button></div>
+        <div class="sec-head rv"><h2><span class="slash">//</span>VERSIONS</h2><span class="sec-sub">Releases &amp; tags</span><span class="idx-bg">02</span></div>
+        <div class="panel rv d12">
+          <div class="tabs"><button id="tabReleases" class="tab on" type="button" data-action="tab" data-tab="releases">RELEASES <b>0</b></button><button id="tabTags" class="tab" type="button" data-action="tab" data-tab="tags">TAGS <b>0</b></button></div>
           <div id="versionList"></div>
         </div>
       </section>
       <section id="activite">
-        <div class="sec-head rv"><h2><span class="slash">//</span>APERÇU</h2><span class="sec-sub">14 jours & langages</span><span class="idx-bg">03</span></div>
-        <div class="panel rv" style="--d:.16s">
+        <div class="sec-head rv"><h2><span class="slash">//</span>APERÇU</h2><span class="sec-sub">14 jours &amp; langages</span><span class="idx-bg">03</span></div>
+        <div class="panel rv d16">
           <div id="sparkMeta"></div><div id="sparkBox"></div>
           <div id="langBar" class="langbar"></div><div id="langLegend"></div>
           <p class="pnote">Analyse complète plus bas ↓ section STATS.</p>
@@ -570,7 +579,7 @@ html.stats-embed .kpi .ks{white-space:normal}
       </section>
       <section id="depots">
         <div class="sec-head rv"><h2><span class="slash">//</span>DÉPÔTS</h2><span class="sec-sub">Classés par dernier push</span><span class="idx-bg">04</span></div>
-        <div class="panel rv" style="--d:.2s">
+        <div class="panel rv d20">
           <div class="ph"><span class="ptitle"><i>◆</i> STEF302</span><span class="pcount"><span id="repoCount">0</span> DÉPÔTS</span><span class="sp"></span><span id="repoFilterWrap"></span><span id="followWrap"></span></div>
           <div id="repoList"></div>
         </div>
@@ -582,47 +591,47 @@ html.stats-embed .kpi .ks{white-space:normal}
   <section id="stats">
     <div class="sec-head rv"><h2><span class="slash">//</span>STATISTIQUES</h2><span class="sec-sub">Laboratoire d'analyse du dépôt</span><span class="idx-bg">05</span></div>
     <div class="stats-ctl rv">
-      <div class="tabs" id="rangeTabs" style="margin:0">
-        <button class="tab" data-action="range" data-range="7">7 J</button>
-        <button class="tab" data-action="range" data-range="14">14 J</button>
-        <button class="tab" data-action="range" data-range="30">30 J</button>
-        <button class="tab on" data-action="range" data-range="all">TOUT</button>
+      <div class="tabs" id="rangeTabs">
+        <button class="tab" type="button" data-action="range" data-range="7">7 J</button>
+        <button class="tab" type="button" data-action="range" data-range="14">14 J</button>
+        <button class="tab" type="button" data-action="range" data-range="30">30 J</button>
+        <button class="tab on" type="button" data-action="range" data-range="all">TOUT</button>
       </div>
       <select id="depthSelect" aria-label="Profondeur d'analyse"><option value="100">Profondeur : 100</option><option value="300" selected>Profondeur : 300</option><option value="500">Profondeur : 500</option></select>
-      <button id="btnDeep" class="btn tiny ghost" data-action="deep">ANALYSER +100</button>
+      <button id="btnDeep" class="btn tiny ghost" type="button" data-action="deep">ANALYSER +100</button>
       <span class="cov" id="coverageTxt">—</span>
     </div>
     <div class="stats-grid">
       <div class="panel sg-8 rv"><div class="ph"><span class="ptitle"><i>◆</i> HEATMAP · 12 SEMAINES</span><span class="sp"></span><span class="pcount" id="hmPic">—</span></div>
         <div id="heatmapBox"></div>
-        <div class="hm-foot"><span>moins</span><i style="background:#14170A;outline:1px solid #1E2210"></i><i style="background:rgba(237,255,0,.28)"></i><i style="background:rgba(237,255,0,.5)"></i><i style="background:rgba(237,255,0,.75)"></i><i style="background:var(--volt)"></i><span>plus</span></div>
+        <div class="hm-foot"><span>moins</span><i></i><i></i><i></i><i></i><i></i><span>plus</span></div>
         <p class="pnote">Clic sur un jour → filtre le flux de commits. Cases atténuées = avant la création du dépôt.</p>
       </div>
-      <div class="panel sg-4 rv" style="--d:.06s"><div class="ph"><span class="ptitle"><i>◆</i> RECORDS & FAITS</span></div><div id="recordsBox" class="rec-grid"></div></div>
+      <div class="panel sg-4 rv d06"><div class="ph"><span class="ptitle"><i>◆</i> RECORDS &amp; FAITS</span></div><div id="recordsBox" class="rec-grid"></div></div>
 
-      <div class="panel sg-8 rv"><div class="ph"><span class="ptitle"><i>◆</i> CUMUL & VÉLOCITÉ</span><span class="sp"></span><span class="pcount" id="cumCount">—</span></div>
+      <div class="panel sg-8 rv"><div class="ph"><span class="ptitle"><i>◆</i> CUMUL &amp; VÉLOCITÉ</span><span class="sp"></span><span class="pcount" id="cumCount">—</span></div>
         <div id="cumBox"></div>
-        <div class="cum-leg"><span><i style="background:var(--volt)"></i>Cumul de commits (axe gauche)</span><span><i style="background:var(--info)"></i>Moyenne 7 jours (axe droit)</span></div>
+        <div class="cum-leg"><span><i class="key-volt"></i>Cumul de commits (axe gauche)</span><span><i class="key-info"></i>Moyenne 7 jours (axe droit)</span></div>
         <p class="pnote">Survole la courbe pour le détail · clic = filtrer le flux sur ce jour.</p>
       </div>
-      <div class="panel sg-4 rv" style="--d:.06s"><div class="ph"><span class="ptitle"><i>◆</i> TYPES DE COMMITS</span></div>
+      <div class="panel sg-4 rv d06"><div class="ph"><span class="ptitle"><i>◆</i> TYPES DE COMMITS</span></div>
         <div class="donut-wrap"><div id="catBox"></div><div id="catLegend" class="dlegend"></div></div>
         <p class="pnote">Clic sur un type → filtre le flux.</p>
       </div>
 
       <div class="panel sg-4 rv"><div class="ph"><span class="ptitle"><i>◆</i> RYTHME HORAIRE</span></div><div id="hourBox"></div><p class="pnote" id="hourMeta">—</p></div>
-      <div class="panel sg-4 rv" style="--d:.05s"><div class="ph"><span class="ptitle"><i>◆</i> JOURS DE SEMAINE</span></div><div id="dowBox"></div><p class="pnote" id="dowMeta">—</p></div>
-      <div class="panel sg-4 rv" style="--d:.1s"><div class="ph"><span class="ptitle"><i>◆</i> LANGAGES</span></div>
+      <div class="panel sg-4 rv d05"><div class="ph"><span class="ptitle"><i>◆</i> JOURS DE SEMAINE</span></div><div id="dowBox"></div><p class="pnote" id="dowMeta">—</p></div>
+      <div class="panel sg-4 rv d10"><div class="ph"><span class="ptitle"><i>◆</i> LANGAGES</span></div>
         <div class="donut-wrap"><div id="langDBox"></div><div id="langDLegend" class="dlegend"></div></div>
         <p class="pnote">Clic sur un langage → filtre les dépôts.</p>
       </div>
 
       <div class="panel sg-7 rv"><div class="ph"><span class="ptitle"><i>◆</i> CADENCE DES VERSIONS</span><span class="sp"></span><span class="pcount" id="relCount2">—</span></div><div id="relChartBox"></div><p class="pnote" id="relChartMeta">—</p></div>
-      <div class="panel sg-5 rv" style="--d:.06s"><div class="ph"><span class="ptitle"><i>◆</i> COMPARATEUR DÉPÔTS</span></div>
+      <div class="panel sg-5 rv d06"><div class="ph"><span class="ptitle"><i>◆</i> COMPARATEUR DÉPÔTS</span></div>
         <div class="cmp-tabs" id="cmpTabs">
-          <button class="cmp-tab on" data-action="metric" data-m="size">TAILLE</button>
-          <button class="cmp-tab" data-action="metric" data-m="stars">ÉTOILES</button>
-          <button class="cmp-tab" data-action="metric" data-m="push">FRAÎCHEUR</button>
+          <button class="cmp-tab on" type="button" data-action="metric" data-m="size">TAILLE</button>
+          <button class="cmp-tab" type="button" data-action="metric" data-m="stars">ÉTOILES</button>
+          <button class="cmp-tab" type="button" data-action="metric" data-m="push">FRAÎCHEUR</button>
         </div>
         <div id="cmpBox"></div>
         <p class="pnote">Clic sur une ligne → suivre ce dépôt. Taille en échelle racine (lisibilité).</p>
@@ -635,11 +644,11 @@ html.stats-embed .kpi .ks{white-space:normal}
   <div class="fgrid">
     <div class="fbrand">
       <svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#EDFF00"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#EDFF00"/></svg>
-      <div><b>SF<em>PULSE</em></b><p>Veille GitHub pour <strong>Stef302</strong> : dernier projet poussé, commits, versions, statistiques et graphiques en direct. Palette jaune fluo & noir inspirée de Team Vitality — projet non affilié. Données : API publique GitHub.</p></div>
+      <div><b>SF<em>PULSE</em></b><p>Veille GitHub pour <strong>Stef302</strong> : dernier projet poussé, commits, versions, statistiques et graphiques en direct. Palette jaune fluo &amp; noir inspirée de Team Vitality — projet non affilié. Données : API publique GitHub.</p></div>
     </div>
     <div class="fcol"><h4>RACCOURCIS</h4><p><kbd>R</kbd> Rafraîchir</p><p><kbd>/</kbd> Filtrer les commits</p><p><kbd>S</kbd> Aller aux stats</p><p><kbd>M</kbd> Son on/off</p><p><kbd>Échap</kbd> Fermer les réglages</p></div>
     <div class="fcol"><h4>SYNCHRO</h4><p id="footSync">—</p><p id="footRate">API : —</p>
-      <div class="fbtns"><button class="btn tiny" data-action="export">EXPORT JSON</button><button class="btn tiny ghost" data-action="copy-summary">COPIER LE RÉSUMÉ</button></div>
+      <div class="fbtns"><button class="btn tiny" type="button" data-action="export">EXPORT JSON</button><button class="btn tiny ghost" type="button" data-action="copy-summary">COPIER LE RÉSUMÉ</button></div>
     </div>
   </div>
   <div class="fline"><span>© 2026 Stefan Sachelaru · SF PULSE ⚡</span><span><a href="https://github.com/Stef302" target="_blank" rel="noopener">github.com/Stef302</a> · <a href="https://stef302.me" target="_blank" rel="noopener">stef302.me</a></span></div>
@@ -647,15 +656,27 @@ html.stats-embed .kpi .ks{white-space:normal}
 
 <div id="toastHost" aria-live="polite"></div>
 <div id="chartTip" role="tooltip"></div>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style><div style="position:fixed;inset:auto 12px 12px;z-index:200;background:#EDFF00;color:#0A0B04;padding:14px;font-weight:700">Active JavaScript pour profiter de la veille en direct.</div></noscript>
+<noscript><div class="noscript-warning">Active JavaScript pour profiter de la veille en direct.</div></noscript>
 
 <script>
 "use strict";
-const API="https://api.github.com",USER="Stef302";
+const API="https://api.github.com",API_PROXY="/api/github?path=",USER="Stef302";
 const K={set:"sfpulse.settings",cache:"sfpulse.cache.v2",etags:"sfpulse.etags",seen:"sfpulse.seen",rec:"sfpulse.records"};
 const AVATAR="https://avatars.githubusercontent.com/u/147503132?v=4";
 const GHURL=s=>"https://github.com/Stef302/Rose/commit/"+s;
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EMBED_MODE=document.documentElement.classList.contains("stats-embed");
+let motionAnimate=null;
+function loadMotion(){
+ if(REDUCED)return;
+ import("https://cdn.jsdelivr.net/npm/motion@15.0.3/mini/+esm")
+  .then(({animate})=>{motionAnimate=animate;document.documentElement.classList.add("motion-ready");})
+  .catch(error=>console.warn("Motion.dev indisponible : les animations CSS restent actives.",error));
+}
+if(!REDUCED){
+ if("requestIdleCallback"in window)requestIdleCallback(loadMotion,{timeout:2500});
+ else setTimeout(loadMotion,900);
+}
 const CAT_COLORS={FIX:"#EDFF00",FEAT:"#3EFF8E",DOCS:"#3EC9FF",REVERT:"#FF3B5C",SCRIPTS:"#FFB300",BUILD:"#FFB300",CI:"#FFB300",CHORE:"#FFB300",THORN:"#FF2E88",TUI:"#9A6BFF",CODE:"#8A9070"};
 
 /* ---- Instantané réel (17 déc. 2026) — remplacé par le direct dès la synchro ---- */
@@ -738,7 +759,9 @@ const ic=(n,s=15)=>'<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24
 const IC={};for(const k in ICONS)IC[k]=ic(k);
 
 /* ---- état ---- */
-const settings=Object.assign({sound:true,auto:true,interval:90,token:"",follow:true,manualRepo:null,notify:false,depth:300},lsGet(K.set,{}));
+const storedSettings=lsGet(K.set,{});
+if(storedSettings&&Object.prototype.hasOwnProperty.call(storedSettings,"token")){delete storedSettings.token;lsSet(K.set,storedSettings);}
+const settings=Object.assign({sound:true,auto:true,interval:90,follow:true,manualRepo:null,notify:false,depth:300},storedSettings);
 if(![30,60,90,180,300].includes(settings.interval))settings.interval=90;
 if(![100,300,500].includes(settings.depth))settings.depth=300;
 let etags=lsGet(K.etags,{}),seen=lsGet(K.seen,{}),records=lsGet(K.rec,{});
@@ -798,11 +821,11 @@ document.addEventListener("mouseout",e=>{if(tipMode==="attr"&&e.target.closest&&
 /* ---- réseau ---- */
 function readRate(h){const r=h.get("x-ratelimit-remaining");
  if(r!==null){state.rate={limit:+h.get("x-ratelimit-limit")||60,remaining:+r,reset:(+h.get("x-ratelimit-reset")||0)*1000};
-  if(state.rate.remaining===8&&!settings.token&&!state.rateWarned){state.rateWarned=true;toast("Plus que 8 requêtes API avant la limite — ajoute un jeton.","warn",{label:"RÉGLAGES",action:()=>openSettings(true)});}}}
+  if(state.rate.remaining===8&&!state.rateWarned){state.rateWarned=true;toast("Plus que 8 requêtes API GitHub avant la limite.","warn");}}}
 async function ghFetch(path,slim){
- const url=path.startsWith("http")?path:API+path;
+ const local=location.protocol==="file:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
+ const url=local?API+path:API_PROXY+encodeURIComponent(path);
  const headers={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
- if(settings.token)headers.Authorization="Bearer "+settings.token;
  const c=etags[url];if(c&&c.e)headers["If-None-Match"]=c.e;
  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
  let res;try{res=await fetch(url,{headers,signal:ctl.signal});}finally{clearTimeout(to);}
@@ -810,7 +833,8 @@ async function ghFetch(path,slim){
  if(res.status===304&&c)return{data:c.slim?null:c.d,next:!!c.next,notModified:true};
  if(res.status===403||res.status===429){if(res.headers.get("x-ratelimit-remaining")==="0"||res.status===429){const e=new Error("Limite de requêtes API atteinte.");e.kind="rate";e.reset=(+res.headers.get("x-ratelimit-reset")||0)*1000;throw e;}}
  if(res.status===404){const e=new Error("Ressource introuvable sur GitHub (404).");e.kind="404";throw e;}
- if(!res.ok){const e=new Error("Réponse API inattendue (HTTP "+res.status+").");e.kind="http";throw e;}
+ if(!res.ok){let detail="";if((res.headers.get("content-type")||"").includes("application/json")){const body=await res.json();detail=body.error||body.message||"";}
+  const e=new Error(detail||"Réponse API inattendue (HTTP "+res.status+").");e.kind=res.status===503?"config":"http";throw e;}
  const data=await res.json();
  const next=/rel="next"/.test(res.headers.get("Link")||"");
  const et=res.headers.get("ETag");
@@ -840,13 +864,13 @@ function detectNew(list){
  rec.sha=list[0].sha;seen[state.repo.full]=rec;lsSet(K.seen,seen);}
 async function loadRepoData(){
  const base="/repos/"+state.repo.full;
- const jobs=await Promise.allSettled([
-  ghFetch(base+"/commits?sha="+encodeURIComponent(state.branch)+"&per_page=25&page=1"),
+ const jobs=[
+  ghFetch(base+"/commits?sha="+encodeURIComponent(state.branch)+"&per_page="+(EMBED_MODE?100:25)+"&page=1"),
   ghFetch(base+"/releases?per_page=30"),
   ghFetch(base+"/tags?per_page=30"),
-  ghFetch(base+"/languages"),
-  ghFetch(base+"/branches?per_page=100")]);
- const[c,rel,tg,lg,br]=jobs;
+  ghFetch(base+"/languages")];
+ if(!EMBED_MODE)jobs.push(ghFetch(base+"/branches?per_page=100"));
+ const[c,rel,tg,lg,br]=await Promise.allSettled(jobs);
  if(c.status!=="fulfilled")throw c.reason;
  const list=c.value.data.map(normCommit);
  if(state.branch===state.repo.branch)detectNew(list);
@@ -854,7 +878,7 @@ async function loadRepoData(){
  if(rel.status==="fulfilled")state.releases=rel.value.data.map(normRelease).sort((a,b)=>b.published-a.published);
  if(tg.status==="fulfilled")state.tags=tg.value.data.map(normTag);
  if(lg.status==="fulfilled")state.languages=lg.value.data||{};
- if(br.status==="fulfilled"&&Array.isArray(br.value.data)&&br.value.data.length){state.branches=br.value.data.map(b=>b.name);if(!state.branches.includes(state.branch))state.branches.unshift(state.branch);}
+ if(br&&br.status==="fulfilled"&&Array.isArray(br.value.data)&&br.value.data.length){state.branches=br.value.data.map(b=>b.name);if(!state.branches.includes(state.branch))state.branches.unshift(state.branch);}
  mergeFeedIntoPool();}
 async function fetchPoolPage(){
  if(state.poolLoading||!state.poolHasMore||!state.repo)return 0;
@@ -917,7 +941,7 @@ async function refresh(manual){
   if(manual){AudioFX.play("tick");toast("Données actualisées ⚡","ok");}
  }catch(e){handleNetError(e,manual);}
  state.loading=false;state.loadingRepo=false;setSpin(false);countdown=settings.interval;
- renderAll();renderStatsAll();ensureDepth();}
+ renderAll();renderStatsAll();if(!EMBED_MODE)ensureDepth();}
 async function loadMore(){
  if(state.loadingMore||!state.hasMore||!state.repo)return;
  state.loadingMore=true;btnLoadMore.disabled=true;btnLoadMore.textContent="CHARGEMENT…";
@@ -995,7 +1019,7 @@ function computeStats(){
 /* ---- rendus ---- */
 const statusChip=$("statusChip"),statusTxt=$("statusTxt"),liveChip=$("liveChip"),liveTxt=$("liveTxt"),
  btnRefresh=$("btnRefresh"),ringFg=$("ringFg"),btnSound=$("btnSound"),icoSoundOn=$("icoSoundOn"),icoSoundOff=$("icoSoundOff"),
- settingsPop=$("settingsPop"),tokenInput=$("tokenInput"),intervalSelect=$("intervalSelect"),rateInfo=$("rateInfo"),notifyToggle=$("notifyToggle"),
+ settingsPop=$("settingsPop"),intervalSelect=$("intervalSelect"),rateInfo=$("rateInfo"),notifyToggle=$("notifyToggle"),
  netBanner=$("netBanner"),heroSource=$("heroSource"),heroName=$("heroName"),heroDesc=$("heroDesc"),heroTopics=$("heroTopics"),
  heroStats=$("heroStats"),heroBranch=$("heroBranch"),heroLicense=$("heroLicense"),heroVersion=$("heroVersion"),
  heroPushed=$("heroPushed"),heroSite=$("heroSite"),aGithub=$("aGithub"),aZip=$("aZip"),tickerTrack=$("tickerTrack"),
@@ -1160,19 +1184,18 @@ function renderRepos(){
 function renderBanner(){
  if(!state.netError||state.netError.dismissed){netBanner.hidden=true;return;}
  const e=state.netError;let msg;
- if(e.kind==="rate")msg="Limite de l'API GitHub atteinte ("+(state.rate.limit||60)+" req/h). Reprise automatique à "+new Date(e.reset||Date.now()+60000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+". Un jeton personnel monte la limite à 5 000 req/h.";
+ if(e.kind==="rate")msg="Limite de l'API GitHub atteinte ("+(state.rate.limit||60)+" req/h). Les données en cache restent visibles; reprise automatique à "+new Date(e.reset||Date.now()+60000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+".";
  else if(e.kind==="network"||e.kind==="timeout")msg="Connexion impossible — affichage des dernières données connues. Nouvel essai à la prochaine synchro.";
  else msg=e.msg||"Erreur API inattendue.";
  netBanner.hidden=false;
  netBanner.innerHTML='<div class="nb-in">'+ic("bolt",20)+"<p>"+esc(msg)+'</p><div class="nb-btns"><button class="btn tiny" data-action="retry">RÉESSAYER</button>'+
- (e.kind==="rate"?'<button class="btn tiny ghost" data-action="open-token">AJOUTER UN JETON</button>':"")+
  '<button class="ibtn sm" data-action="dismiss-banner" aria-label="Masquer">'+IC.x+"</button></div></div>";}
 function renderFooter(){
  footSync.textContent=state.source==="live"&&state.lastSync
   ?"Dernière synchro : "+new Date(state.lastSync).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})
   :"Instantané local — "+new Date(state.dataAt).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
  const rt=state.rate.limit?("API : "+state.rate.remaining+"/"+state.rate.limit+" req · reset "+new Date(state.rate.reset).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})):"API : —";
- footRate.textContent=rt+(settings.token?" · jeton actif ✓":"");rateInfo.textContent=rt;}
+ footRate.textContent=rt;rateInfo.textContent=rt;}
 function updateTitle(){document.title=(state.newShas.size?"("+state.newShas.size+") ":"")+"SF PULSE ⚡ Veille GitHub — Stef302";}
 function updateRelTimes(){document.querySelectorAll("time[data-ts]").forEach(el=>{const ts=+el.dataset.ts;if(ts)el.textContent=relTime(ts);});}
 function setSpin(on){btnRefresh.classList.toggle("spinning",on);btnRefresh.disabled=on;}
@@ -1359,7 +1382,7 @@ function renderComparator(){
   '<span class="cmp-name"><i style="background:'+langColor(r.lang||"Autres")+'"></i>'+esc(r.name)+"</span>"+
   '<span class="cmp-track"><span class="cmp-bar" data-w="'+Math.max(1.5,w).toFixed(1)+'" style="background:'+col+'"></span></span>'+
   '<span class="cmp-val">'+esc(val)+"</span></button>";}).join("");
- requestAnimationFrame(()=>cmpBox.querySelectorAll(".cmp-bar").forEach(b=>{b.style.width=b.dataset.w+"%";}));}
+ requestAnimationFrame(()=>cmpBox.querySelectorAll(".cmp-bar").forEach(b=>{b.style.transform="scaleX("+(Number(b.dataset.w)/100)+")";}));}
 function renderCoverage(){
  const s=state.stats;
  coverageTxt.innerHTML="<b>"+fmtNum(state.pool.length)+"</b> commits analysés"+(s&&s.oldest?" · depuis "+fmtD(s.oldest,{day:"numeric",month:"short",year:"numeric"}):"")+" · "+state.poolPages+" page"+(state.poolPages>1?"s":"");
@@ -1368,10 +1391,15 @@ function renderCoverage(){
  depthSelect.value=String(settings.depth);}
 function renderStatsAll(){
  state.stats=computeStats();const s=state.stats;
- renderKPIs(s);renderHeatmap(s);renderRecords(s);renderCumulative(s);renderDonuts(s);
+ renderKPIs(s);
+ if(EMBED_MODE)return;
+ renderHeatmap(s);renderRecords(s);renderCumulative(s);renderDonuts(s);
  renderHourly(s);renderDow(s);renderRelChart();renderComparator();renderCoverage();renderTicker();
  rangeTabs.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.range===String(state.range)));}
-function renderAll(){renderHero();renderTicker();renderBranchSelect();renderCommits();renderVersions();renderActivity();renderRepos();renderStatus();renderBanner();renderFooter();updateTitle();updateLive();}
+function renderAll(){
+ renderHero();renderStatus();renderBanner();
+ if(EMBED_MODE)return;
+ renderTicker();renderBranchSelect();renderCommits();renderVersions();renderActivity();renderRepos();renderFooter();updateTitle();updateLive();}
 
 /* ---- horloge ---- */
 let countdown=settings.interval,tickN=0;
@@ -1386,9 +1414,7 @@ function startTick(){setInterval(()=>{tickN++;
 
 /* ---- actions ---- */
 function openSettings(force){settingsPop.hidden=force?false:!settingsPop.hidden;
- if(!settingsPop.hidden){tokenInput.value=settings.token;intervalSelect.value=String(settings.interval);notifyToggle.checked=settings.notify;renderFooter();}}
-function saveToken(){settings.token=tokenInput.value.trim();lsSet(K.set,settings);etags={};lsSet(K.etags,etags);
- toast(settings.token?"Jeton enregistré — 5 000 req/h.":"Jeton retiré.","ok");settingsPop.hidden=true;refresh(false);}
+ if(!settingsPop.hidden){intervalSelect.value=String(settings.interval);notifyToggle.checked=settings.notify;renderFooter();}}
 function markRead(){if(state.repo){const rec=seen[state.repo.full]||{sha:state.commits[0]?state.commits[0].sha:null,unread:[]};rec.unread=[];seen[state.repo.full]=rec;lsSet(K.seen,seen);}
  state.newShas.clear();renderCommits();updateTitle();toast("Commits marqués comme lus.","ok");}
 function applyFeedFilter(kind,val,label){
@@ -1430,9 +1456,6 @@ document.addEventListener("click",e=>{
    btnSound.setAttribute("aria-pressed",String(settings.sound));if(settings.sound)AudioFX.play("tick");
    toast(settings.sound?"Son activé.":"Son coupé.","info");break;
   case"open-settings":openSettings();break;
-  case"open-token":openSettings(true);tokenInput.focus();break;
-  case"save-token":saveToken();break;
-  case"clear-token":tokenInput.value="";saveToken();break;
   case"clear-cache":
    if(t.dataset.armed){try{Object.values(K).forEach(k=>localStorage.removeItem(k));}catch(err){}location.reload();}
    else{t.dataset.armed="1";t.textContent="CONFIRMER ? (RECHARGE)";setTimeout(()=>{if(document.body.contains(t)){delete t.dataset.armed;t.textContent="Vider le cache local";}},3000);}
@@ -1507,7 +1530,6 @@ notifyToggle.addEventListener("change",async()=>{
   settings.notify=true;toast("Notifications bureau activées 🔔","ok");
  }else{settings.notify=false;toast("Notifications bureau désactivées.","info");}
  lsSet(K.set,settings);});
-tokenInput.addEventListener("keydown",e=>{if(e.key==="Enter")saveToken();});
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){settingsPop.hidden=true;hideTip();return;}
  const tag=(e.target.tagName||"").toLowerCase();
@@ -1522,8 +1544,12 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&settings.
 window.addEventListener("online",()=>{toast("Connexion rétablie — synchronisation.","info");refresh(false);});
 window.addEventListener("offline",()=>{state.netError={kind:"network",dismissed:false};renderStatus();renderBanner();});
 function buildObservers(){
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{threshold:.06});
- document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){
+  if(motionAnimate&&!REDUCED){motionAnimate(x.target,{opacity:[0,1],transform:["translateY(26px)","translateY(0px)"]},{duration:.55,ease:[.2,.8,.2,1]});x.target.classList.add("in");}
+  else x.target.classList.add("in");
+  io.unobserve(x.target);}}),{threshold:.06});
+ document.querySelectorAll(EMBED_MODE?"#projet .rv":".rv").forEach(el=>io.observe(el));
+ if(EMBED_MODE)return;
  const nio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id));}),{rootMargin:"-40% 0px -55% 0px"});
  ["projet","commits","versions","depots","stats"].forEach(id=>{const el=$(id);if(el)nio.observe(el);});}
 
