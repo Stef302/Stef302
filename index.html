@@ -424,6 +424,15 @@ body.revealed .hero-title .line:nth-child(4) > span{transform:none;transition-de
 .empty-archive p{color:var(--dim);font-family:var(--mono);font-size:12px;letter-spacing:.1em;max-width:60ch;margin:0 auto;line-height:1.8}
 .empty-archive code{background:var(--panel);border:1px solid var(--line2);padding:2px 8px;color:var(--ink)}
 
+/* GITHUB STATS */
+.github-stats-title{font-family:var(--disp);font-size:clamp(2.2rem,6vw,5rem);line-height:.95;text-transform:uppercase;margin-bottom:1rem}
+.github-stats-title em{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:lowercase;color:var(--ink)}
+.github-stats-lead{max-width:62ch;color:var(--dim)}
+.stats-widget-frame{margin-top:2rem;border:1px solid var(--line2);background:#070803;overflow:hidden}
+#statsWidget{display:block;width:100%;height:520px;border:0;background:#070803}
+.stats-widget-link{display:flex;justify-content:flex-end;margin-top:1.25rem}
+@media (max-width:760px){#statsWidget{height:680px}.stats-widget-link{justify-content:flex-start}}
+
 /* PROCESS */
 .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:3rem}
 @media (max-width:900px){.process-grid{grid-template-columns:1fr 1fr}}
@@ -559,6 +568,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
     <a href="#expertise">Expertise</a>
     <a href="#badges">Badges</a>
     <a href="#archive">Projets</a>
+    <a href="#github-stats">Stats</a>
     <a href="#process">Process</a>
   </nav>
   <a class="cta" href="#contact">Un projet ?</a>
@@ -675,8 +685,22 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 </section>
 
 <div class="crack" aria-hidden="true"></div>
+<section id="github-stats" aria-labelledby="github-stats-title">
+  <p class="sec-no rv"><b>05</b> <span class="sn-t">VEILLE GITHUB · EN DIRECT</span></p>
+  <h2 class="github-stats-title rv" id="github-stats-title">La forge<br><em>en chiffres.</em></h2>
+  <p class="github-stats-lead rv">Projets, commits et activité GitHub : un aperçu vivant de ce qui se passe dans la forge.</p>
+  <div class="stats-widget-frame rv">
+    <iframe id="statsWidget" src="stef%20stats.html?embed=1" title="Widgets de statistiques GitHub de Stef302" loading="lazy">
+      Votre navigateur ne prend pas en charge les cadres intégrés.
+      <a href="stef%20stats.html">Ouvrir le tableau de bord GitHub complet</a>.
+    </iframe>
+  </div>
+  <p class="stats-widget-link rv"><a class="btn" href="stef%20stats.html">Ouvrir la veille complète ↗</a></p>
+</section>
+
+<div class="crack" aria-hidden="true"></div>
 <section id="process">
-  <p class="sec-no rv"><b>05</b> <span class="sn-t">COMMENT JE FORGE</span></p>
+  <p class="sec-no rv"><b>06</b> <span class="sn-t">COMMENT JE FORGE</span></p>
   <div style="font-family:var(--disp);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.15;text-transform:uppercase;max-width:30ch;margin-bottom:1.5rem" class="rv">
     Un process <em style="font-family:var(--serif);font-style:italic;color:var(--ink);text-transform:lowercase;font-weight:400">honnête</em>, de l'idée à la mise en ligne.
   </div>
@@ -691,7 +715,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
 
 <div class="crack" aria-hidden="true"></div>
 <section id="contact">
-  <p class="sec-no rv"><b>06</b> <span class="sn-t">ON DÉMARRE ?</span></p>
+  <p class="sec-no rv"><b>07</b> <span class="sn-t">ON DÉMARRE ?</span></p>
   <div class="contact-grid">
     <div class="rv">
       <h2 class="contact-title">Votre projet<br>mérite <em>mieux</em><br>qu'un template.</h2>
@@ -737,7 +761,7 @@ footer{border-top:1px solid var(--line);position:relative;z-index:2;background:v
   </div>
   <div class="foot-grid">
     <div><h5>// LE REFUGE</h5><p>Lycéen & creative technologist.<br>Le numérique comme refuge, l'infini comme terrain.<br>Je montre peu. Je forge beaucoup.</p></div>
-    <div><h5>// NAVIGATION</h5><a href="#manifeste">Refuge</a><a href="#expertise">Expertise</a><a href="#badges">Badges</a><a href="#archive">Projets</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+    <div><h5>// NAVIGATION</h5><a href="#manifeste">Refuge</a><a href="#expertise">Expertise</a><a href="#badges">Badges</a><a href="#archive">Projets</a><a href="#github-stats">Stats GitHub</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
     <div><h5>// AILLEURS</h5><a href="#" data-mail="text">…</a><a href="#hero">Haut de page ↑</a></div>
   </div>
   <div class="foot-base">
@@ -1333,6 +1357,18 @@ $('#trAgain').addEventListener('click',()=>{
 
 $$('.btn,.cta').forEach(b=>b.addEventListener('click',()=>kick=Math.max(kick,.5)));
 
+})();
+</script>
+<script>
+(() => {
+  const frame = document.getElementById('statsWidget');
+  if (!frame) return;
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || event.origin !== window.location.origin ||
+        event.data?.type !== 'sf-pulse-height') return;
+    const height = Number(event.data.height);
+    if (Number.isFinite(height)) frame.style.height = `${Math.max(420, Math.min(900, height))}px`;
+  });
 })();
 </script>
 </body>
