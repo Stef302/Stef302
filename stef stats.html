@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SF PULSE ⚡ Veille GitHub — Stef302</title>
+<meta name="description" content="Tableau de bord de veille GitHub pour Stef302 : commits, versions, statistiques et graphiques du dernier projet modifié. Thème jaune fluo & noir inspiré de Team Vitality.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' fill='%23070803'/%3E%3Cpath d='M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z' fill='%23EDFF00'/%3E%3Cpath d='M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z' fill='%23EDFF00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/anton@latest/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow@latest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow-condensed@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/barlow-condensed@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/jetbrains-mono@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/jetbrains-mono@latest/700.css">
+<style>
+:root{
+  --volt:#EDFF00;--volt-hot:#FBFF4D;--volt-deep:#B8CC00;
+  --bg:#070803;--panel:#101207;--inset:#0B0D05;
+  --line:#23270F;--line-v:rgba(237,255,0,.25);
+  --txt:#F2F4E2;--mut:#A3A98A;--dim:#6E7455;--ink:#0A0B04;
+  --ok:#3EFF8E;--warn:#FFB300;--err:#FF3B5C;--info:#3EC9FF;--mag:#FF2E88;--vio:#9A6BFF;
+  --disp:'Anton','Arial Narrow',sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Barlow',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --hh:64px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:400 15px/1.5 var(--body);overflow-x:hidden;min-height:100vh}
+::selection{background:var(--volt);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0A0C04}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--volt-deep),var(--volt));border:2px solid #0A0C04}
+::-webkit-scrollbar-thumb:hover{background:var(--volt-hot)}
+*{scrollbar-width:thin;scrollbar-color:#C8DC00 #0A0C04}
+a{color:var(--volt-deep)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+.hide{display:none!important}
+.ic{flex:none;vertical-align:-2px}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(900px 620px at 10% -6%,rgba(237,255,0,.11),transparent 62%),
+ radial-gradient(820px 640px at 106% 112%,rgba(62,201,255,.06),transparent 60%),
+ radial-gradient(700px 520px at 88% 12%,rgba(255,46,136,.045),transparent 60%),
+ repeating-linear-gradient(115deg,transparent 0 130px,rgba(237,255,0,.018) 130px 132px),var(--bg)}
+.shard{position:fixed;z-index:0;pointer-events:none;background:linear-gradient(160deg,rgba(237,255,0,.14),rgba(237,255,0,.02));opacity:.5}
+.shard.s1{width:220px;height:340px;top:14%;left:-70px;clip-path:polygon(0 0,100% 22%,38% 100%,0 78%);animation:drift1 44s ease-in-out infinite alternate}
+.shard.s2{width:150px;height:420px;top:52%;right:-50px;clip-path:polygon(60% 0,100% 8%,42% 100%,0 88%);background:linear-gradient(200deg,rgba(62,201,255,.10),rgba(237,255,0,.03));animation:drift2 56s ease-in-out infinite alternate}
+.shard.s3{width:340px;height:120px;bottom:6%;left:32%;clip-path:polygon(0 60%,88% 0,100% 40%,12% 100%);opacity:.3;animation:drift1 62s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) rotate(0)}to{transform:translate(46px,-60px) rotate(7deg)}}
+@keyframes drift2{from{transform:translate(0,0) rotate(0)}to{transform:translate(-52px,48px) rotate(-6deg)}}
+#grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+#siteHeader{position:fixed;top:0;left:0;right:0;z-index:50;min-height:var(--hh);display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:0 clamp(14px,3vw,32px);background:rgba(7,8,3,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);height:var(--hh)}
+.brand svg{width:32px;height:32px;filter:drop-shadow(0 0 8px rgba(237,255,0,.45))}
+.bname{font:400 21px var(--disp);transform:skewX(-6deg)}
+.bname em{font-style:normal;color:var(--volt)}
+.btag{font:700 10px var(--cond);letter-spacing:.24em;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+.nav{display:flex;gap:2px;margin-inline:auto}
+.nav a{position:relative;font:700 13px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:8px 12px;transition:.2s;white-space:nowrap}
+.nav a:hover{color:var(--txt)}
+.nav a.on{color:var(--volt)}
+.nav a.on::after{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:3px;background:var(--volt);transform:skewX(-24deg);box-shadow:0 0 10px rgba(237,255,0,.6)}
+.hctl{display:flex;align-items:center;gap:8px;margin-left:auto}
+.status{display:inline-flex;align-items:center;gap:7px;font:700 11px var(--cond);letter-spacing:.14em;padding:7px 11px;border:1px solid var(--line);background:var(--inset);color:var(--mut)}
+.status .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.status.s-ok{color:var(--volt)}.status.s-ok .dot{animation:blink 1.6s infinite}
+.status.s-warn{color:var(--warn)}.status.s-err{color:var(--err)}.status.s-info{color:var(--info)}.status.s-dim{color:var(--dim)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.livechip{font:700 11px var(--cond);letter-spacing:.12em;color:var(--volt);background:rgba(237,255,0,.07);border:1px solid var(--line-v);padding:7px 11px;cursor:pointer;transition:.2s;white-space:nowrap}
+.livechip:hover{background:rgba(237,255,0,.14)}
+.livechip.paused{color:var(--dim);border-color:var(--line);background:var(--inset)}
+.ibtn{width:38px;height:38px;display:grid;place-items:center;background:var(--inset);border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:.2s;position:relative}
+.ibtn:hover{color:var(--volt);border-color:var(--line-v);box-shadow:0 0 14px rgba(237,255,0,.18)}
+.ibtn.sm{width:30px;height:30px}
+.ibtn.refresh .ring{position:absolute;inset:2px;width:34px;height:34px}
+.ring circle{fill:none;stroke-width:2}
+.ring .rbg{stroke:#23270F}
+.ring .rfg{stroke:var(--volt);transition:stroke-dashoffset .95s linear}
+.ibtn.refresh.off .rfg{opacity:.18}
+.ibtn.refresh .ic-refresh{width:14px;height:14px}
+.ibtn.refresh.spinning .ic-refresh{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#settingsPop{position:absolute;top:calc(100% + 10px);right:clamp(10px,3vw,32px);width:min(370px,calc(100vw - 20px));background:var(--panel);border:1px solid var(--line-v);padding:18px;z-index:60;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+#settingsPop::before{content:'';position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--volt);border-left:2px solid var(--volt)}
+#settingsPop h3{font:400 17px var(--disp);color:var(--volt);transform:skewX(-6deg);margin-bottom:14px}
+#settingsPop label{display:block;font:700 11px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+#settingsPop select,#settingsPop input[type=password]{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--txt);padding:9px 11px;font:500 13px var(--body)}
+#settingsPop select:focus,#settingsPop input:focus{border-color:var(--volt);outline:none}
+.ckrow{display:flex!important;align-items:center;gap:9px;cursor:pointer;text-transform:none!important;letter-spacing:.04em!important;font:600 13px var(--body)!important;color:var(--txt)!important}
+.ckrow input{accent-color:var(--volt);width:16px;height:16px}
+.tokrow{display:flex;gap:8px}
+.tokrow input{flex:1;font-family:var(--mono);font-size:12px}
+.hint{font-size:11.5px;color:var(--dim);margin-top:7px}
+.hint button{background:none;border:none;color:var(--info);cursor:pointer;font-size:11.5px;text-decoration:underline;padding:0}
+.rateinfo{font:600 12px var(--mono);color:var(--volt-deep);background:var(--inset);border:1px dashed var(--line);padding:9px 11px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;transform:skewX(-10deg);background:var(--volt);color:var(--ink);border:1px solid var(--volt);padding:11px 20px;font:700 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s var(--ease);text-decoration:none}
+.btn:hover{background:var(--volt-hot);transform:skewX(-10deg) translateY(-2px);box-shadow:0 0 24px rgba(237,255,0,.4)}
+.btn:active{transform:skewX(-10deg) translateY(0)}
+.btn.ghost{background:transparent;color:var(--volt);border-color:var(--line-v)}
+.btn.ghost:hover{background:rgba(237,255,0,.09);box-shadow:0 0 18px rgba(237,255,0,.15)}
+.btn.ink{background:var(--ink);color:var(--volt);border-color:var(--ink)}
+.btn.ink:hover{background:#181B0C;box-shadow:0 6px 22px rgba(10,11,4,.45)}
+.btn.inkline{background:transparent;color:var(--ink);border-color:rgba(10,11,4,.55)}
+.btn.inkline:hover{background:var(--ink);color:var(--volt)}
+.btn.tiny{padding:7px 13px;font-size:12px}
+.btn.full{width:100%}
+.btn.danger{color:var(--err);border-color:rgba(255,59,92,.45)}
+.btn.danger:hover{background:rgba(255,59,92,.1);box-shadow:0 0 18px rgba(255,59,92,.2)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.lnk{background:none;border:none;color:var(--info);font:600 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:2px 0;display:inline-flex;align-items:center;gap:5px}
+.lnk:hover{color:var(--volt)}
+.lnk .arr{transition:transform .25s;display:inline-block}
+.lnk.open .arr{transform:rotate(180deg)}
+main{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:calc(var(--hh) + 24px) clamp(14px,3vw,36px) 48px}
+section[id]{scroll-margin-top:calc(var(--hh) + 18px)}
+#netBanner{background:rgba(255,59,92,.08);border:1px solid rgba(255,59,92,.4);margin-bottom:18px}
+.nb-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;color:var(--err)}
+.nb-in p{flex:1;min-width:220px;font:500 13.5px var(--body);color:var(--txt)}
+.nb-btns{display:flex;gap:8px;align-items:center}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hero{display:grid;grid-template-columns:320px 1fr;border:1px solid var(--line);background:#050602;position:relative;overflow:hidden}
+.hero-lines{position:relative;min-height:400px;animation:fadeIn 1s both .05s}
+.hero-lines svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-slab{position:relative;margin-left:-64px;clip-path:polygon(64px 0,100% 0,100% 100%,0 100%);background:linear-gradient(100deg,#F7FF33 0%,#EAF700 48%,#C6D600 100%);padding:30px 36px 26px 104px;color:var(--ink);overflow:hidden;animation:slabIn .85s var(--ease) both .12s}
+@keyframes slabIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes nameIn{from{opacity:0;transform:skewX(-6deg) translateX(-34px)}to{opacity:1;transform:skewX(-6deg)}}
+.cut-top{position:absolute;top:0;left:40px;width:120px;height:44px;background:#050602;clip-path:polygon(0 0,100% 0,0 100%)}
+.cut-bot{position:absolute;bottom:0;left:0;width:90px;height:40px;background:#050602;clip-path:polygon(0 0,0 100%,100% 100%)}
+.hero-wm{position:absolute;right:-30px;bottom:-46px;width:280px;height:280px;opacity:.08;pointer-events:none}
+.hero-kicker{position:relative;z-index:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:700 12px var(--cond);letter-spacing:.2em;color:rgba(10,11,4,.78)}
+.srcchip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(10,11,4,.4);padding:3px 9px;font:700 10px var(--cond);letter-spacing:.16em}
+.srcchip .dot{width:6px;height:6px;border-radius:50%}
+.dot.d-ok{background:#0A0B04;animation:blink 1.6s infinite}
+.dot.d-warn{background:#7a5200}.dot.d-err{background:#a1122c}.dot.d-info{background:#0d5f80}.dot.d-dim{background:#4c503a}
+.hero-name{position:relative;z-index:1;font:400 clamp(46px,7vw,92px)/0.95 var(--disp);text-transform:uppercase;transform:skewX(-6deg);margin:12px 0;word-break:break-word;animation:nameIn .7s var(--ease) both .32s}
+.hero-desc{position:relative;z-index:1;font:500 15px/1.5 var(--body);color:rgba(10,11,4,.84);max-width:64ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero-topics{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 16px}
+.topic{font:600 11px var(--mono);border:1px solid rgba(10,11,4,.35);padding:3px 8px;color:rgba(10,11,4,.82);background:rgba(255,255,255,.12)}
+.hero-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px 30px;margin:4px 0 18px}
+.hstat b{display:flex;align-items:center;gap:7px;font:400 26px var(--disp)}
+.hstat span{font:700 10px var(--cond);letter-spacing:.18em;color:rgba(10,11,4,.62)}
+.hero-ctas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;border-top:1px solid rgba(10,11,4,.28);padding-top:14px;font:700 12.5px var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.hm0{display:inline-flex;gap:7px;align-items:center;color:rgba(10,11,4,.85);text-decoration:none}
+a.hm0:hover{color:var(--ink);text-decoration:underline}
+.pulse{width:9px;height:9px;background:var(--ink);border-radius:50%;position:relative;flex:none}
+.pulse::after{content:'';position:absolute;inset:-5px;border:2px solid rgba(10,11,4,.5);border-radius:50%;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.ticker{background:var(--volt);border-block:1px solid #000;overflow:hidden;height:42px;display:flex;align-items:center}
+.ticker-track{display:flex;width:max-content;animation:tickmove 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tk{display:flex;align-items:center;flex:none}
+.tk span{font:400 15px var(--disp);text-transform:uppercase;color:var(--ink);padding:0 16px;transform:skewX(-6deg);white-space:nowrap}
+.tk i{color:rgba(10,11,4,.55);font-style:normal;font-size:10px}
+@keyframes tickmove{to{transform:translateX(-50%)}}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:20px 0 4px}
+.kpi{position:relative;background:linear-gradient(180deg,#121408,#0D0F06);border:1px solid var(--line);padding:13px 14px 11px;transition:.25s var(--ease);overflow:hidden}
+.kpi::before{content:'';position:absolute;top:-1px;left:-1px;width:11px;height:11px;border-top:2px solid var(--volt);border-left:2px solid var(--volt)}
+.kpi:hover{transform:translateY(-4px);border-color:var(--line-v);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 20px rgba(237,255,0,.08)}
+.kpi .kl{font:700 10px var(--cond);letter-spacing:.18em;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.kpi .kv{font:400 30px/1.1 var(--disp);color:var(--volt);margin:6px 0 2px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .kv.txt{font-size:21px;padding-top:5px}
+.kpi .ks{font:600 11px var(--cond);letter-spacing:.05em;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kdelta{display:inline-flex;align-items:center;gap:3px;font:800 10px var(--cond);letter-spacing:.06em;padding:1px 6px;border:1px solid;margin-left:6px;vertical-align:4px}
+.kdelta.up{color:var(--ok);border-color:rgba(62,255,142,.4)}
+.kdelta.dn{color:var(--err);border-color:rgba(255,59,92,.4)}
+.kdelta.eq{color:var(--dim);border-color:var(--line)}
+.kspark{position:absolute;right:8px;bottom:8px;opacity:.9}
+/* structure */
+.cols{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:10px}
+.col-r{display:grid;gap:22px;min-width:0}
+.sec-head{position:relative;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 12px}
+.sec-head h2{font:400 clamp(24px,3vw,34px) var(--disp);text-transform:uppercase;transform:skewX(-6deg)}
+.sec-head h2 .slash{color:var(--volt);margin-right:6px}
+.sec-sub{font:600 12px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.idx-bg{position:absolute;right:0;top:-34px;font:400 104px var(--disp);color:transparent;-webkit-text-stroke:1px rgba(237,255,0,.12);pointer-events:none;user-select:none;line-height:1}
+.panel{position:relative;background:linear-gradient(180deg,#121408,#0D0F06);border:1px solid var(--line);padding:16px 18px}
+.panel::before{content:'';position:absolute;top:-1px;left:-1px;width:15px;height:15px;border-top:2px solid var(--volt);border-left:2px solid var(--volt)}
+.panel::after{content:'';position:absolute;top:9px;right:-7px;width:26px;height:3px;background:var(--volt);transform:rotate(-45deg);box-shadow:0 0 10px rgba(237,255,0,.5)}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ptitle{font:400 18px var(--disp);text-transform:uppercase;transform:skewX(-6deg)}
+.ptitle i{font-style:normal;color:var(--volt)}
+.pcount{font:700 11px var(--mono);color:var(--volt-deep);border:1px solid var(--line);background:var(--inset);padding:3px 8px}
+.ph .sp{flex:1}
+.pnote{font:500 11px var(--body);color:var(--dim);margin-top:9px}
+.newbtn{display:inline-flex;align-items:center;gap:6px;background:var(--volt);color:var(--ink);border:none;font:800 11px var(--cond);letter-spacing:.1em;padding:7px 11px;cursor:pointer;transform:skewX(-10deg);animation:glowPulse 2s infinite}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 6px rgba(237,255,0,.4)}50%{box-shadow:0 0 22px rgba(237,255,0,.8)}}
+.ctools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sel-wrap select,.stats-ctl select{appearance:none;-webkit-appearance:none;background:var(--inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23EDFF00' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);color:var(--txt);font:600 13px var(--cond);letter-spacing:.05em;padding:9px 34px 9px 12px;cursor:pointer;max-width:230px}
+.sel-wrap select:focus,.stats-ctl select:focus{border-color:var(--volt);outline:none}
+.search-wrap{position:relative;flex:1;min-width:210px}
+.search-wrap .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.search-wrap input{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--txt);font:500 14px var(--body);padding:9px 64px 9px 34px}
+.search-wrap input::placeholder{color:var(--dim)}
+.search-wrap input:focus{border-color:var(--volt);outline:none;box-shadow:0 0 16px rgba(237,255,0,.12)}
+#filterCount{position:absolute;right:11px;top:50%;transform:translateY(-50%);font:700 11px var(--cond);color:var(--volt-deep)}
+#feedFilters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.fchip{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--volt);border:none;padding:4px 9px;cursor:pointer;transform:skewX(-10deg)}
+.fchip.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.fchip:hover{background:var(--volt-hot)}
+.fchip.ghost:hover{color:var(--err);border-color:rgba(255,59,92,.4);background:transparent}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 10px var(--cond);letter-spacing:.09em;padding:2px 7px;border:1px solid var(--cc,var(--volt));color:var(--cc,var(--volt));text-transform:uppercase;background:rgba(0,0,0,.25);font-style:normal}
+.chip.v{--cc:var(--volt)}.chip.w{--cc:var(--warn)}.chip.m{--cc:var(--mag)}.chip.ok{--cc:var(--ok)}.chip.mu{--cc:var(--mut)}
+.chip.tiny{font-size:9px;padding:1px 5px}
+#commitList,#versionList{position:relative}
+#commitList::before,#versionList::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--volt),rgba(237,255,0,.06))}
+.cday{display:flex;align-items:baseline;gap:12px;margin:20px 0 8px;padding-left:26px;position:relative}
+.cday:first-child{margin-top:4px}
+.cday b{font:800 15px var(--cond);letter-spacing:.16em;color:var(--volt)}
+.cday span{font:600 11px var(--cond);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.cday::after{content:'';flex:1;height:1px;background:var(--line)}
+.commit{position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 10px 12px 26px;border:1px solid transparent;transition:.2s var(--ease)}
+.commit:hover{background:#12140A;border-color:var(--line);transform:translateX(3px)}
+.commit.isnew{background:rgba(237,255,0,.05);border-color:var(--line-v)}
+.cnode{position:absolute;left:4px;top:22px;width:9px;height:9px;background:var(--volt);transform:rotate(45deg)}
+.isnew .cnode{animation:nodePulse 1.5s infinite}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(237,255,0,.7)}50%{box-shadow:0 0 0 6px rgba(237,255,0,0)}}
+.cavatar{width:40px;height:40px;border:1px solid var(--line);background-size:cover;background-position:center;position:relative;flex:none}
+.cavatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cbody{min-width:0}
+.cmsg{font:600 14.5px/1.45 var(--body);color:var(--txt);margin-bottom:6px;word-break:break-word}
+.cmsg .chip{margin-left:8px;vertical-align:1px}
+.cfull,.rbody{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;font:400 12px/1.65 var(--mono);color:var(--mut);background:var(--inset);border-left:2px solid var(--line-v);padding:0 12px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.cfull.open,.rbody.open{max-height:340px;overflow:auto;padding:10px 12px}
+.rbody b{color:var(--txt)}.rbody code{color:var(--volt-deep);background:#14170A;padding:0 4px}
+.mdh{display:block;font:700 13px var(--cond);letter-spacing:.08em;color:var(--volt);text-transform:uppercase;margin:8px 0 3px}
+.cmeta{display:flex;flex-wrap:wrap;gap:7px 10px;align-items:center;font:600 12px var(--cond);letter-spacing:.04em;color:var(--mut)}
+.cmeta .who{color:var(--txt)}
+.cmeta time{color:var(--dim)}
+.sha{display:inline-flex;align-items:center;gap:5px;font:700 11px var(--mono);background:var(--inset);border:1px solid var(--line);color:var(--volt-deep);padding:3px 8px;cursor:pointer;transition:.2s}
+.sha:hover{color:var(--volt);border-color:var(--line-v)}
+.sha.did{color:var(--ok);border-color:var(--ok)}
+.gh{color:var(--dim);display:inline-flex;transition:.2s}
+.gh:hover{color:var(--volt)}
+.det{color:var(--mut)}
+.endcap{text-align:center;font:700 11px var(--cond);letter-spacing:.3em;color:var(--dim);margin-top:14px}
+#btnLoadMore{margin-top:14px}
+.sk{height:54px;margin:10px 0;background:linear-gradient(90deg,#101207 25%,#191C0D 50%,#101207 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.empty{display:grid;place-items:center;gap:9px;text-align:center;padding:36px 12px;color:var(--dim)}
+.empty b{font:400 22px var(--disp);color:var(--volt);transform:skewX(-6deg)}
+.empty p{font:400 13.5px var(--body);color:var(--mut);max-width:42ch}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{transform:skewX(-10deg);background:transparent;border:1px solid var(--line);color:var(--mut);font:800 12px var(--cond);letter-spacing:.12em;padding:8px 15px;cursor:pointer;transition:.2s}
+.tab b{font:700 11px var(--mono);color:var(--volt);margin-left:5px}
+.tab:hover{border-color:var(--line-v);color:var(--txt)}
+.tab.on{background:var(--volt);color:var(--ink);border-color:var(--volt);box-shadow:0 0 18px rgba(237,255,0,.3)}
+.tab.on b{color:var(--ink)}
+.rel{position:relative;padding:13px 10px 13px 26px;border-bottom:1px dashed var(--line)}
+.rel:last-child{border-bottom:none}
+.rel .cnode{top:20px}
+.rel.latest{background:rgba(237,255,0,.05);border-left:2px solid var(--volt)}
+.rhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rtag{font:700 16px var(--mono);color:var(--volt)}
+.rname{font:500 13.5px/1.45 var(--body);color:var(--txt);margin:7px 0 3px}
+.rmeta{font:600 12px var(--cond);color:var(--dim);letter-spacing:.05em;margin-bottom:5px}
+.assets{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.assets.open{max-height:280px;overflow:auto}
+.asset{display:grid;grid-template-columns:1fr auto auto auto;gap:9px;align-items:center;padding:7px 9px;background:var(--inset);border:1px solid var(--line);margin:5px 0}
+.an{font:600 11px var(--mono);color:var(--txt);word-break:break-all}
+.as,.ad{font:600 11px var(--cond);color:var(--mut);white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+.abtn{width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--line-v);color:var(--volt);transition:.2s}
+.abtn:hover{background:var(--volt);color:var(--ink)}
+.tagrow{padding:11px 10px 11px 26px}
+.tlinks{margin-left:auto;display:flex;gap:6px}
+.tlinks a{font:700 11px var(--cond);letter-spacing:.1em;border:1px solid var(--line);padding:3px 9px;color:var(--mut);text-decoration:none;transition:.2s}
+.tlinks a:hover{color:var(--volt);border-color:var(--line-v)}
+#sparkBox svg{width:100%;display:block}
+.sl{font:700 8px var(--cond);fill:var(--dim)}
+.axl{font:600 9px var(--cond);fill:var(--dim)}
+#sparkMeta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 12px var(--cond);letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+#sparkMeta b{font:400 24px var(--disp);color:var(--volt)}
+#sparkMeta span{color:var(--dim)}
+.langbar{display:flex;height:12px;border:1px solid var(--line);margin:12px 0 9px;overflow:hidden}
+.langbar i{display:block;height:100%;min-width:2px}
+.langnone{font:600 12px var(--cond);color:var(--dim);padding:0 6px}
+#langLegend{display:flex;flex-wrap:wrap;gap:6px 13px}
+.lg{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--cond);letter-spacing:.05em;color:var(--mut)}
+.lg i{width:8px;height:8px;flex:none}
+.lg b{color:var(--txt)}
+.switch{display:inline-flex;align-items:center;gap:8px;font:800 11px var(--cond);letter-spacing:.12em;padding:6px 10px;border:1px solid var(--line);background:var(--inset);color:var(--dim);cursor:pointer;transition:.2s}
+.switch i{width:24px;height:12px;border:1px solid currentColor;position:relative;flex:none}
+.switch i::after{content:'';position:absolute;left:1px;top:1px;width:8px;height:8px;background:currentColor;transition:left .2s}
+.switch.on{color:var(--volt);border-color:var(--line-v)}
+.switch.on i::after{left:13px}
+#repoList{max-height:432px;overflow:auto;padding-right:4px}
+.repo{width:100%;display:grid;grid-template-columns:26px 1fr auto;gap:11px;text-align:left;padding:11px 8px;background:transparent;border:none;border-bottom:1px solid #1A1D0B;cursor:pointer;transition:.15s;color:var(--txt)}
+.repo:hover{background:#12140A}
+.repo.act{background:rgba(237,255,0,.06);box-shadow:inset 3px 0 0 var(--volt)}
+.rk{font:700 11px var(--mono);color:var(--dim);padding-top:2px}
+.rm{min-width:0}
+.rm b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:600 14px var(--body)}
+.rm small{display:block;font:400 12px var(--body);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.rx{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rx time{font:600 11px var(--cond);color:var(--mut);white-space:nowrap}
+.rl{display:inline-flex;align-items:center;gap:5px;font:600 11px var(--cond);color:var(--dim)}
+.rl i{width:8px;height:8px;border-radius:50%}
+.rs{display:inline-flex;align-items:center;gap:4px;font:700 11px var(--cond);color:var(--volt-deep)}
+/* STATS */
+.stats-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.stats-ctl .cov{font:600 12px var(--cond);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.stats-ctl .cov b{color:var(--volt)}
+.stats-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.sg-8{grid-column:span 8}.sg-7{grid-column:span 7}.sg-5{grid-column:span 5}.sg-4{grid-column:span 4}
+.chart-svg{width:100%;display:block}
+.hm{display:flex;gap:8px;align-items:flex-start;overflow-x:auto;padding-bottom:4px}
+.hm-days{display:grid;grid-template-rows:repeat(7,13px);gap:3px;font:700 8px var(--cond);color:var(--dim);padding-top:17px}
+.hm-days span{height:13px;display:flex;align-items:center}
+.hm-main{flex:none}
+.hm-months{display:grid;grid-auto-flow:column;grid-auto-columns:16px;height:14px;font:700 9px var(--cond);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.hm-grid{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px}
+.hm-c{width:13px;height:13px;border:none;padding:0;background:#14170A;outline:1px solid #1E2210;cursor:default;transition:transform .12s}
+.hm-c.l1{background:rgba(237,255,0,.28);outline-color:transparent}
+.hm-c.l2{background:rgba(237,255,0,.5);outline-color:transparent}
+.hm-c.l3{background:rgba(237,255,0,.75);outline-color:transparent}
+.hm-c.l4{background:var(--volt);outline-color:transparent;box-shadow:0 0 6px rgba(237,255,0,.55)}
+.hm-c.click{cursor:pointer}
+.hm-c.click:hover{transform:scale(1.4);outline:1px solid var(--volt-hot);z-index:2;position:relative}
+.hm-c.pre{opacity:.28}
+.hm-c.today{outline:1px solid var(--info)}
+.hm-f{width:13px;height:13px;visibility:hidden}
+.hm-foot{display:flex;align-items:center;gap:8px;justify-content:flex-end;font:600 10px var(--cond);color:var(--dim);margin-top:8px;letter-spacing:.08em;text-transform:uppercase}
+.hm-foot i{width:11px;height:11px;display:inline-block}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.rec{background:var(--inset);border:1px solid var(--line);padding:8px 10px;transition:.2s}
+.rec:hover{border-color:var(--line-v)}
+.rec .rl2{font:700 9.5px var(--cond);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;display:flex;gap:5px;align-items:center}
+.rec .rv2{font:700 14px var(--cond);color:var(--txt);margin-top:2px;letter-spacing:.02em}
+.rec .rv2 b{color:var(--volt)}
+.rec .rv2 small{color:var(--mut);font-weight:600}
+.donut-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;flex:none}
+.donut .seg{cursor:pointer;transition:stroke-width .18s,opacity .18s}
+.donut .seg:hover{stroke-width:30}
+.donut .ctr{font:400 26px var(--disp);fill:var(--volt)}
+.donut .ctr2{font:700 9px var(--cond);fill:var(--dim);letter-spacing:.18em}
+.dlegend{flex:1;min-width:150px;display:grid;gap:5px}
+.dl-row{display:flex;align-items:center;gap:8px;font:600 12px var(--cond);letter-spacing:.04em;color:var(--mut);background:none;border:none;padding:3px 4px;cursor:pointer;text-align:left;transition:.15s;width:100%}
+.dl-row:hover{background:#14170A;color:var(--txt)}
+.dl-row i{width:9px;height:9px;flex:none}
+.dl-row b{color:var(--txt);margin-left:auto;font-family:var(--mono);font-size:11px}
+.dl-row small{color:var(--dim);min-width:44px;text-align:right}
+.cmp-tabs{display:flex;gap:6px;margin-bottom:10px}
+.cmp-tab{font:800 10.5px var(--cond);letter-spacing:.12em;padding:5px 10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;transform:skewX(-10deg)}
+.cmp-tab.on{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.cmp-row{display:grid;grid-template-columns:118px 1fr 74px;gap:9px;align-items:center;padding:5px 4px;background:none;border:none;width:100%;cursor:pointer;text-align:left;color:var(--txt);transition:.15s}
+.cmp-row:hover{background:#14170A}
+.cmp-row.act{box-shadow:inset 3px 0 0 var(--volt);background:rgba(237,255,0,.05)}
+.cmp-name{font:600 12px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.cmp-name i{width:8px;height:8px;border-radius:50%;flex:none}
+.cmp-track{height:12px;background:var(--inset);border:1px solid var(--line);position:relative;overflow:hidden}
+.cmp-bar{position:absolute;inset:0 auto 0 0;width:0;transition:width .7s var(--ease)}
+.cmp-val{font:700 11px var(--cond);color:var(--mut);text-align:right;white-space:nowrap}
+#chartTip{position:fixed;z-index:96;pointer-events:none;background:#0C0E05;border:1px solid var(--volt);color:var(--txt);font:600 12px var(--cond);letter-spacing:.04em;padding:7px 10px;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 14px rgba(237,255,0,.15);opacity:0;transition:opacity .12s;white-space:pre-line}
+#chartTip.show{opacity:1}
+#chartTip b{color:var(--volt)}
+.cum-leg{display:flex;gap:14px;flex-wrap:wrap;font:600 11px var(--cond);letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin-top:6px}
+.cum-leg i{width:14px;height:3px;display:inline-block;vertical-align:3px;margin-right:5px}
+footer{position:relative;z-index:1;background:#0A0C04;border-top:1px solid var(--line);padding:36px clamp(14px,3vw,36px) 22px;margin-top:26px}
+.fgrid{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:28px}
+.fbrand{display:flex;gap:12px;align-items:flex-start}
+.fbrand svg{width:38px;height:38px;flex:none}
+.fbrand b{font:400 18px var(--disp);transform:skewX(-6deg);display:block}
+.fbrand b em{font-style:normal;color:var(--volt)}
+.fbrand p{font:400 12.5px/1.6 var(--body);color:var(--dim);max-width:46ch;margin-top:6px}
+.fcol h4{font:800 12px var(--cond);letter-spacing:.22em;color:var(--volt);margin-bottom:11px}
+.fcol p{font:500 12.5px var(--body);color:var(--mut);margin-bottom:6px}
+kbd{font:700 11px var(--mono);border:1px solid var(--line);background:var(--inset);color:var(--volt-deep);padding:2px 7px;margin-right:6px}
+.fbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.fline{max-width:1380px;margin:26px auto 0;border-top:1px dashed var(--line);padding-top:15px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font:600 11.5px var(--cond);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.fline a{color:var(--volt-deep);text-decoration:none}
+.fline a:hover{color:var(--volt)}
+#toastHost{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;gap:10px;max-width:min(390px,calc(100vw - 24px))}
+.toast{--tc:var(--volt);display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--tc);border-left:4px solid var(--tc);padding:12px 13px;opacity:0;transform:translateY(14px);transition:.3s var(--ease);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.toast.show{opacity:1;transform:none}
+.toast.t-ok{--tc:var(--ok)}.toast.t-warn{--tc:var(--warn)}.toast.t-err{--tc:var(--err)}.toast.t-info{--tc:var(--info)}
+.ticon{color:var(--tc);display:inline-flex}
+.toast p{flex:1;font:500 13px/1.4 var(--body);color:var(--txt)}
+.tact{font:800 11px var(--cond);letter-spacing:.1em;color:var(--volt);border:1px solid var(--line-v);background:transparent;padding:6px 10px;cursor:pointer;transition:.2s;white-space:nowrap}
+.tact:hover{background:var(--volt);color:var(--ink)}
+.tx{background:none;border:none;color:var(--dim);cursor:pointer;display:inline-flex;padding:2px}
+.tx:hover{color:var(--txt)}
+@media (max-width:1120px){.btag{display:none}.kpis{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:1080px){.cols{grid-template-columns:1fr}.idx-bg{font-size:80px;top:-24px}.sg-8,.sg-7,.sg-5,.sg-4{grid-column:span 12}}
+@media (max-width:900px){
+ :root{--hh:104px}
+ .brand,.hctl{height:60px}
+ .nav{order:3;flex:1 0 100%;overflow-x:auto;margin:0;border-top:1px solid var(--line);padding:4px 0 6px;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero-lines{min-height:120px;height:120px}
+ .hero-slab{margin-left:0;margin-top:-34px;clip-path:polygon(0 34px,100% 0,100% 100%,0 100%);padding:52px 18px 22px}
+ .cut-top,.cut-bot{display:none}
+ .hero-wm{width:200px;height:200px;right:-40px;bottom:-30px}
+ .hero-name{font-size:clamp(40px,11vw,64px)}
+ .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+ .status span{display:none}.status{padding:7px 8px}.livechip{padding:7px 8px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .hero-stats{gap:12px 20px}.hstat b{font-size:21px}
+ #toastHost{right:12px;left:12px;max-width:none}
+ .asset{grid-template-columns:1fr auto auto}.asset .ad{display:none}
+ .rec-grid{grid-template-columns:1fr}
+ .cmp-row{grid-template-columns:92px 1fr 64px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .ticker-track{animation:none}
+ html{scroll-behavior:auto}
+}
+html.stats-embed body{min-height:0}
+html.stats-embed #bgfx,html.stats-embed .shard,html.stats-embed #grain,
+html.stats-embed #siteHeader,html.stats-embed .ticker,
+html.stats-embed .cols,html.stats-embed #stats,html.stats-embed footer,
+html.stats-embed #chartTip,html.stats-embed #toastHost{display:none!important}
+html.stats-embed main{max-width:1100px;padding:8px}
+html.stats-embed #projet{padding:0}
+html.stats-embed .hero{grid-template-columns:1fr}
+html.stats-embed .hero-lines,html.stats-embed .hero-wm{display:none}
+html.stats-embed .hero-slab{margin:0;clip-path:none;padding:18px 20px}
+html.stats-embed .cut-top,html.stats-embed .cut-bot{display:none}
+html.stats-embed .hero-name{font-size:clamp(36px,6vw,64px)}
+html.stats-embed .hero-desc{-webkit-line-clamp:2}
+html.stats-embed .hero-topics,html.stats-embed .hero-ctas,html.stats-embed .hero-meta{display:none}
+html.stats-embed .hero-stats{margin:10px 0 0;gap:10px 22px}
+html.stats-embed .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0}
+html.stats-embed .kpi{padding:10px}
+html.stats-embed .kpi .kv{font-size:clamp(20px,3vw,27px)}
+html.stats-embed .kpi .kl{font-size:9px}
+html.stats-embed .kpi .ks{white-space:normal}
+@media(max-width:560px){
+ html.stats-embed .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("stats-embed");</script>
+</head>
+<body>
+<div id="bgfx" aria-hidden="true"></div>
+<div class="shard s1" aria-hidden="true"></div><div class="shard s2" aria-hidden="true"></div><div class="shard s3" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="siteHeader">
+  <a class="brand" href="#projet" aria-label="SF PULSE — accueil">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#EDFF00"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#EDFF00"/></svg>
+    <span class="bname">SF<em>PULSE</em></span>
+    <span class="btag">VEILLE GITHUB · STEF302</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#projet" class="on">Projet</a><a href="#commits">Commits</a><a href="#versions">Versions</a><a href="#depots">Dépôts</a><a href="#stats">Stats</a>
+  </nav>
+  <div class="hctl">
+    <div id="statusChip" class="status s-warn" title="État de la synchronisation"><i class="dot"></i><span id="statusTxt">SYNC</span></div>
+    <button id="liveChip" class="livechip" data-action="toggle-live" title="Veille automatique on/off"><span id="liveTxt">LIVE · 90s</span></button>
+    <button id="btnRefresh" class="ibtn refresh" data-action="refresh" aria-label="Rafraîchir (R)" title="Rafraîchir (R)">
+      <svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle class="rbg" cx="16" cy="16" r="13"/><circle id="ringFg" class="rfg" cx="16" cy="16" r="13" stroke-dasharray="81.68" stroke-dashoffset="0" transform="rotate(-90 16 16)"/></svg>
+      <svg class="ic ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+    </button>
+    <button id="btnSound" class="ibtn" data-action="toggle-sound" aria-label="Son (M)" aria-pressed="true" title="Son (M)">
+      <svg id="icoSoundOn" class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+      <svg id="icoSoundOff" class="ic hide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg>
+    </button>
+    <button id="btnSettings" class="ibtn" data-action="open-settings" aria-label="Réglages" title="Réglages">
+      <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7m-10 10-2.1 2.1"/></svg>
+    </button>
+  </div>
+  <div id="settingsPop" hidden>
+    <h3>RÉGLAGES ⚙</h3>
+    <label for="intervalSelect">Intervalle d'actualisation</label>
+    <select id="intervalSelect"><option value="30">30 secondes</option><option value="60">60 secondes</option><option value="90" selected>90 secondes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select>
+    <label class="ckrow"><input type="checkbox" id="notifyToggle"> Notifications bureau (nouveaux commits)</label>
+    <label for="tokenInput">Jeton GitHub (optionnel)</label>
+    <div class="tokrow"><input id="tokenInput" type="password" placeholder="ghp_… → 5 000 req/h" autocomplete="off"><button class="btn tiny" data-action="save-token">OK</button></div>
+    <p class="hint">Stocké uniquement dans ce navigateur. <button data-action="clear-token">Retirer le jeton</button></p>
+    <div id="rateInfo" class="rateinfo">API : —</div>
+    <button class="btn ghost danger full" data-action="clear-cache">Vider le cache local</button>
+  </div>
+</header>
+
+<main>
+  <div id="netBanner" hidden></div>
+
+  <section id="projet" aria-label="Dernier projet modifié">
+    <div class="hero">
+      <div class="hero-lines" aria-hidden="true">
+        <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#EDFF00">
+            <line x1="-20" y1="-40" x2="312" y2="208" stroke-width="3" opacity=".4"/><line x1="-20" y1="12" x2="312" y2="209" stroke-width="6" opacity=".75"/><line x1="-20" y1="56" x2="312" y2="209" stroke-width="2" opacity=".45"/><line x1="-20" y1="96" x2="312" y2="210" stroke-width="9" opacity=".9"/><line x1="-20" y1="132" x2="312" y2="210" stroke-width="4" opacity=".55"/><line x1="-20" y1="162" x2="312" y2="210" stroke-width="12" opacity="1"/><line x1="-20" y1="186" x2="312" y2="210" stroke-width="3" opacity=".5"/><line x1="-20" y1="210" x2="312" y2="210" stroke-width="14" opacity="1"/><line x1="-20" y1="236" x2="312" y2="211" stroke-width="5" opacity=".6"/><line x1="-20" y1="264" x2="312" y2="211" stroke-width="10" opacity=".95"/><line x1="-20" y1="296" x2="312" y2="211" stroke-width="3" opacity=".45"/><line x1="-20" y1="332" x2="312" y2="212" stroke-width="7" opacity=".8"/><line x1="-20" y1="374" x2="312" y2="212" stroke-width="4" opacity=".5"/><line x1="-20" y1="422" x2="312" y2="212" stroke-width="8" opacity=".85"/><line x1="-20" y1="470" x2="312" y2="213" stroke-width="3" opacity=".4"/>
+          </g>
+          <polygon points="236,148 360,186 360,164" fill="#050602"/><polygon points="228,268 360,236 360,256" fill="#050602"/>
+          <rect x="303" y="185" width="56" height="56" fill="#050602" transform="rotate(45 331 213)"/>
+          <g transform="translate(300,182) scale(0.062)"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#EDFF00"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#EDFF00"/></g>
+        </svg>
+      </div>
+      <div class="hero-slab">
+        <div class="cut-top" aria-hidden="true"></div><div class="cut-bot" aria-hidden="true"></div>
+        <svg class="hero-wm" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#0A0B04"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#0A0B04"/></svg>
+        <div class="hero-kicker"><span>◆ DERNIER PROJET MODIFIÉ</span><span id="heroSource" class="srcchip"><i class="dot d-warn"></i>SYNC</span></div>
+        <h1 id="heroName" class="hero-name">ROSE</h1>
+        <p id="heroDesc" class="hero-desc"></p>
+        <div id="heroTopics" class="hero-topics"></div>
+        <div id="heroStats" class="hero-stats"></div>
+        <div class="hero-ctas">
+          <a id="aGithub" class="btn ink" href="https://github.com/Stef302" target="_blank" rel="noopener">VOIR SUR GITHUB ↗</a>
+          <button class="btn inkline" data-action="copy-clone">COPIER GIT CLONE</button>
+          <a id="aZip" class="btn inkline" href="https://github.com/Stef302" target="_blank" rel="noopener">ZIP ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span class="hm0"><i class="pulse"></i>PUSHÉ <time id="heroPushed" data-ts="0">—</time></span>
+          <span class="hm0" id="heroBranch">main</span><span class="hm0" id="heroVersion">—</span><span class="hm0" id="heroLicense">—</span>
+          <a class="hm0 hide" id="heroSite" href="#" target="_blank" rel="noopener">SITE ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div id="tickerTrack" class="ticker-track"></div></div>
+
+    <div class="kpis rv" id="kpis">
+      <div class="kpi"><span class="kl">◆ COMMITS ANALYSÉS</span><b class="kv" id="kv1">0</b><span class="ks" id="ks1">—</span></div>
+      <div class="kpi"><span class="kl">◆ RYTHME 7 J<span id="kd2"></span></span><b class="kv" id="kv2">0</b><span class="ks" id="ks2">—</span><svg class="kspark" id="kspark2" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"></svg></div>
+      <div class="kpi"><span class="kl">◆ SÉRIE EN COURS</span><b class="kv" id="kv3">0</b><span class="ks" id="ks3">—</span></div>
+      <div class="kpi"><span class="kl">◆ 30 JOURS<span id="kd4"></span></span><b class="kv" id="kv4">0</b><span class="ks" id="ks4">—</span></div>
+      <div class="kpi"><span class="kl">◆ DERNIÈRE VERSION</span><b class="kv txt" id="kv5">—</b><span class="ks" id="ks5">—</span></div>
+      <div class="kpi"><span class="kl">◆ TÉLÉCHARGEMENTS</span><b class="kv" id="kv6">0</b><span class="ks" id="ks6">—</span></div>
+      <div class="kpi"><span class="kl">◆ LANGAGES</span><b class="kv" id="kv7">0</b><span class="ks" id="ks7">—</span></div>
+      <div class="kpi"><span class="kl">◆ ÉTOILES COMPTE</span><b class="kv" id="kv8">0</b><span class="ks" id="ks8">—</span></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section id="commits">
+      <div class="sec-head rv"><h2><span class="slash">//</span>COMMITS</h2><span class="sec-sub">Flux du projet suivi</span><span class="idx-bg">01</span></div>
+      <div class="panel rv" style="--d:.08s">
+        <div class="ph"><span class="ptitle"><i>◆</i> DERNIERS COMMITS</span><span id="commitCount" class="pcount">—</span><span class="sp"></span><span id="newWrap"></span></div>
+        <div class="ctools">
+          <span class="sel-wrap"><select id="branchSelect" aria-label="Branche suivie"></select></span>
+          <span class="search-wrap">
+            <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Filtrer les commits…  ( / )" aria-label="Filtrer les commits"><span id="filterCount"></span>
+          </span>
+          <button class="ibtn" data-action="copy-summary" aria-label="Copier le résumé Markdown" title="Résumé Markdown"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
+          <button class="ibtn" data-action="export" aria-label="Exporter en JSON" title="Export JSON"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg></button>
+        </div>
+        <div id="feedFilters"></div>
+        <div id="commitList" aria-live="polite"></div>
+        <button id="btnLoadMore" class="btn ghost full" data-action="loadmore" hidden>CHARGER PLUS</button>
+        <p id="endCap" class="endcap" hidden>— FIN DU FLUX CHARGÉ —</p>
+      </div>
+    </section>
+
+    <div class="col-r">
+      <section id="versions">
+        <div class="sec-head rv"><h2><span class="slash">//</span>VERSIONS</h2><span class="sec-sub">Releases & tags</span><span class="idx-bg">02</span></div>
+        <div class="panel rv" style="--d:.12s">
+          <div class="tabs"><button id="tabReleases" class="tab on" data-action="tab" data-tab="releases">RELEASES <b>0</b></button><button id="tabTags" class="tab" data-action="tab" data-tab="tags">TAGS <b>0</b></button></div>
+          <div id="versionList"></div>
+        </div>
+      </section>
+      <section id="activite">
+        <div class="sec-head rv"><h2><span class="slash">//</span>APERÇU</h2><span class="sec-sub">14 jours & langages</span><span class="idx-bg">03</span></div>
+        <div class="panel rv" style="--d:.16s">
+          <div id="sparkMeta"></div><div id="sparkBox"></div>
+          <div id="langBar" class="langbar"></div><div id="langLegend"></div>
+          <p class="pnote">Analyse complète plus bas ↓ section STATS.</p>
+        </div>
+      </section>
+      <section id="depots">
+        <div class="sec-head rv"><h2><span class="slash">//</span>DÉPÔTS</h2><span class="sec-sub">Classés par dernier push</span><span class="idx-bg">04</span></div>
+        <div class="panel rv" style="--d:.2s">
+          <div class="ph"><span class="ptitle"><i>◆</i> STEF302</span><span class="pcount"><span id="repoCount">0</span> DÉPÔTS</span><span class="sp"></span><span id="repoFilterWrap"></span><span id="followWrap"></span></div>
+          <div id="repoList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ STATISTIQUES ============ -->
+  <section id="stats">
+    <div class="sec-head rv"><h2><span class="slash">//</span>STATISTIQUES</h2><span class="sec-sub">Laboratoire d'analyse du dépôt</span><span class="idx-bg">05</span></div>
+    <div class="stats-ctl rv">
+      <div class="tabs" id="rangeTabs" style="margin:0">
+        <button class="tab" data-action="range" data-range="7">7 J</button>
+        <button class="tab" data-action="range" data-range="14">14 J</button>
+        <button class="tab" data-action="range" data-range="30">30 J</button>
+        <button class="tab on" data-action="range" data-range="all">TOUT</button>
+      </div>
+      <select id="depthSelect" aria-label="Profondeur d'analyse"><option value="100">Profondeur : 100</option><option value="300" selected>Profondeur : 300</option><option value="500">Profondeur : 500</option></select>
+      <button id="btnDeep" class="btn tiny ghost" data-action="deep">ANALYSER +100</button>
+      <span class="cov" id="coverageTxt">—</span>
+    </div>
+    <div class="stats-grid">
+      <div class="panel sg-8 rv"><div class="ph"><span class="ptitle"><i>◆</i> HEATMAP · 12 SEMAINES</span><span class="sp"></span><span class="pcount" id="hmPic">—</span></div>
+        <div id="heatmapBox"></div>
+        <div class="hm-foot"><span>moins</span><i style="background:#14170A;outline:1px solid #1E2210"></i><i style="background:rgba(237,255,0,.28)"></i><i style="background:rgba(237,255,0,.5)"></i><i style="background:rgba(237,255,0,.75)"></i><i style="background:var(--volt)"></i><span>plus</span></div>
+        <p class="pnote">Clic sur un jour → filtre le flux de commits. Cases atténuées = avant la création du dépôt.</p>
+      </div>
+      <div class="panel sg-4 rv" style="--d:.06s"><div class="ph"><span class="ptitle"><i>◆</i> RECORDS & FAITS</span></div><div id="recordsBox" class="rec-grid"></div></div>
+
+      <div class="panel sg-8 rv"><div class="ph"><span class="ptitle"><i>◆</i> CUMUL & VÉLOCITÉ</span><span class="sp"></span><span class="pcount" id="cumCount">—</span></div>
+        <div id="cumBox"></div>
+        <div class="cum-leg"><span><i style="background:var(--volt)"></i>Cumul de commits (axe gauche)</span><span><i style="background:var(--info)"></i>Moyenne 7 jours (axe droit)</span></div>
+        <p class="pnote">Survole la courbe pour le détail · clic = filtrer le flux sur ce jour.</p>
+      </div>
+      <div class="panel sg-4 rv" style="--d:.06s"><div class="ph"><span class="ptitle"><i>◆</i> TYPES DE COMMITS</span></div>
+        <div class="donut-wrap"><div id="catBox"></div><div id="catLegend" class="dlegend"></div></div>
+        <p class="pnote">Clic sur un type → filtre le flux.</p>
+      </div>
+
+      <div class="panel sg-4 rv"><div class="ph"><span class="ptitle"><i>◆</i> RYTHME HORAIRE</span></div><div id="hourBox"></div><p class="pnote" id="hourMeta">—</p></div>
+      <div class="panel sg-4 rv" style="--d:.05s"><div class="ph"><span class="ptitle"><i>◆</i> JOURS DE SEMAINE</span></div><div id="dowBox"></div><p class="pnote" id="dowMeta">—</p></div>
+      <div class="panel sg-4 rv" style="--d:.1s"><div class="ph"><span class="ptitle"><i>◆</i> LANGAGES</span></div>
+        <div class="donut-wrap"><div id="langDBox"></div><div id="langDLegend" class="dlegend"></div></div>
+        <p class="pnote">Clic sur un langage → filtre les dépôts.</p>
+      </div>
+
+      <div class="panel sg-7 rv"><div class="ph"><span class="ptitle"><i>◆</i> CADENCE DES VERSIONS</span><span class="sp"></span><span class="pcount" id="relCount2">—</span></div><div id="relChartBox"></div><p class="pnote" id="relChartMeta">—</p></div>
+      <div class="panel sg-5 rv" style="--d:.06s"><div class="ph"><span class="ptitle"><i>◆</i> COMPARATEUR DÉPÔTS</span></div>
+        <div class="cmp-tabs" id="cmpTabs">
+          <button class="cmp-tab on" data-action="metric" data-m="size">TAILLE</button>
+          <button class="cmp-tab" data-action="metric" data-m="stars">ÉTOILES</button>
+          <button class="cmp-tab" data-action="metric" data-m="push">FRAÎCHEUR</button>
+        </div>
+        <div id="cmpBox"></div>
+        <p class="pnote">Clic sur une ligne → suivre ce dépôt. Taille en échelle racine (lisibilité).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M318 183H905L779 306H391L366 358H531L436 578H511L490 661H99L219 527H371L391 487H272L199 398L247 252Z" fill="#EDFF00"/><path d="M577 358H886L769 477H681L661 517H827L438 817L582 577H477Z" fill="#EDFF00"/></svg>
+      <div><b>SF<em>PULSE</em></b><p>Veille GitHub pour <strong>Stef302</strong> : dernier projet poussé, commits, versions, statistiques et graphiques en direct. Palette jaune fluo & noir inspirée de Team Vitality — projet non affilié. Données : API publique GitHub.</p></div>
+    </div>
+    <div class="fcol"><h4>RACCOURCIS</h4><p><kbd>R</kbd> Rafraîchir</p><p><kbd>/</kbd> Filtrer les commits</p><p><kbd>S</kbd> Aller aux stats</p><p><kbd>M</kbd> Son on/off</p><p><kbd>Échap</kbd> Fermer les réglages</p></div>
+    <div class="fcol"><h4>SYNCHRO</h4><p id="footSync">—</p><p id="footRate">API : —</p>
+      <div class="fbtns"><button class="btn tiny" data-action="export">EXPORT JSON</button><button class="btn tiny ghost" data-action="copy-summary">COPIER LE RÉSUMÉ</button></div>
+    </div>
+  </div>
+  <div class="fline"><span>© 2026 Stefan Sachelaru · SF PULSE ⚡</span><span><a href="https://github.com/Stef302" target="_blank" rel="noopener">github.com/Stef302</a> · <a href="https://stef302.me" target="_blank" rel="noopener">stef302.me</a></span></div>
+</footer>
+
+<div id="toastHost" aria-live="polite"></div>
+<div id="chartTip" role="tooltip"></div>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style><div style="position:fixed;inset:auto 12px 12px;z-index:200;background:#EDFF00;color:#0A0B04;padding:14px;font-weight:700">Active JavaScript pour profiter de la veille en direct.</div></noscript>
+
+<script>
+"use strict";
+const API="https://api.github.com",USER="Stef302";
+const K={set:"sfpulse.settings",cache:"sfpulse.cache.v2",etags:"sfpulse.etags",seen:"sfpulse.seen",rec:"sfpulse.records"};
+const AVATAR="https://avatars.githubusercontent.com/u/147503132?v=4";
+const GHURL=s=>"https://github.com/Stef302/Rose/commit/"+s;
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CAT_COLORS={FIX:"#EDFF00",FEAT:"#3EFF8E",DOCS:"#3EC9FF",REVERT:"#FF3B5C",SCRIPTS:"#FFB300",BUILD:"#FFB300",CI:"#FFB300",CHORE:"#FFB300",THORN:"#FF2E88",TUI:"#9A6BFF",CODE:"#8A9070"};
+
+/* ---- Instantané réel (17 déc. 2026) — remplacé par le direct dès la synchro ---- */
+const SEED={
+ at:Date.parse("2026-12-17T09:00:00Z"),
+ user:{login:"Stef302",name:"Stefan Sachelaru",avatar:AVATAR,bio:"A simple developper",followers:0,repos:17,url:"https://github.com/Stef302",blog:"https://stef302.me",location:"France",created:Date.parse("2023-10-10T10:43:20Z")},
+ repos:[
+  {name:"Rose",full:"Stef302/Rose",desc:"Rose — le langage compilé en français : arithmétique exacte, LaTeX automatique, moteur Rust (interprète · JIT Cranelift · AOT LLVM ORC · WASM), opérateurs ! # ? $. v0.1.96",lang:"HTML",stars:1,forks:0,issues:1,pushed:Date.parse("2026-12-16T14:36:41Z"),created:Date.parse("2026-10-28T19:00:40Z"),branch:"main",license:"MIT",sizeKB:653861,topics:["arithmetique-exacte","compilateur","francais","jit","langage","latex","llvm","rust","velopack","wasm"],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/Rose",clone:"https://github.com/Stef302/Rose.git",zip:"https://github.com/Stef302/Rose/archive/refs/heads/main.zip"},
+  {name:"MonOS64-site",full:"Stef302/MonOS64-site",desc:"MonOS64 en ligne : VM x86_64 v86 (WebAssembly) pour essayer l'ISO dans le navigateur",lang:"HTML",stars:0,forks:0,issues:0,pushed:Date.parse("2026-12-15T19:43:09Z"),created:Date.parse("2026-12-10T19:22:06Z"),branch:"main",license:"",sizeKB:30213,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/MonOS64-site",clone:"https://github.com/Stef302/MonOS64-site.git",zip:"https://github.com/Stef302/MonOS64-site/archive/refs/heads/main.zip"},
+  {name:"Stef302",full:"Stef302/Stef302",desc:"Profil GitHub — README de présentation",lang:"HTML",stars:1,forks:0,issues:0,pushed:Date.parse("2026-12-07T21:22:55Z"),created:Date.parse("2026-10-23T20:09:17Z"),branch:"main",license:"",sizeKB:197,topics:[],fork:false,archived:false,homepage:"https://stef302.vercel.app",url:"https://github.com/Stef302/Stef302",clone:"https://github.com/Stef302/Stef302.git",zip:"https://github.com/Stef302/Stef302/archive/refs/heads/main.zip"},
+  {name:"Rose-skill",full:"Stef302/Rose-skill",desc:"Skill opencode pour le langage Rose (compilé en français) — syntaxe complète, CLI, AOT, REPL",lang:null,stars:0,forks:0,issues:0,pushed:Date.parse("2026-12-01T06:27:46Z"),created:Date.parse("2026-11-15T15:27:32Z"),branch:"main",license:"",sizeKB:157,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/Rose-skill",clone:"https://github.com/Stef302/Rose-skill.git",zip:"https://github.com/Stef302/Rose-skill/archive/refs/heads/main.zip"},
+  {name:"Stef302.github.io",full:"Stef302/Stef302.github.io",desc:"Page GitHub Pages",lang:"HTML",stars:0,forks:0,issues:0,pushed:Date.parse("2026-11-20T19:05:05Z"),created:Date.parse("2026-11-17T20:08:09Z"),branch:"main",license:"",sizeKB:1,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/Stef302.github.io",clone:"https://github.com/Stef302/Stef302.github.io.git",zip:"https://github.com/Stef302/Stef302.github.io/archive/refs/heads/main.zip"},
+  {name:"volt-feed",full:"Stef302/volt-feed",desc:"Flux RSS public des actualités Volt ⚡ — mis à jour automatiquement par volt-dev.",lang:null,stars:0,forks:0,issues:0,pushed:Date.parse("2026-10-14T11:58:59Z"),created:Date.parse("2026-10-06T07:18:12Z"),branch:"main",license:"",sizeKB:23,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/volt-feed",clone:"https://github.com/Stef302/volt-feed.git",zip:"https://github.com/Stef302/volt-feed/archive/refs/heads/main.zip"},
+  {name:"volt-privacy-policy",full:"Stef302/volt-privacy-policy",desc:"Politique de confidentialité de Volt",lang:"HTML",stars:0,forks:0,issues:0,pushed:Date.parse("2026-09-13T17:42:08Z"),created:Date.parse("2025-09-20T08:33:11Z"),branch:"main",license:"",sizeKB:22,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/volt-privacy-policy",clone:"https://github.com/Stef302/volt-privacy-policy.git",zip:"https://github.com/Stef302/volt-privacy-policy/archive/refs/heads/main.zip"},
+  {name:"harpok",full:"Stef302/harpok",desc:"Petit projet web",lang:"HTML",stars:0,forks:0,issues:0,pushed:Date.parse("2026-08-26T11:53:10Z"),created:Date.parse("2026-08-26T11:51:43Z"),branch:"main",license:"",sizeKB:3,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/harpok",clone:"https://github.com/Stef302/harpok.git",zip:"https://github.com/Stef302/harpok/archive/refs/heads/main.zip"},
+  {name:"CNU",full:"Stef302/CNU",desc:"CNU — compteur / horloge mondiale",lang:"HTML",stars:0,forks:0,issues:0,pushed:Date.parse("2026-07-16T09:25:46Z"),created:Date.parse("2026-07-15T21:32:22Z"),branch:"main",license:"",sizeKB:78,topics:[],fork:false,archived:false,homepage:"https://cnu-time.vercel.app",url:"https://github.com/Stef302/CNU",clone:"https://github.com/Stef302/CNU.git",zip:"https://github.com/Stef302/CNU/archive/refs/heads/main.zip"},
+  {name:"chronosglobe",full:"Stef302/chronosglobe",desc:"my app globe",lang:null,stars:0,forks:0,issues:0,pushed:Date.parse("2026-03-22T14:16:11Z"),created:Date.parse("2026-03-22T14:16:09Z"),branch:"main",license:"",sizeKB:1,topics:[],fork:false,archived:false,homepage:"",url:"https://github.com/Stef302/chronosglobe",clone:"https://github.com/Stef302/chronosglobe.git",zip:"https://github.com/Stef302/chronosglobe/archive/refs/heads/main.zip"}
+ ],
+ commits:[
+  {sha:"4a542ef95e2dc37407f0eafef5b860a507660e39",url:GHURL("4a542ef95e2dc37407f0eafef5b860a507660e39"),msg:"scripts: emit_win_pe.sh — émet le PE Windows à partir du RIR réassemblé (shards)",body:"Preuve : PE Windows émis (3353088 o), validé (PE32+ console x86-64), icône fleur posée (6 images RT_ICON + RT_GROUP_ICON), rose.exe final 3489280 o.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-16T14:27:06Z"),verified:false},
+  {sha:"c78f0dd2617b9bd9a65f9545a9fb63450afb4580",url:GHURL("c78f0dd2617b9bd9a65f9545a9fb63450afb4580"),msg:"Revert \"fix: listes locales indépendantes (bug listes partagées 0.1.98)\"",body:"This reverts commit 6dea24930c52b5aabe89461bf1c89c2c22bdfd52.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-16T06:48:27Z"),verified:false},
+  {sha:"1f1992b1e40a77c72f81225b588407b72b945183",url:GHURL("1f1992b1e40a77c72f81225b588407b72b945183"),msg:"docs: echec de la correction des listes partagees (commit 6dea249)",body:"La correction introduit des regressions qui cassent l'analyse Thorn. Recommandation : revertir le commit 6dea249.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-16T06:45:02Z"),verified:false},
+  {sha:"6dea24930c52b5aabe89461bf1c89c2c22bdfd52",url:GHURL("6dea24930c52b5aabe89461bf1c89c2c22bdfd52"),msg:"fix: listes locales indépendantes (bug listes partagées 0.1.98)",body:"Nouvelle fonction lst_id() ; la propagation utilise les identifiants au lieu du contenu. Les alias restent partagés, les listes indépendantes le deviennent vraiment.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-16T05:44:07Z"),verified:false},
+  {sha:"f9cee84d77736d897b5ba55fe6f70eb0577d8629",url:GHURL("f9cee84d77736d897b5ba55fe6f70eb0577d8629"),msg:"docs: bug tests_syntaxe — corruption d'etat entre programmes (Rose 0.1.98)",body:"Toutes les listes [\"\"] partagent leur stockage. Ce n'est pas un bug de Thorn, c'est un bug moteur.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-15T22:57:27Z"),verified:false},
+  {sha:"3bdb78889dd51589653471b01a2ad58b73891c79",url:GHURL("3bdb78889dd51589653471b01a2ad58b73891c79"),msg:"docs: bug emission shardee — cause racine identifiee (voie courte 18 chiffres VITESSE)",body:"Le RIR assemble est valide (verif rc=0) : le probleme est dans l'EMISION (aot-rir).",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-15T19:41:04Z"),verified:false},
+  {sha:"9a80d78c5155d0b334efa242c6e44440fe51b537",url:GHURL("9a80d78c5155d0b334efa242c6e44440fe51b537"),msg:"thorn : tests_noyau — newline final + contexte-liste au lieu de contexte-table",body:"Resultat : REUSSIS=165, ECHOUES=0, RESULTAT: OK.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-15T14:50:24Z"),verified:false},
+  {sha:"7bba34ca11f04de97f2456229eb3da7fa2b345be",url:GHURL("7bba34ca11f04de97f2456229eb3da7fa2b345be"),msg:"Thorn : alpha-équivalence avec environnements en chaînes (fix listes partagées 0.1.98)",body:"Les environnements deviennent des chaînes immuables : aucun aliasing. convertible(noy_lam(\"x\",X,x), noy_lam(\"y\",X,y)) → vrai.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-15T13:30:52Z"),verified:false},
+  {sha:"74664414b79c898f96fe3837f6fb1c7921d4e09d",url:GHURL("74664414b79c898f96fe3837f6fb1c7921d4e09d"),msg:"tui: marges au ticker + correction de 3 chiffres dans MENUS_ROSE.md",body:"'90 fonctions' → '113 fonctions', '9 fichiers .ans' → '12 fichiers', '92 lignes' → '102 lignes'.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-15T12:34:52Z"),verified:false},
+  {sha:"6ba162afb5340d48d542c434c63204480bc6e948",url:GHURL("6ba162afb5340d48d542c434c63204480bc6e948"),msg:"docs: bug d'émission shardée — RIR valide mais ELF cassé (dumped core)",body:"Build shardé VITESSE+EXACT (K=4, par=2) : tout est ok sauf l'exécution. BLOQUANT pour l'integration via shards.",name:"Stef302",login:"Stef302",avatar:AVATAR,date:Date.parse("2026-12-15T12:24:36Z"),verified:false}
+ ],
+ extra:[
+  ["213dd939ca951d9fc87b4b9681378f2ca7e3d754","2026-12-12T14:42:03Z","debug : maillon A de la bissection du reset (app qui rend la main immédiatement)"],
+  ["7b1ffff026c945c804f0d2c4c1da0a166cea67ee","2026-12-12T14:22:51Z","calculatrice : Mini Rose ne peut plus crasher au lancement + icône noire"],
+  ["6c10e6e7c46364b0c1a75b8e101ad9a4bf3ab838","2026-12-12T14:12:18Z","docs : complexités algorithmiques du moteur (audit mesuré)"],
+  ["92cb05a24af04c7e06ec0759b4861896329699d2","2026-12-12T14:11:00Z","calculatrice : icône Mini Rose fidèle au logo fourni (rose + 6 symboles visibles)"],
+  ["0d80963f9329a1e0edfedb9a804309849ab1df60","2026-12-12T14:02:30Z","téléchargements : SHA256SUMS à jour (5 empreintes périmées corrigées)"],
+  ["fd6cab44827c36579d9e3ec032b2c28c913821d6","2026-12-12T13:50:52Z","vitesse : boucle canonique native (+9,5 %), cadre par fonction (9 232 -> 1 616 o)"]
+ ],
+ releases:[
+  {tag:"v0.1.98-fix6",name:"Rose v0.1.98-fix6 — collision global/paramètre et comp des sources accentuées",url:"https://github.com/Stef302/Rose/releases/tag/v0.1.98-fix6",published:Date.parse("2026-12-06T19:45:38Z"),pre:false,draft:false,body:"CORR6 : un nom n'est global que dans $principal. Rend désormais fib=610 / carre=25 / somme=3.\nCORR11 : comp encode la longueur de la source en octets.\n\nParité self-host : 143 tests = 141 conformes / 0 divergents / 2 bloqués.\nMoteur arm64 : 3 815 836 o. Version interne 0.1.98.",assets:[{name:"Mini-Rose.nwa",size:3164,dl:3,url:"https://github.com/Stef302/Rose/releases/download/v0.1.98-fix6/Mini-Rose.nwa"}],nAssets:1,dlTotal:3},
+  {tag:"v0.1.98-fix5",name:"Rose 0.1.98 — fix5 : correctif D2 (idx table → Dyn), émetteurs complétés, vrai volume HFS+",url:"https://github.com/Stef302/Rose/releases/tag/v0.1.98-fix5",published:Date.parse("2026-12-06T09:58:52Z"),pre:false,draft:false,body:"## Ce qui change par rapport à fix4\n\n**Correctif D2** : parité self-host **140 conformes / 0 divergents / 2 bloqués sur 142**.\n**Émetteurs C99 / JavaScript / Python complétés.**\n**macOS** : le .dmg embarque un vrai volume HFS+.\n\nMoteur auto-hébergé Linux arm64 recompilé par Rose/C0, sans JIT, sans LLVM, sans Cargo.",assets:[{name:"rose-0.1.98-fix5.vsix",size:74759,dl:1,url:"https://github.com/Stef302/Rose/releases/download/v0.1.98-fix5/rose-0.1.98-fix5.vsix"}],nAssets:1,dlTotal:1},
+  {tag:"v0.1.98-fix3",name:"Rose 0.1.98 — fix3 : compilation self-host ~16% plus rapide",url:"https://github.com/Stef302/Rose/releases/tag/v0.1.98-fix3",published:Date.parse("2026-12-05T13:00:04Z"),pre:false,draft:false,body:"Moteur self-hosté (C0) recompilé : découpes par tranches de 64 caractères, boucle topb->topg réécrite.\n\n136/136 tests RIR identiques au baseline.\nGains : N=4000 4877→4093 ms (~16%). Rebuild C0 : 36:37, pic 3,78 Gio.\n\nAsset : ELF statique ARM64, moteur complet.",assets:[{name:"rose-aarch64-linux-fix3",size:3806472,dl:2,url:"https://github.com/Stef302/Rose/releases/download/v0.1.98-fix3/rose-aarch64-linux-fix3"}],nAssets:1,dlTotal:2}
+ ],
+ tagPairs:[["v0.1.98","758ade3abf881d200c5106194b53604d18211f94"],["v0.1.98-fix6","8552d7c2c3899b9d5603f2cad6a9362e1a4177e4"],["v0.1.98-fix5","0e0e1015be00d0399dcb221a9d9a5df93bdf6609"],["v0.1.98-fix4","0e0e1015be00d0399dcb221a9d9a5df93bdf6609"],["v0.1.98-fix3","e79182cf20bee9c9a68c61d7ada172435dbfb5df"],["v0.1.98-fix2","c4f627904f85e9dc48461a85983abd203a6a65a3"],["v0.1.98-fix1","09980220a083a8920b69d0cc058c3fb63443f1c3"],["v0.1.96","819b5c7efa87555c9e3e3551be51475b9b1e5c20"],["v0.1.95","0e53335746d271b546c50486c79d908e4dfc0d71"],["v0.1.94","e7ea44cf2162c9d74b1c4bbdced9402200d7031e"],["v0.1.93","65ed90db27a7a03f18630e8376d6612be1f0b097"],["v0.1.92","222449a15d8beff43acdbc49f0ec39ee187caf87"],["v0.1.91","a1acc8bb54e8d4cf568618117ced538aed2b9ee9"],["v0.1.90","816fc59acf2e8ab16d21eb42d19b5b6dd4104ce0"],["v0.1.89","e10dcdac19387d741eb00369d9eab484d54ccf87"],["v0.1.88","395976b10917db2e153bbf86c9685df8105f91e4"],["v0.1.87","a743e2e81703fd48b8371011f82ca6ae142b35d4"],["v0.1.86","ba416ea5145e229d1777967491b09c0025d2e6c5"],["v0.1.85","73137ba9deffef887787cd04d7207a17e4c3fb35"],["v0.1.84","7493cd3aca7a096686e45a7cb9ac5b9b459ba379"],["v0.1.83","d7f7ded201d493569874ddaabf777748000ddaa9"],["v0.1.82","c3c5931899f02563bb175cf40e9b4d7bc4f7edc2"],["v0.1.81","909071a1d477168f40caaf0bdbc2b4947238f8fa"],["v0.1.80","a4f4bb0a369cb500f4d9839b49bdc076733145ad"],["v0.1.79","29e0822f9db37ee5578414843433da28e6e3ea9d"],["v0.1.78","eb5d6c97f63f22e9a11632542b2ce8ec0691e3b3"],["v0.1.77","2026ba13d886b0a535b6cbb59da3af82190f8aea"],["v0.1.76","62ab54c91f1778f5c201898abf50607afbabcb8d"],["v0.1.75","8ef12e66c65f0945666d1d1b932b930d864f826c"],["v0.1.74","e14b601bedbfc042b7824ea4217e6d46b9fa7c87"]],
+ languages:{HTML:2144518,Rust:1037738,Python:781034,"C++":696699,Shell:521846,C:418266,JavaScript:329211,Assembly:31179,Swift:19635,PowerShell:15821,Java:13126,Lean:2454,Zig:1647,Makefile:1616,Cuda:514}
+};
+SEED.tags=SEED.tagPairs.map(([n,s])=>({name:n,sha:s,zip:API+"/repos/Stef302/Rose/zipball/refs/tags/"+n,tar:API+"/repos/Stef302/Rose/tarball/refs/tags/"+n}));
+SEED.pool=SEED.commits.map(c=>({sha:c.sha,date:c.date,msg:c.msg,login:c.login,name:c.name}))
+ .concat(SEED.extra.map(([s,d,m])=>({sha:s,date:Date.parse(d),msg:m,login:"Stef302",name:"Stef302"})))
+ .sort((a,b)=>b.date-a.date);
+
+/* ---- utils ---- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmtNum=n=>new Intl.NumberFormat("fr-FR").format(n);
+const pct1=(a,b)=>b?(a/b*100).toFixed(1).replace(".",",")+" %":"—";
+function fmtBytes(n){n=+n||0;if(n<1024)return n+" o";if(n<1048576)return Math.round(n/1024)+" Kio";if(n<1073741824)return (n/1048576).toFixed(1).replace(".",",")+" Mio";return (n/1073741824).toFixed(2).replace(".",",")+" Gio";}
+function relTime(ts){const s=Math.max(0,(Date.now()-ts)/1000);if(s<45)return"à l'instant";const m=Math.floor(s/60);if(m<60)return"il y a "+m+" min";const h=Math.floor(m/60);if(h<24)return"il y a "+h+" h";const j=Math.floor(h/24);if(j===1)return"hier";if(j<30)return"il y a "+j+" j";return new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"short",year:"numeric"}).format(new Date(ts));}
+const fmtD=(ts,o)=>new Intl.DateTimeFormat("fr-FR",o||{day:"numeric",month:"short"}).format(new Date(ts));
+const dayKey=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime();};
+function fmtGap(ms){const h=ms/36e5;if(h<1)return Math.max(1,Math.round(ms/6e4))+" min";if(h<48)return h.toFixed(1).replace(".",",")+" h";return (h/24).toFixed(1).replace(".",",")+" j";}
+function lsGet(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+const dataUri=svg=>"data:image/svg+xml,"+encodeURIComponent(svg).replace(/'/g,"%27");
+function identicon(seed,sha){const h=hashStr((seed||"?")+(sha||""));const cols=["#EDFF00","#B8CC00","#3EC9FF","#FF2E88","#3EFF8E","#FFB300"];
+ const svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='#171A0C'/><polygon points='0,40 20,"+(8+h%12)+" 40,40' fill='"+cols[h%6]+"' opacity='.85'/><polygon points='0,0 "+(14+(h>>4)%16)+",0 0,"+(16+(h>>8)%14)+"' fill='"+cols[(h>>3)%6]+"' opacity='.7'/><polygon points='40,0 40,"+(12+(h>>12)%16)+" "+(24+(h>>16)%10)+",0' fill='"+cols[(h>>6)%6]+"' opacity='.6'/></svg>";
+ return dataUri(svg);}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){try{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok;}catch(e2){return false;}}}
+const LANG_COLORS={HTML:"#e34c26",Rust:"#dea584",Python:"#3572A5","C++":"#f34b7d",Shell:"#89e051",C:"#9b9b9b",JavaScript:"#f1e05a",Assembly:"#c98a2b",Swift:"#F05138",PowerShell:"#4a7ebb",Java:"#b07219",Lean:"#cf429a",Zig:"#ec915c",Makefile:"#6d8086",Cuda:"#76b900",TypeScript:"#3178c6",CSS:"#8257e6",Vue:"#41b883",Autres:"#5c6242"};
+const FALLBACK_COLS=["#3EC9FF","#FF2E88","#3EFF8E","#FFB300","#B8CC00","#f34b7d"];
+const langColor=n=>LANG_COLORS[n]||FALLBACK_COLS[hashStr(n)%FALLBACK_COLS.length];
+function countUp(el,val,fmt){fmt=fmt||fmtNum;const from=+el.dataset.v||0;el.dataset.v=val;
+ if(REDUCED||from===val){el.textContent=fmt(val);return;}
+ const t0=performance.now(),dur=550;
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(val-from)*e));if(k<1)requestAnimationFrame(step);};
+ requestAnimationFrame(step);}
+const ICONS={bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/>',ext:'<path d="M7 17 17 7M9 7h8v8"/>',dl:'<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',star:'<path d="m12 3 2.7 5.6 6.3.9-4.5 4.4 1 6.1-5.5-2.9-5.5 2.9 1-6.1L3 9.5l6.3-.9z"/>',fork:'<circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-2M12 12.5v4"/>',issue:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',branch:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-9 5"/>',tag:'<path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="8" cy="8" r="1.5"/>',box:'<path d="M3 8 12 3l9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',check:'<path d="m4 12 5 5L20 6"/>',x:'<path d="M5 5l14 14M19 5 5 19"/>',undo:'<path d="M4 10h11a5 5 0 0 1 0 10h-3M4 10l4-4m-4 4 4 4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',moon:'<path d="M20 13A8 8 0 1 1 11 4a7 7 0 0 0 9 9z"/>',flame:'<path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-5 3 1 4 3 4 6a7 7 0 0 1-14 0C5 8 10 6 12 2z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const ic=(n,s=15)=>'<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';
+const IC={};for(const k in ICONS)IC[k]=ic(k);
+
+/* ---- état ---- */
+const settings=Object.assign({sound:true,auto:true,interval:90,token:"",follow:true,manualRepo:null,notify:false,depth:300},lsGet(K.set,{}));
+if(![30,60,90,180,300].includes(settings.interval))settings.interval=90;
+if(![100,300,500].includes(settings.depth))settings.depth=300;
+let etags=lsGet(K.etags,{}),seen=lsGet(K.seen,{}),records=lsGet(K.rec,{});
+const state={user:null,repos:[],repo:null,branch:"main",branches:["main"],commits:[],hasMore:false,page:1,
+ releases:[],tags:[],languages:{},vtab:"releases",filter:"",loading:false,loadingRepo:false,loadingMore:false,
+ source:"seed",netError:null,lastSync:0,dataAt:SEED.at,rate:{limit:0,remaining:0,reset:0},newShas:new Set(),rateWarned:false,
+ pool:[],poolPages:0,poolHasMore:true,poolLoading:false,range:"all",dayFilter:null,hourFilter:null,dowFilter:null,catFilter:null,
+ repoLangFilter:null,repoMetric:"size",stats:null,cumMeta:null};
+function initState(){
+ const c=lsGet(K.cache,null);
+ if(c&&c.v===2&&c.repo&&Array.isArray(c.repos)&&c.repos.length){
+  Object.assign(state,{user:c.user,repos:c.repos,repo:c.repo,branch:c.branch||c.repo.branch,branches:c.branches||[c.repo.branch],commits:c.commits||[],hasMore:!!c.hasMore,releases:c.releases||[],tags:c.tags||[],languages:c.languages||{},pool:c.pool||[],poolPages:c.poolPages||0,poolHasMore:c.poolHasMore!==false,dataAt:c.at,source:"cache"});
+ }else{
+  Object.assign(state,{user:SEED.user,repos:SEED.repos,repo:SEED.repos[0],branch:"main",branches:["main"],commits:SEED.commits,hasMore:true,releases:SEED.releases,tags:SEED.tags,languages:SEED.languages,pool:SEED.pool.slice(),poolPages:0,poolHasMore:true,dataAt:SEED.at,source:"seed"});
+ }
+ state.newShas=new Set((seen[state.repo.full]&&seen[state.repo.full].unread)||[]);
+ mergeFeedIntoPool();
+}
+function mergeFeedIntoPool(){
+ const have=new Set(state.pool.map(c=>c.sha));
+ for(const c of state.commits)if(!have.has(c.sha)){state.pool.push({sha:c.sha,date:c.date,msg:c.msg,login:c.login,name:c.name});have.add(c.sha);}
+ state.pool.sort((a,b)=>b.date-a.date);
+ if(state.pool.length>900)state.pool.length=900;
+}
+function persistCache(){state.dataAt=Date.now();
+ lsSet(K.cache,{v:2,at:state.dataAt,user:state.user,repos:state.repos,repo:state.repo,branch:state.branch,branches:state.branches,commits:state.commits.slice(0,60),hasMore:state.hasMore,releases:state.releases,tags:state.tags,languages:state.languages,pool:state.pool.slice(0,600),poolPages:state.poolPages,poolHasMore:state.poolHasMore});}
+
+/* ---- son / toasts / tooltip ---- */
+const AudioFX={ctx:null,
+ unlock(){if(!this.ctx){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC();}catch(e){}}if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});},
+ tone(f,t0,dur,type,vol){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||"square";o.frequency.value=f;const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.05,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05);},
+ play(k){if(!settings.sound||!this.ctx||this.ctx.state!=="running")return;try{
+  if(k==="new"){this.tone(660,0,.12);this.tone(990,.11,.17);}
+  else if(k==="tick"){this.tone(520,0,.07,"sine",.035);}
+  else if(k==="err"){this.tone(170,0,.16,"sawtooth",.04);this.tone(120,.14,.2,"sawtooth",.04);}
+  else if(k==="rec"){this.tone(523,0,.1);this.tone(659,.09,.1);this.tone(784,.18,.22);}
+ }catch(e){}}};
+function toast(msg,type,opt){type=type||"volt";opt=opt||{};
+ const el=document.createElement("div");el.className="toast t-"+type;
+ el.innerHTML='<span class="ticon">'+(type==="ok"?IC.check:type==="err"||type==="warn"?IC.x:IC.bolt)+'</span><p>'+esc(msg)+'</p>'+(opt.label?'<button class="tact">'+esc(opt.label)+'</button>':'')+'<button class="tx" aria-label="Fermer">'+IC.x+'</button>';
+ toastHost.appendChild(el);requestAnimationFrame(()=>el.classList.add("show"));
+ const kill=()=>{el.classList.remove("show");setTimeout(()=>el.remove(),320);};
+ el.querySelector(".tx").onclick=kill;
+ if(opt.label)el.querySelector(".tact").onclick=()=>{if(opt.action)opt.action();kill();};
+ setTimeout(kill,opt.ms||5200);
+ while(toastHost.children.length>4)toastHost.firstChild.remove();}
+const chartTip=$("chartTip");let tipMode=null;
+function showTip(html,x,y){chartTip.innerHTML=html;chartTip.classList.add("show");
+ const w=chartTip.offsetWidth,h=chartTip.offsetHeight;
+ chartTip.style.left=Math.min(innerWidth-w-10,Math.max(8,x+14))+"px";
+ chartTip.style.top=Math.max(8,Math.min(innerHeight-h-10,y-h-12))+"px";}
+function hideTip(){chartTip.classList.remove("show");tipMode=null;}
+document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t){tipMode="attr";showTip(t.getAttribute("data-tip"),e.clientX,e.clientY);}});
+document.addEventListener("mousemove",e=>{if(tipMode==="attr"){const t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(t.getAttribute("data-tip"),e.clientX,e.clientY);else hideTip();}});
+document.addEventListener("mouseout",e=>{if(tipMode==="attr"&&e.target.closest&&e.target.closest("[data-tip]"))hideTip();});
+
+/* ---- réseau ---- */
+function readRate(h){const r=h.get("x-ratelimit-remaining");
+ if(r!==null){state.rate={limit:+h.get("x-ratelimit-limit")||60,remaining:+r,reset:(+h.get("x-ratelimit-reset")||0)*1000};
+  if(state.rate.remaining===8&&!settings.token&&!state.rateWarned){state.rateWarned=true;toast("Plus que 8 requêtes API avant la limite — ajoute un jeton.","warn",{label:"RÉGLAGES",action:()=>openSettings(true)});}}}
+async function ghFetch(path,slim){
+ const url=path.startsWith("http")?path:API+path;
+ const headers={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+ if(settings.token)headers.Authorization="Bearer "+settings.token;
+ const c=etags[url];if(c&&c.e)headers["If-None-Match"]=c.e;
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
+ let res;try{res=await fetch(url,{headers,signal:ctl.signal});}finally{clearTimeout(to);}
+ readRate(res.headers);
+ if(res.status===304&&c)return{data:c.slim?null:c.d,next:!!c.next,notModified:true};
+ if(res.status===403||res.status===429){if(res.headers.get("x-ratelimit-remaining")==="0"||res.status===429){const e=new Error("Limite de requêtes API atteinte.");e.kind="rate";e.reset=(+res.headers.get("x-ratelimit-reset")||0)*1000;throw e;}}
+ if(res.status===404){const e=new Error("Ressource introuvable sur GitHub (404).");e.kind="404";throw e;}
+ if(!res.ok){const e=new Error("Réponse API inattendue (HTTP "+res.status+").");e.kind="http";throw e;}
+ const data=await res.json();
+ const next=/rel="next"/.test(res.headers.get("Link")||"");
+ const et=res.headers.get("ETag");
+ if(et){etags[url]=slim?{e:et,t:Date.now(),next,slim:1}:{e:et,d:data,t:Date.now(),next};saveEtags();}
+ return{data,next,notModified:false};}
+function saveEtags(){const keys=Object.keys(etags);if(keys.length>36){keys.sort((a,b)=>etags[a].t-etags[b].t);keys.slice(0,keys.length-36).forEach(k=>delete etags[k]);}lsSet(K.etags,etags);}
+const normUser=u=>({login:u.login,name:u.name||u.login,avatar:u.avatar_url,bio:u.bio||"",followers:u.followers||0,repos:u.public_repos||0,url:u.html_url,blog:u.blog||"",location:u.location||"",created:Date.parse(u.created_at)});
+const normRepo=r=>({name:r.name,full:r.full_name,desc:r.description||"",lang:r.language,stars:r.stargazers_count||0,forks:r.forks_count||0,issues:r.open_issues_count||0,pushed:Date.parse(r.pushed_at||r.updated_at),created:Date.parse(r.created_at),branch:r.default_branch||"main",license:r.license?(r.license.spdx_id||r.license.name):"",sizeKB:r.size||0,topics:r.topics||[],fork:!!r.fork,archived:!!r.archived,homepage:r.homepage||"",url:r.html_url,clone:r.clone_url,zip:"https://github.com/"+r.full_name+"/archive/refs/heads/"+(r.default_branch||"main")+".zip"});
+function normCommit(c){const msg=(c.commit&&c.commit.message)||"";const parts=msg.split("\n");
+ const a=c.commit&&c.commit.author?c.commit.author:{name:"",date:null};
+ return{sha:c.sha,url:c.html_url,msg:parts[0]||"(sans message)",body:parts.slice(1).join("\n").trim(),name:a.name||"",login:c.author?c.author.login:"",avatar:c.author?c.author.avatar_url:"",date:Date.parse(a.date||(c.commit&&c.commit.committer?c.commit.committer.date:Date.now())),verified:!!(c.commit&&c.commit.verification&&c.commit.verification.verified)};}
+const normRelease=r=>{const assets=(r.assets||[]).map(a=>({name:a.name,size:a.size||0,dl:a.download_count||0,url:a.browser_download_url}));
+ return{tag:r.tag_name,name:r.name||"",url:r.html_url,published:Date.parse(r.published_at||r.created_at),pre:!!r.prerelease,draft:!!r.draft,body:r.body||"",assets,nAssets:assets.length,dlTotal:assets.reduce((s,a)=>s+a.dl,0)};};
+const normTag=t=>({name:t.name,sha:t.commit?t.commit.sha:"",zip:t.zipball_url,tar:t.tarball_url});
+function notifyDesktop(n,first){
+ if(!settings.notify||!("Notification"in window)||Notification.permission!=="granted"||!document.hidden)return;
+ try{const nt=new Notification("⚡ "+n+" nouveau"+(n>1?"x":"")+" commit"+(n>1?"s":"")+" — "+state.repo.name,{body:first,tag:"sfpulse"});
+  nt.onclick=()=>{window.focus();$("commits").scrollIntoView({behavior:"smooth"});nt.close();};}catch(e){}}
+function detectNew(list){
+ if(!list.length||!state.repo)return;
+ const rec=seen[state.repo.full]||{sha:null,unread:[]};const prev=rec.sha;
+ if(prev&&list[0].sha!==prev){
+  const idx=list.findIndex(c=>c.sha===prev);const news=idx===-1?list.slice(0,10):list.slice(0,idx);
+  if(news.length){news.forEach(c=>state.newShas.add(c.sha));rec.unread=[...state.newShas];
+   toast(news.length+" nouveau"+(news.length>1?"x":"")+" commit"+(news.length>1?"s":"")+" sur "+state.repo.name+" ⚡","volt",{label:"VOIR",action:()=>$("commits").scrollIntoView({behavior:"smooth"})});
+   AudioFX.play("new");notifyDesktop(news.length,news[0].msg);}}
+ rec.sha=list[0].sha;seen[state.repo.full]=rec;lsSet(K.seen,seen);}
+async function loadRepoData(){
+ const base="/repos/"+state.repo.full;
+ const jobs=await Promise.allSettled([
+  ghFetch(base+"/commits?sha="+encodeURIComponent(state.branch)+"&per_page=25&page=1"),
+  ghFetch(base+"/releases?per_page=30"),
+  ghFetch(base+"/tags?per_page=30"),
+  ghFetch(base+"/languages"),
+  ghFetch(base+"/branches?per_page=100")]);
+ const[c,rel,tg,lg,br]=jobs;
+ if(c.status!=="fulfilled")throw c.reason;
+ const list=c.value.data.map(normCommit);
+ if(state.branch===state.repo.branch)detectNew(list);
+ state.commits=list;state.hasMore=!!c.value.next;state.page=1;
+ if(rel.status==="fulfilled")state.releases=rel.value.data.map(normRelease).sort((a,b)=>b.published-a.published);
+ if(tg.status==="fulfilled")state.tags=tg.value.data.map(normTag);
+ if(lg.status==="fulfilled")state.languages=lg.value.data||{};
+ if(br.status==="fulfilled"&&Array.isArray(br.value.data)&&br.value.data.length){state.branches=br.value.data.map(b=>b.name);if(!state.branches.includes(state.branch))state.branches.unshift(state.branch);}
+ mergeFeedIntoPool();}
+async function fetchPoolPage(){
+ if(state.poolLoading||!state.poolHasMore||!state.repo)return 0;
+ state.poolLoading=true;renderCoverage();
+ let added=0;
+ try{
+  const p=state.poolPages+1;
+  const res=await ghFetch("/repos/"+state.repo.full+"/commits?sha="+encodeURIComponent(state.branch)+"&per_page=100&page="+p,true);
+  state.poolPages=p;state.poolHasMore=!!res.next;
+  if(!res.notModified&&res.data){
+   const have=new Set(state.pool.map(c=>c.sha));
+   for(const c of res.data){if(!have.has(c.sha)){const a=c.commit&&c.commit.author?c.commit.author:{};
+    state.pool.push({sha:c.sha,date:Date.parse(a.date||Date.now()),msg:(c.commit&&c.commit.message||"").split("\n")[0],login:c.author?c.author.login:"",name:a.name||""});have.add(c.sha);added++;}}
+   state.pool.sort((a,b)=>b.date-a.date);if(state.pool.length>900)state.pool.length=900;
+   persistCache();}
+ }catch(e){if(e.kind==="rate")handleNetError(e,false);else toast("Analyse interrompue : "+(e.message||"réseau"),"warn");state.poolHasMore=state.poolPages>0?state.poolHasMore:true;}
+ state.poolLoading=false;checkRecords();renderStatsAll();renderCoverage();
+ return added;}
+async function ensureDepth(){
+ let guard=0;
+ while(state.pool.length<settings.depth&&state.poolHasMore&&!state.poolLoading&&guard<6){guard++;await fetchPoolPage();}}
+function checkRecords(){
+ if(!state.repo||!state.pool.length)return;
+ const daily={};state.pool.forEach(c=>{const k=dayKey(c.date);daily[k]=(daily[k]||0)+1;});
+ let best={k:0,n:0};for(const k in daily)if(daily[k]>best.n)best={k:+k,n:daily[k]};
+ const rec=records[state.repo.full]||{bestN:0,bestK:0};
+ if(rec.bestN&&best.n>rec.bestN){toast("🏆 Record battu : "+best.n+" commits le "+fmtD(best.k)+" !","volt");AudioFX.play("rec");}
+ records[state.repo.full]={bestN:Math.max(best.n,rec.bestN),bestK:best.n>=rec.bestN?best.k:rec.bestK};lsSet(K.rec,records);}
+function handleNetError(e,manual){
+ const kind=e&&e.kind?e.kind:(e&&e.name==="AbortError"?"timeout":"network");
+ const prev=state.netError?state.netError.kind:null;
+ state.netError={kind,reset:(e&&e.reset)||0,dismissed:false,msg:e&&e.message};
+ if(kind==="rate"&&e.reset)countdown=Math.max(20,Math.ceil((e.reset-Date.now())/1000)+5);
+ if(prev!==kind||manual){
+  if(kind==="rate")toast("Limite API GitHub atteinte — reprise programmée.","err");
+  else if(kind==="network"||kind==="timeout")toast("Connexion impossible — données en cache affichées.","warn");
+  else toast("Erreur : "+((e&&e.message)||"inconnue"),"err");
+  AudioFX.play("err");}}
+async function refresh(manual){
+ if(state.loading)return;
+ state.loading=true;setSpin(true);renderStatus();updateLive();
+ try{
+  const[u,rr]=await Promise.all([ghFetch("/users/"+USER),ghFetch("/users/"+USER+"/repos?sort=pushed&direction=desc&per_page=30&type=owner")]);
+  const repos=rr.data.map(normRepo).sort((a,b)=>b.pushed-a.pushed);
+  if(!repos.length){const e=new Error("Aucun dépôt public trouvé pour Stef302.");e.kind="empty";throw e;}
+  state.user=normUser(u.data);state.repos=repos;
+  let target=settings.follow?repos[0]:(repos.find(x=>x.full===settings.manualRepo)||repos[0]);
+  if(!settings.follow&&!repos.find(x=>x.full===settings.manualRepo)){settings.follow=true;lsSet(K.set,settings);}
+  const changed=!state.repo||state.repo.full!==target.full;const prevName=state.repo?state.repo.name:"";
+  state.repo=target;
+  if(changed){
+   state.branch=target.branch;state.branches=[target.branch];state.commits=[];state.releases=[];state.tags=[];state.languages={};
+   state.hasMore=false;state.page=1;state.loadingRepo=true;state.pool=[];state.poolPages=0;state.poolHasMore=true;
+   state.dayFilter=state.hourFilter=state.dowFilter=state.catFilter=null;state.repoLangFilter=null;
+   state.newShas=new Set((seen[target.full]&&seen[target.full].unread)||[]);
+   if(prevName&&settings.follow)toast("Nouveau projet le plus récent : "+target.name,"info");
+   renderAll();}
+  await loadRepoData();
+  state.source="live";state.netError=null;state.lastSync=Date.now();persistCache();
+  if(manual){AudioFX.play("tick");toast("Données actualisées ⚡","ok");}
+ }catch(e){handleNetError(e,manual);}
+ state.loading=false;state.loadingRepo=false;setSpin(false);countdown=settings.interval;
+ renderAll();renderStatsAll();ensureDepth();}
+async function loadMore(){
+ if(state.loadingMore||!state.hasMore||!state.repo)return;
+ state.loadingMore=true;btnLoadMore.disabled=true;btnLoadMore.textContent="CHARGEMENT…";
+ try{const p=state.page+1;
+  const res=await ghFetch("/repos/"+state.repo.full+"/commits?sha="+encodeURIComponent(state.branch)+"&per_page=25&page="+p);
+  const add=res.data.map(normCommit);const have=new Set(state.commits.map(c=>c.sha));
+  state.commits.push(...add.filter(c=>!have.has(c.sha)));state.page=p;state.hasMore=!!res.next;
+  mergeFeedIntoPool();persistCache();
+ }catch(e){toast("Impossible de charger plus de commits.","err");AudioFX.play("err");}
+ state.loadingMore=false;btnLoadMore.disabled=false;renderCommits();renderActivity();renderStatsAll();}
+async function setBranch(b){
+ if(state.loadingRepo||!state.repo)return;
+ state.branch=b;state.page=1;state.commits=[];state.hasMore=false;state.loadingRepo=true;
+ state.pool=[];state.poolPages=0;state.poolHasMore=true;
+ renderCommits();renderActivity();renderStatus();renderStatsAll();
+ try{const res=await ghFetch("/repos/"+state.repo.full+"/commits?sha="+encodeURIComponent(b)+"&per_page=25&page=1");
+  state.commits=res.data.map(normCommit);state.hasMore=!!res.next;
+  if(b===state.repo.branch)detectNew(state.commits);
+  mergeFeedIntoPool();persistCache();
+ }catch(e){toast("Branche indisponible : "+b,"err");AudioFX.play("err");}
+ state.loadingRepo=false;renderCommits();renderActivity();renderBranchSelect();renderHero();updateTitle();renderStatsAll();ensureDepth();}
+
+/* ---- statistiques ---- */
+function catOf(msg){
+ const m=(msg||"").toLowerCase();
+ if(m.startsWith("revert"))return{label:"REVERT",color:CAT_COLORS.REVERT};
+ const head=(m.split(":")[0]||"").trim();
+ const known={fix:1,feat:1,docs:1,scripts:1,build:1,ci:1,chore:1,thorn:1,tui:1};
+ if(known[head])return{label:head.toUpperCase(),color:CAT_COLORS[head.toUpperCase()]};
+ if((msg||"").includes(":")&&/^[a-zà-ÿ0-9_-]{1,14}$/.test(head))return{label:head.toUpperCase(),color:CAT_COLORS.THORN};
+ return{label:"CODE",color:CAT_COLORS.CODE};}
+function computeStats(){
+ const now=Date.now();
+ const win=state.range==="all"?state.pool:state.pool.filter(c=>c.date>=now-(+state.range)*864e5);
+ const dailyAll={};state.pool.forEach(c=>{const k=dayKey(c.date);dailyAll[k]=(dailyAll[k]||0)+1;});
+ const daily={},hourly=Array(24).fill(0),dow=Array(7).fill(0),cats={},authors={};
+ let night=0,weekend=0;
+ win.forEach(c=>{const d=new Date(c.date);const k=dayKey(c.date);daily[k]=(daily[k]||0)+1;
+  hourly[d.getHours()]++;dow[d.getDay()]++;
+  const cat=catOf(c.msg).label;cats[cat]=(cats[cat]||0)+1;
+  const who=c.login||c.name||"inconnu";authors[who]=(authors[who]||0)+1;
+  if(d.getHours()<6)night++;if(d.getDay()===0||d.getDay()===6)weekend++;});
+ const keys=Object.keys(daily).map(Number).sort((a,b)=>a-b);
+ let best={k:0,n:0},streak=0,maxStreak=0,prevK=null;
+ keys.forEach(k=>{if(daily[k]>best.n)best={k,n:daily[k]};
+  if(prevK!==null&&Math.round((k-prevK)/864e5)===1)streak++;else streak=1;
+  maxStreak=Math.max(maxStreak,streak);prevK=k;});
+ const todayK=dayKey(now),yestK=dayKey(now-864e5);
+ let cur=0,anchor=dailyAll[todayK]?todayK:(dailyAll[yestK]?yestK:null);
+ if(anchor!==null){let k=anchor;while(dailyAll[k]){cur++;k=dayKey(k-864e5);}}
+ let bestAll={k:0,n:0},maxStreakAll=0,st=0,pk=null;
+ Object.keys(dailyAll).map(Number).sort((a,b)=>a-b).forEach(k=>{if(dailyAll[k]>bestAll.n)bestAll={k,n:dailyAll[k]};
+  if(pk!==null&&Math.round((k-pk)/864e5)===1)st++;else st=1;maxStreakAll=Math.max(maxStreakAll,st);pk=k;});
+ const last7=state.pool.filter(c=>c.date>=now-7*864e5).length;
+ const prev7=state.pool.filter(c=>c.date>=now-14*864e5&&c.date<now-7*864e5).length;
+ const last30=state.pool.filter(c=>c.date>=now-30*864e5).length;
+ const prev30=state.pool.filter(c=>c.date>=now-60*864e5&&c.date<now-30*864e5).length;
+ const gaps=[];const sorted=win.slice().sort((a,b)=>b.date-a.date);
+ for(let i=1;i<sorted.length;i++)gaps.push(sorted[i-1].date-sorted[i].date);
+ gaps.sort((a,b)=>a-b);const median=gaps.length?gaps[Math.floor(gaps.length/2)]:0;
+ const peakHour=hourly.indexOf(Math.max(...hourly));
+ const dlTotal=state.releases.reduce((s,r)=>s+(r.dlTotal||0),0);
+ const nAssets=state.releases.reduce((s,r)=>s+(r.nAssets||0),0);
+ let bigAsset=null;state.releases.forEach(r=>(r.assets||[]).forEach(a=>{if(!bigAsset||a.size>bigAsset.size)bigAsset=a;}));
+ const langs=Object.entries(state.languages||{}).sort((a,b)=>b[1]-a[1]);
+ const langTotal=langs.reduce((s,x)=>s+x[1],0);
+ const stars=state.repos.reduce((s,r)=>s+r.stars,0),forks=state.repos.reduce((s,r)=>s+r.forks,0);
+ const pubRels=state.releases.filter(r=>!r.draft);
+ const spanRels=pubRels.length>1?(pubRels[0].published-pubRels[pubRels.length-1].published)/864e5/(pubRels.length-1):0;
+ return{win,daily,dailyAll,hourly,dow,cats,authors,best,bestAll,streak:cur,maxStreak,maxStreakAll,
+  last7,prev7,last30,prev30,median,peakHour,night,weekend,dlTotal,nAssets,bigAsset,langs,langTotal,stars,forks,spanRels,
+  activeDays:keys.length,oldest:state.pool.length?state.pool[state.pool.length-1].date:0,
+  newest:state.pool.length?state.pool[0].date:0};}
+
+/* ---- rendus ---- */
+const statusChip=$("statusChip"),statusTxt=$("statusTxt"),liveChip=$("liveChip"),liveTxt=$("liveTxt"),
+ btnRefresh=$("btnRefresh"),ringFg=$("ringFg"),btnSound=$("btnSound"),icoSoundOn=$("icoSoundOn"),icoSoundOff=$("icoSoundOff"),
+ settingsPop=$("settingsPop"),tokenInput=$("tokenInput"),intervalSelect=$("intervalSelect"),rateInfo=$("rateInfo"),notifyToggle=$("notifyToggle"),
+ netBanner=$("netBanner"),heroSource=$("heroSource"),heroName=$("heroName"),heroDesc=$("heroDesc"),heroTopics=$("heroTopics"),
+ heroStats=$("heroStats"),heroBranch=$("heroBranch"),heroLicense=$("heroLicense"),heroVersion=$("heroVersion"),
+ heroPushed=$("heroPushed"),heroSite=$("heroSite"),aGithub=$("aGithub"),aZip=$("aZip"),tickerTrack=$("tickerTrack"),
+ commitCount=$("commitCount"),newWrap=$("newWrap"),branchSelect=$("branchSelect"),searchInput=$("searchInput"),
+ filterCount=$("filterCount"),commitList=$("commitList"),btnLoadMore=$("btnLoadMore"),endCap=$("endCap"),feedFilters=$("feedFilters"),
+ tabReleases=$("tabReleases"),tabTags=$("tabTags"),versionList=$("versionList"),sparkBox=$("sparkBox"),sparkMeta=$("sparkMeta"),
+ langBar=$("langBar"),langLegend=$("langLegend"),repoCount=$("repoCount"),followWrap=$("followWrap"),repoList=$("repoList"),repoFilterWrap=$("repoFilterWrap"),
+ footSync=$("footSync"),footRate=$("footRate"),toastHost=$("toastHost"),
+ rangeTabs=$("rangeTabs"),depthSelect=$("depthSelect"),coverageTxt=$("coverageTxt"),btnDeep=$("btnDeep"),
+ heatmapBox=$("heatmapBox"),hmPic=$("hmPic"),recordsBox=$("recordsBox"),cumBox=$("cumBox"),cumCount=$("cumCount"),
+ catBox=$("catBox"),catLegend=$("catLegend"),hourBox=$("hourBox"),hourMeta=$("hourMeta"),dowBox=$("dowBox"),dowMeta=$("dowMeta"),
+ langDBox=$("langDBox"),langDLegend=$("langDLegend"),relChartBox=$("relChartBox"),relChartMeta=$("relChartMeta"),relCount2=$("relCount2"),
+ cmpBox=$("cmpBox"),cmpTabs=$("cmpTabs");
+
+function latestVersion(){const r=state.releases.find(x=>!x.draft);return r?r.tag:(state.tags[0]?state.tags[0].name:"");}
+function statusInfo(){
+ if(state.loading)return{t:"SYNC",c:"warn"};
+ if(state.netError){if(state.netError.kind==="rate")return{t:"LIMITE API",c:"err"};
+  if(state.netError.kind==="network"||state.netError.kind==="timeout")return{t:"HORS LIGNE",c:"dim"};return{t:"ERREUR",c:"err"};}
+ if(state.source==="live")return{t:"LIVE",c:"ok"};
+ if(state.source==="cache")return{t:"CACHE",c:"warn"};
+ return{t:"INSTANTANÉ",c:"info"};}
+function renderStatus(){const s=statusInfo();statusChip.className="status s-"+s.c;statusTxt.textContent=s.t;
+ heroSource.innerHTML='<i class="dot d-'+s.c+'"></i>'+s.t;}
+function renderHero(){const r=state.repo;if(!r)return;
+ heroName.textContent=r.name;
+ heroDesc.textContent=r.desc||"Pas de description — le code parle pour lui.";
+ heroTopics.innerHTML=(r.topics||[]).slice(0,8).map(t=>'<span class="topic">#'+esc(t)+'</span>').join("");
+ const stat=(v,l,i)=>'<div class="hstat"><b>'+i+esc(v)+'</b><span>'+l+'</span></div>';
+ heroStats.innerHTML=stat(fmtNum(r.stars),"ÉTOILES",IC.star)+stat(fmtNum(r.forks),"FORKS",IC.fork)+stat(fmtNum(r.issues),"ISSUES OUVERTES",IC.issue)+stat(fmtBytes(r.sizeKB*1024),"TAILLE",IC.box);
+ heroBranch.innerHTML=IC.branch+" "+esc(state.branch||r.branch);
+ heroLicense.innerHTML=IC.tag+" "+esc(r.license||"Sans licence");
+ heroVersion.innerHTML=IC.box+" "+esc(latestVersion()||"aucune version");
+ heroPushed.dataset.ts=r.pushed;heroPushed.textContent=relTime(r.pushed);
+ aGithub.href=r.url;aZip.href=r.zip;
+ if(r.homepage){heroSite.classList.remove("hide");heroSite.href=r.homepage;}else heroSite.classList.add("hide");}
+function renderTicker(){const r=state.repo,s=state.stats;
+ const items=[
+  r?(r.name.toUpperCase()+" ◆ DERNIER PUSH "+relTime(r.pushed).toUpperCase()):"STEF302",
+  "VERSION "+(latestVersion()||"—"),
+  s?(s.last7+" COMMITS / 7 J"):"",
+  s&&s.streak?("SÉRIE "+s.streak+" J 🔥"):"",
+  s?(s.bestAll.n+" COMMITS LE RECORD "+fmtD(s.bestAll.k).toUpperCase()):"",
+  state.releases.length+" RELEASES · "+state.tags.length+" TAGS",
+  s&&s.langs.length?(s.langs[0][0].toUpperCase()+" "+pct1(s.langs[0][1],s.langTotal)):"",
+  "STEF302 ⚡ VEILLE "+(settings.auto?"ACTIVE":"EN PAUSE")].filter(Boolean);
+ const half=items.map(t=>"<span>"+esc(t)+"</span>").join("<i>◆</i>")+"<i>◆</i>";
+ tickerTrack.innerHTML='<div class="tk">'+half+'</div><div class="tk" aria-hidden="true">'+half+'</div>';}
+function renderBranchSelect(){const sig=state.branches.join("|")+"::"+state.branch;
+ if(branchSelect.dataset.sig===sig)return;branchSelect.dataset.sig=sig;
+ branchSelect.innerHTML=state.branches.map(b=>'<option value="'+esc(b)+'"'+(b===state.branch?" selected":"")+">"+esc(b)+"</option>").join("");}
+function dayHead(ts,n){const d=new Date(ts),today=new Date(),y=new Date(Date.now()-864e5);
+ const lab=d.toDateString()===today.toDateString()?"AUJOURD'HUI":d.toDateString()===y.toDateString()?"HIER":new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"short"}).format(d).toUpperCase();
+ return'<div class="cday"><b>'+lab+'</b><span>'+n+" commit"+(n>1?"s":"")+"</span></div>";}
+function commitItem(c){const isNew=state.newShas.has(c.sha);const cat=catOf(c.msg);
+ const body=c.body?'<button class="lnk det" data-action="details">+ Détails</button><pre class="cfull">'+esc(c.body)+"</pre>":"";
+ return'<article class="commit'+(isNew?" isnew":"")+'"><i class="cnode"></i>'+
+ '<span class="cavatar" style="background-image:url(\''+identicon(c.login||c.name,c.sha)+'\')">'+(c.avatar?'<img src="'+esc(c.avatar)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':"")+"</span>"+
+ '<div class="cbody"><p class="cmsg">'+esc(c.msg)+(isNew?'<span class="chip v">NOUVEAU</span>':"")+"</p>"+body+
+ '<div class="cmeta"><span class="chip" style="--cc:'+cat.color+'">'+cat.label+"</span>"+
+ (c.verified?'<span class="chip ok">VÉRIFIÉ</span>':"")+
+ '<span class="who">'+esc(c.name||c.login||"inconnu")+"</span>"+
+ '<time data-ts="'+c.date+'">'+relTime(c.date)+"</time>"+
+ '<button class="sha" data-action="copy-sha" data-sha="'+c.sha+'" title="Copier le SHA complet">'+c.sha.slice(0,7)+" "+IC.copy+"</button>"+
+ '<a class="gh" href="'+esc(c.url)+'" target="_blank" rel="noopener" title="Voir sur GitHub">'+IC.ext+"</a></div></div></article>";}
+const skelRows=n=>Array.from({length:n},(_,i)=>'<div class="sk" style="width:'+(90-i*7)+'%"></div>').join("");
+function renderFeedFilters(){
+ const chips=[];
+ if(state.dayFilter!==null)chips.push('<button class="fchip" data-action="clear-day" title="Retirer ce filtre">◆ '+fmtD(state.dayFilter,{weekday:"short",day:"numeric",month:"short"})+" ✕</button>");
+ if(state.hourFilter!==null)chips.push('<button class="fchip" data-action="clear-hour" title="Retirer ce filtre">◆ '+state.hourFilter+" h ✕</button>");
+ if(state.dowFilter!==null)chips.push('<button class="fchip" data-action="clear-dow" title="Retirer ce filtre">◆ '+["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][state.dowFilter]+" ✕</button>");
+ if(state.catFilter)chips.push('<button class="fchip" data-action="clear-cat" title="Retirer ce filtre">◆ '+esc(state.catFilter)+" ✕</button>");
+ if(chips.length>1)chips.push('<button class="fchip ghost" data-action="clear-all">TOUT EFFACER ✕</button>');
+ feedFilters.innerHTML=chips.join("");}
+function renderCommits(){
+ const total=state.commits.length;
+ commitCount.textContent=total?total+" CHARGÉS":"—";
+ const q=state.filter.trim().toLowerCase();
+ let list=state.commits;
+ if(state.dayFilter!==null)list=list.filter(c=>dayKey(c.date)===state.dayFilter);
+ if(state.hourFilter!==null)list=list.filter(c=>new Date(c.date).getHours()===state.hourFilter);
+ if(state.dowFilter!==null)list=list.filter(c=>new Date(c.date).getDay()===state.dowFilter);
+ if(state.catFilter)list=list.filter(c=>catOf(c.msg).label===state.catFilter);
+ if(q)list=list.filter(c=>(c.msg+" "+c.body+" "+c.name+" "+c.login+" "+c.sha).toLowerCase().includes(q));
+ const filtered=q||state.dayFilter!==null||state.hourFilter!==null||state.dowFilter!==null||state.catFilter;
+ filterCount.textContent=filtered?list.length+"/"+total:"";
+ renderFeedFilters();
+ newWrap.innerHTML=state.newShas.size?'<button class="newbtn" data-action="markread">'+IC.bolt+state.newShas.size+" NOUVEAU"+(state.newShas.size>1?"X":"")+" · MARQUER LUS</button>":"";
+ btnLoadMore.innerHTML=IC.dl+" CHARGER 25 COMMITS DE PLUS";
+ if(state.loadingRepo&&!total){commitList.innerHTML=skelRows(5);btnLoadMore.hidden=true;endCap.hidden=true;return;}
+ if(!list.length){
+  commitList.innerHTML=filtered
+   ?'<div class="empty">'+ic("search",30)+"<b>AUCUN RÉSULTAT</b><p>Aucun commit chargé ne correspond à ces filtres. Charge plus de commits ou élargis les filtres.</p><button class=\"btn tiny ghost\" data-action=\"clear-all\">EFFACER LES FILTRES</button></div>"
+   :'<div class="empty">'+ic("bolt",34)+"<b>AUCUN COMMIT</b><p>Le flux est vide pour cette branche.</p></div>";
+  btnLoadMore.hidden=!state.hasMore;endCap.hidden=true;return;}
+ let html="",lastDay="";
+ for(const c of list){const dk=new Date(c.date).toDateString();
+  if(dk!==lastDay){lastDay=dk;const n=list.filter(x=>new Date(x.date).toDateString()===dk).length;html+=dayHead(c.date,n);}
+  html+=commitItem(c);}
+ commitList.innerHTML=html;
+ btnLoadMore.hidden=!state.hasMore;
+ endCap.hidden=state.hasMore||!total;}
+function mdLite(t){let h=esc(t);h=h.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");h=h.replace(/^#{1,3} (.+)$/gm,'<span class="mdh">$1</span>');return h;}
+function releaseItem(r,latest){
+ const na=r.nAssets??r.assets.length,dl=r.dlTotal??r.assets.reduce((a,x)=>a+x.dl,0);
+ const assets=na?'<button class="lnk" data-action="assets">'+IC.box+" "+na+" fichier"+(na>1?"s":"")+" · "+dl+" téléch. <span class=\"arr\">▾</span></button>"+
+  '<div class="assets">'+r.assets.map(a=>'<div class="asset"><span class="an">'+esc(a.name)+'</span><span class="as">'+fmtBytes(a.size)+'</span><span class="ad">'+IC.dl+a.dl+'</span><a href="'+esc(a.url)+'" target="_blank" rel="noopener" class="abtn" title="Télécharger">'+IC.dl+"</a></div>").join("")+"</div>":"";
+ const body=r.body?'<button class="lnk det" data-action="rdetails">+ Notes de version</button><div class="rbody">'+mdLite(r.body)+"</div>":"";
+ return'<article class="rel'+(latest?" latest":"")+'"><i class="cnode"></i>'+
+ '<div class="rhead"><span class="rtag">'+esc(r.tag)+"</span>"+
+ (latest?'<span class="chip v">DERNIÈRE</span>':"")+(r.pre?'<span class="chip w">PRÉ-RELEASE</span>':"")+(r.draft?'<span class="chip mu">BROUILLON</span>':"")+
+ '<a class="gh" href="'+esc(r.url)+'" target="_blank" rel="noopener" title="Voir la release">'+IC.ext+"</a></div>"+
+ (r.name?'<p class="rname">'+esc(r.name)+"</p>":"")+
+ '<div class="rmeta"><time data-ts="'+r.published+'">'+relTime(r.published)+"</time></div>"+assets+body+"</article>";}
+const tagItem=t=>'<article class="rel tagrow"><i class="cnode"></i><div class="rhead"><span class="rtag">'+esc(t.name)+"</span>"+
+ '<button class="sha" data-action="copy-sha" data-sha="'+t.sha+'" title="Copier le SHA">'+t.sha.slice(0,7)+" "+IC.copy+"</button>"+
+ '<span class="tlinks"><a href="'+esc(t.zip)+'" target="_blank" rel="noopener">ZIP</a><a href="'+esc(t.tar)+'" target="_blank" rel="noopener">TAR</a></span></div></article>';
+function renderVersions(){
+ tabReleases.classList.toggle("on",state.vtab==="releases");tabTags.classList.toggle("on",state.vtab==="tags");
+ tabReleases.innerHTML="RELEASES <b>"+state.releases.length+"</b>";tabTags.innerHTML="TAGS <b>"+state.tags.length+"</b>";
+ if(state.loadingRepo&&!state.releases.length&&!state.tags.length){versionList.innerHTML=skelRows(3);return;}
+ if(state.vtab==="releases"){
+  versionList.innerHTML=state.releases.length?state.releases.map((r,i)=>releaseItem(r,i===0&&!r.draft)).join("")
+   :'<div class="empty">'+ic("tag",34)+"<b>0 RELEASE</b><p>Aucune release publiée.<br>Les tags Git restent suivis dans l'onglet TAGS.</p></div>";
+ }else{
+  versionList.innerHTML=state.tags.length?state.tags.map(tagItem).join("")
+   :'<div class="empty">'+ic("tag",34)+"<b>0 TAG</b><p>Aucune étiquette Git poussée pour l'instant.</p></div>";}}
+function renderActivity(){
+ const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(13-i));return{d,n:0};});
+ const start=days[0].d.getTime();
+ for(const c of state.pool){const idx=Math.round((dayKey(c.date)-start)/864e5);if(idx>=0&&idx<14)days[idx].n++;}
+ const max=Math.max(1,...days.map(x=>x.n)),tot=days.reduce((a,x)=>a+x.n,0);
+ const L=["D","L","M","M","J","V","S"];let bars="";
+ days.forEach((x,i)=>{const h=x.n?Math.max(6,x.n/max*54):2,X=i*20+3,Y=62-h;
+  bars+='<rect x="'+X+'" y="'+Y+'" width="14" height="'+h+'" fill="'+(i===13?"var(--volt-hot)":"var(--volt)")+'" opacity="'+(x.n?(0.45+0.55*x.n/max).toFixed(2):0.18)+'" data-tip="'+esc(x.n+" commit"+(x.n>1?"s":"")+" · "+fmtD(x.d.getTime()))+'"><\/rect>'.replace("<\\/rect>","</rect>")+
+  '<text x="'+(X+7)+'" y="74" text-anchor="middle" class="sl">'+L[x.d.getDay()]+"</text>";});
+ sparkBox.innerHTML='<svg viewBox="0 0 281 78" role="img" aria-label="Commits par jour (14 jours)">'+bars+"</svg>";
+ sparkMeta.innerHTML="<span><b>"+tot+"</b> COMMITS · 14 J</span><span>PIC "+max+"/J</span>";
+ const entries=Object.entries(state.languages||{}).sort((a,b)=>b[1]-a[1]);
+ const totalB=entries.reduce((a,x)=>a+x[1],0);
+ if(!totalB){langBar.innerHTML='<span class="langnone">—</span>';langLegend.innerHTML="";return;}
+ const top=entries.slice(0,6),rest=entries.slice(6).reduce((a,x)=>a+x[1],0);
+ const segs=rest?[...top,["Autres",rest]]:top;
+ langBar.innerHTML=segs.map(([n,b])=>'<i style="width:'+(b/totalB*100).toFixed(2)+"%;background:"+langColor(n)+'" data-tip="'+esc(n+" "+pct1(b,totalB))+'"></i>').join("");
+ langLegend.innerHTML=segs.map(([n,b])=>'<span class="lg"><i style="background:'+langColor(n)+'"></i>'+esc(n)+" <b>"+pct1(b,totalB)+"</b></span>").join("");}
+function renderRepos(){
+ repoCount.textContent=state.repos.length;
+ followWrap.innerHTML='<button class="switch'+(settings.follow?" on":"")+'" data-action="follow-toggle" title="Suivre automatiquement le dépôt le plus récemment poussé"><i></i>SUIVI AUTO</button>'+
+ (settings.follow?"":'<button class="lnk" data-action="unfollow">'+IC.undo+" Dernier</button>");
+ repoFilterWrap.innerHTML=state.repoLangFilter?'<button class="fchip" data-action="clear-lang" title="Retirer le filtre langage">◆ '+esc(state.repoLangFilter)+" ✕</button>":"";
+ let list=state.repos;
+ if(state.repoLangFilter)list=list.filter(r=>r.lang===state.repoLangFilter);
+ repoList.innerHTML=list.length?list.map(r=>{
+  const i=state.repos.indexOf(r);const act=state.repo&&r.full===state.repo.full;
+  return'<button class="repo'+(act?" act":"")+'" data-action="repo" data-full="'+esc(r.full)+'">'+
+  '<span class="rk">'+String(i+1).padStart(2,"0")+"</span>"+
+  '<span class="rm"><b>'+esc(r.name)+(i===0?' <em class="chip v tiny">+ RÉCENT</em>':"")+(r.fork?' <em class="chip mu tiny">FORK</em>':"")+(r.archived?' <em class="chip w tiny">ARCHIVÉ</em>':"")+"</b><small>"+esc(r.desc||"Sans description")+"</small></span>"+
+  '<span class="rx"><time data-ts="'+r.pushed+'">'+relTime(r.pushed)+"</time>"+
+  '<span class="rl">'+(r.lang?'<i style="background:'+langColor(r.lang)+'"></i>'+esc(r.lang):"—")+"</span>"+
+  '<span class="rs">'+IC.star+fmtNum(r.stars)+"</span></span></button>";}).join("")
+  :'<div class="empty">'+ic("search",26)+"<b>AUCUN DÉPÔT</b><p>Aucun dépôt en "+esc(state.repoLangFilter)+".</p></div>";}
+function renderBanner(){
+ if(!state.netError||state.netError.dismissed){netBanner.hidden=true;return;}
+ const e=state.netError;let msg;
+ if(e.kind==="rate")msg="Limite de l'API GitHub atteinte ("+(state.rate.limit||60)+" req/h). Reprise automatique à "+new Date(e.reset||Date.now()+60000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+". Un jeton personnel monte la limite à 5 000 req/h.";
+ else if(e.kind==="network"||e.kind==="timeout")msg="Connexion impossible — affichage des dernières données connues. Nouvel essai à la prochaine synchro.";
+ else msg=e.msg||"Erreur API inattendue.";
+ netBanner.hidden=false;
+ netBanner.innerHTML='<div class="nb-in">'+ic("bolt",20)+"<p>"+esc(msg)+'</p><div class="nb-btns"><button class="btn tiny" data-action="retry">RÉESSAYER</button>'+
+ (e.kind==="rate"?'<button class="btn tiny ghost" data-action="open-token">AJOUTER UN JETON</button>':"")+
+ '<button class="ibtn sm" data-action="dismiss-banner" aria-label="Masquer">'+IC.x+"</button></div></div>";}
+function renderFooter(){
+ footSync.textContent=state.source==="live"&&state.lastSync
+  ?"Dernière synchro : "+new Date(state.lastSync).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})
+  :"Instantané local — "+new Date(state.dataAt).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+ const rt=state.rate.limit?("API : "+state.rate.remaining+"/"+state.rate.limit+" req · reset "+new Date(state.rate.reset).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})):"API : —";
+ footRate.textContent=rt+(settings.token?" · jeton actif ✓":"");rateInfo.textContent=rt;}
+function updateTitle(){document.title=(state.newShas.size?"("+state.newShas.size+") ":"")+"SF PULSE ⚡ Veille GitHub — Stef302";}
+function updateRelTimes(){document.querySelectorAll("time[data-ts]").forEach(el=>{const ts=+el.dataset.ts;if(ts)el.textContent=relTime(ts);});}
+function setSpin(on){btnRefresh.classList.toggle("spinning",on);btnRefresh.disabled=on;}
+
+/* ---- rendus stats ---- */
+function deltaChip(cur,prev){
+ if(!prev&&cur>0)return'<span class="kdelta up">NOUVEAU</span>';
+ if(!prev&&!cur)return'<span class="kdelta eq">=</span>';
+ const p=Math.round((cur-prev)/Math.max(prev,1)*100);
+ if(p>0)return'<span class="kdelta up" title="vs période précédente">▲ '+p+' %</span>';
+ if(p<0)return'<span class="kdelta dn" title="vs période précédente">▼ '+Math.abs(p)+' %</span>';
+ return'<span class="kdelta eq" title="stable">=</span>';}
+function renderKPIs(s){
+ countUp($("kv1"),state.pool.length);
+ $("ks1").textContent=s.oldest?("depuis le "+fmtD(s.oldest,{day:"numeric",month:"short",year:"numeric"})):"—";
+ countUp($("kv2"),s.last7);$("kd2").innerHTML=deltaChip(s.last7,s.prev7);
+ $("ks2").textContent=(s.last7/7).toFixed(1).replace(".",",")+" / jour · 7 j préc. : "+s.prev7;
+ const days14=[...Array(14)].map((_,i)=>{const k=dayKey(Date.now()-(13-i)*864e5);return s.dailyAll[k]||0;});
+ const mx=Math.max(1,...days14);
+ $("kspark2").innerHTML=days14.map((n,i)=>'<rect x="'+(i*4.5)+'" y="'+(22-(n?Math.max(3,n/mx*20):1.5))+'" width="3" height="'+(n?Math.max(3,n/mx*20):1.5)+'" fill="'+(i===13?"#FBFF4D":"#EDFF00")+'" opacity="'+(n?(0.4+0.6*n/mx).toFixed(2):0.2)+'"/>').join("");
+ countUp($("kv3"),s.streak);$("ks3").textContent="jours d'affilée · record "+s.maxStreakAll+" j";
+ countUp($("kv4"),s.last30);$("kd4").innerHTML=deltaChip(s.last30,s.prev30);
+ $("ks4").textContent="30 j préc. : "+s.prev30+" commits";
+ const lv=latestVersion();$("kv5").textContent=lv||"—";$("kv5").dataset.v=0;
+ const lr=state.releases.find(r=>!r.draft);
+ $("ks5").textContent=lr?relTime(lr.published):"aucune release";
+ countUp($("kv6"),s.dlTotal);$("ks6").textContent=s.nAssets+" assets · "+state.releases.length+" releases";
+ countUp($("kv7"),s.langs.length);$("ks7").textContent=s.langs.length?(s.langs[0][0]+" "+pct1(s.langs[0][1],s.langTotal)):"—";
+ countUp($("kv8"),s.stars);$("ks8").textContent=state.repos.length+" dépôts · "+s.forks+" forks";}
+function renderHeatmap(s){
+ const created=state.repo&&state.repo.created?dayKey(state.repo.created):0;
+ const today=new Date();today.setHours(0,0,0,0);
+ const start=new Date(today);const dow=(start.getDay()+6)%7;start.setDate(start.getDate()-dow-77);
+ const max=Math.max(1,...Object.values(s.dailyAll));
+ hmPic.textContent="PIC "+Math.max(0,...Object.values(s.dailyAll))+"/J";
+ let cells="",months="",prevMonth=-1;
+ for(let w=0;w<12;w++){
+  const wd=new Date(start);wd.setDate(wd.getDate()+w*7);
+  const m=wd.getMonth();
+  months+='<span style="grid-column:'+(w+1)+'">'+(m!==prevMonth?fmtD(wd.getTime(),{month:"short"}):"")+"</span>";prevMonth=m;
+  for(let d=0;d<7;d++){
+   const dt=new Date(start);dt.setDate(dt.getDate()+w*7+d);const k=dt.getTime();
+   if(k>today.getTime()){cells+='<span class="hm-f"></span>';continue;}
+   const n=s.dailyAll[k]||0;const pre=created&&k<created;
+   const lvl=n===0?0:(n/max<=.25?1:n/max<=.5?2:n/max<=.75?3:4);
+   const isToday=k===today.getTime();
+   const tip=esc(fmtD(k,{weekday:"long",day:"numeric",month:"long"})+"\n"+n+" commit"+(n>1?"s":"")+(pre?" · avant création":"")+(n?" — clic : filtrer":""));
+   if(n>0&&!pre)cells+='<button class="hm-c l'+lvl+" click"+(isToday?" today":"")+'" data-action="day" data-day="'+k+'" data-tip="'+tip+'" aria-label="'+esc(n+" commits le "+fmtD(k))+'"></button>';
+   else cells+='<span class="hm-c l'+lvl+(pre?" pre":"")+(isToday?" today":"")+'" data-tip="'+tip+'"></span>';}}
+ heatmapBox.innerHTML='<div class="hm"><div class="hm-days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="hm-main"><div class="hm-months">'+months+'</div><div class="hm-grid">'+cells+"</div></div></div>";}
+function renderRecords(s){
+ const rows=[
+  [IC.flame,"MEILLEUR JOUR","<b>"+s.bestAll.n+"</b> commits <small>· "+fmtD(s.bestAll.k)+"</small>"],
+  [IC.clock,"HEURE DE POINTE","<b>"+s.peakHour+" h</b> <small>· "+s.hourly[s.peakHour]+" commits</small>"],
+  [IC.cal,"PART WEEK-END","<b>"+pct1(s.weekend,s.win.length)+"</b>"],
+  [IC.moon,"PART NUIT (0–6 H)","<b>"+pct1(s.night,s.win.length)+"</b>"],
+  [IC.bolt,"PLUS LONGUE SÉRIE","<b>"+s.maxStreakAll+" j</b> <small>d'affilée</small>"],
+  [IC.branch,"MOY. / JOUR ACTIF","<b>"+(s.activeDays?(s.win.length/s.activeDays).toFixed(1).replace(".",","):"0")+"</b> <small>· "+s.activeDays+" j actifs</small>"],
+  [IC.clock,"INTERVALLE MÉDIAN","<b>"+(s.median?fmtGap(s.median):"—")+"</b> <small>entre commits</small>"],
+  [IC.cal,"1ER COMMIT ANALYSÉ","<b>"+(s.oldest?fmtD(s.oldest,{day:"numeric",month:"short",year:"numeric"}):"—")+"</b>"],
+  [IC.tag,"DERNIÈRE RELEASE","<b>"+(state.releases.find(r=>!r.draft)?relTime(state.releases.find(r=>!r.draft).published):"—")+"</b>"],
+  [IC.dl,"TÉLÉCHARGEMENTS","<b>"+fmtNum(s.dlTotal)+"</b> <small>· "+s.nAssets+" assets</small>"],
+  [IC.box,"PLUS GROS ASSET","<b>"+(s.bigAsset?fmtBytes(s.bigAsset.size):"—")+"</b> <small>"+(s.bigAsset?esc(s.bigAsset.name.slice(0,22)):"")+"</small>"],
+  [IC.user,"CONTRIBUTEURS","<b>"+Object.keys(s.authors).length+"</b> <small>· "+esc(Object.entries(s.authors).sort((a,b)=>b[1]-a[1])[0]?.[0]||"—")+"</small>"]];
+ recordsBox.innerHTML=rows.map(([i,l,v])=>'<div class="rec"><span class="rl2">'+i+l+'</span><span class="rv2">'+v+"</span></div>").join("");}
+function renderCumulative(s){
+ const now=Date.now();
+ let startK;
+ if(state.range!=="all")startK=dayKey(now-(+state.range-1)*864e5);
+ else startK=s.oldest?dayKey(s.oldest):dayKey(now);
+ const todayK=dayKey(now);
+ let nDays=Math.round((todayK-startK)/864e5)+1;
+ if(nDays>120){startK=dayKey(now-119*864e5);nDays=120;}
+ if(nDays<2)nDays=2;
+ const days=[];let cum=0;
+ for(let i=0;i<nDays;i++){const k=dayKey(startK+i*864e5);const n=s.dailyAll[k]||0;cum+=n;days.push({k,n,cum});}
+ for(let i=0;i<nDays;i++){const a=Math.max(0,i-6);let sum=0;for(let j=a;j<=i;j++)sum+=days[j].n;days[i].ma=sum/(i-a+1);}
+ const W=640,H=180,pl=38,pr=34,pt=14,pb=24,pw=W-pl-pr,ph=H-pt-pb;
+ const maxC=Math.max(1,days[nDays-1].cum),maxM=Math.max(1,...days.map(d=>d.ma))*1.15;
+ const step=nDays>1?pw/(nDays-1):pw;
+ const X=i=>pl+i*step,YC=v=>pt+ph-(v/maxC)*ph,YM=v=>pt+ph-(v/maxM)*ph;
+ let grid="";for(let g=0;g<=3;g++){const v=Math.round(maxC*g/3),y=YC(v);
+  grid+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="#1C2010" stroke-width="1"/><text x="'+(pl-5)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end" class="axl">'+fmtNum(v)+"</text>";
+  const mv=(maxM*g/3);grid+='<text x="'+(W-pr+5)+'" y="'+(y+3).toFixed(1)+'" class="axl" fill="#3EC9FF">'+mv.toFixed(1).replace(".",",")+"</text>";}
+ let area="M"+pl+" "+(pt+ph),line="",ma="";
+ days.forEach((d,i)=>{const x=X(i).toFixed(1);area+=" L"+x+" "+YC(d.cum).toFixed(1);line+=(i?" L":"M")+x+" "+YC(d.cum).toFixed(1);ma+=(i?" L":"M")+x+" "+YM(d.ma).toFixed(1);});
+ area+=" L"+X(nDays-1).toFixed(1)+" "+(pt+ph)+" Z";
+ let xl="";const nlab=Math.min(5,nDays);
+ for(let i=0;i<nlab;i++){const idx=Math.round(i*(nDays-1)/(nlab-1||1));xl+='<text x="'+X(idx).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="axl">'+fmtD(days[idx].k)+"</text>";}
+ const last=days[nDays-1];
+ cumBox.innerHTML='<svg id="cumSvg" class="chart-svg" data-action="cum" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Cumul des commits">'+
+ '<defs><linearGradient id="gcum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDFF00" stop-opacity=".32"/><stop offset="1" stop-color="#EDFF00" stop-opacity="0"/></linearGradient></defs>'+
+ grid+'<path d="'+area+'" fill="url(#gcum)"/><path d="'+line+'" fill="none" stroke="#EDFF00" stroke-width="2"/>'+
+ '<path d="'+ma+'" fill="none" stroke="#3EC9FF" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+ '<circle cx="'+X(nDays-1).toFixed(1)+'" cy="'+YC(last.cum).toFixed(1)+'" r="4" fill="#FBFF4D"/>'+
+ '<line id="cumCross" x1="0" y1="'+pt+'" x2="0" y2="'+(pt+ph)+'" stroke="#EDFF00" stroke-width="1" opacity="0"/>'+
+ '<circle id="cumDot" r="4.5" fill="none" stroke="#FBFF4D" stroke-width="2" opacity="0"/>'+xl+"</svg>";
+ state.cumMeta={days,pl,step,W};
+ cumCount.textContent=fmtNum(last.cum)+" CUMULÉS";}
+function donut(segs,total,center,sub,action){
+ const R=62,C=2*Math.PI*R;let off=0,paths="";
+ segs.forEach(([label,val,color,key])=>{
+  const len=Math.max(1.5,val/total*C-2);
+  paths+='<circle class="seg" data-action="'+action+'" data-key="'+esc(key)+'" data-tip="'+esc(label+" : "+fmtNum(val)+" ("+pct1(val,total)+")")+'" cx="100" cy="100" r="'+R+'" fill="none" stroke="'+color+'" stroke-width="24" stroke-dasharray="'+len.toFixed(2)+" "+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 100 100)"/>';
+  off+=val/total*C;});
+ return'<svg class="donut" viewBox="0 0 200 200" role="img" aria-label="'+esc(sub)+'">'+
+ '<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="#171A0C" stroke-width="24"/>'+paths+
+ '<text x="100" y="98" text-anchor="middle" class="ctr">'+esc(center)+'</text><text x="100" y="116" text-anchor="middle" class="ctr2">'+esc(sub)+"</text></svg>";}
+function renderDonuts(s){
+ const cats=Object.entries(s.cats).sort((a,b)=>b[1]-a[1]);
+ const totC=cats.reduce((a,x)=>a+x[1],0);
+ if(!totC){catBox.innerHTML="";catLegend.innerHTML='<div class="empty">'+ic("bolt",26)+"<b>VIDE</b><p>Pas de commits dans la fenêtre.</p></div>";}
+ else{
+  const top=cats.slice(0,7),rest=cats.slice(7).reduce((a,x)=>a+x[1],0);
+  const segs=top.map(([l,v])=>[l,v,CAT_COLORS[l]||"#8A9070",l]);
+  if(rest)segs.push(["AUTRES",rest,"#5c6242","AUTRES"]);
+  catBox.innerHTML=donut(segs,totC,fmtNum(totC),"COMMITS","cat");
+  catLegend.innerHTML=segs.map(([l,v,c,k])=>'<button class="dl-row" data-action="cat" data-key="'+esc(k)+'"><i style="background:'+c+'"></i>'+esc(l)+"<b>"+fmtNum(v)+"</b><small>"+pct1(v,totC)+"</small></button>").join("");}
+ const langs=s.langs,totL=s.langTotal;
+ if(!totL){langDBox.innerHTML="";langDLegend.innerHTML='<div class="empty">'+ic("box",26)+"<b>—</b><p>Pas de données de langages.</p></div>";}
+ else{
+  const top=langs.slice(0,7),rest=langs.slice(7).reduce((a,x)=>a+x[1],0);
+  const segs=top.map(([l,v])=>[l,v,langColor(l),l]);
+  if(rest)segs.push(["Autres",rest,langColor("Autres"),"Autres"]);
+  langDBox.innerHTML=donut(segs,totL,fmtBytes(totL).split(" ")[0],fmtBytes(totL).split(" ")[1]+" DE CODE","lang");
+  langDLegend.innerHTML=segs.map(([l,v,c,k])=>'<button class="dl-row" data-action="lang" data-key="'+esc(k)+'"><i style="background:'+c+'"></i>'+esc(l)+"<b>"+pct1(v,totL)+"</b><small>"+fmtBytes(v)+"</small></button>").join("");}}
+function renderHourly(s){
+ const max=Math.max(1,...s.hourly),tot=s.win.length;
+ let bars='<rect x="2" y="8" width="94" height="92" fill="rgba(62,201,255,.05)"/><text x="49" y="16" text-anchor="middle" class="axl" fill="#3EC9FF">NUIT</text>';
+ for(let h=0;h<24;h++){const n=s.hourly[h],bh=n?Math.max(4,n/max*78):2,x=h*16+2,y=100-bh;
+  const col=h<6?"#3EC9FF":"#EDFF00";
+  bars+='<rect class="seg" data-action="hour" data-hour="'+h+'" data-tip="'+esc(h+" h — "+n+" commit"+(n>1?"s":"")+" ("+pct1(n,tot)+") — clic : filtrer")+'" x="'+x+'" y="'+y.toFixed(1)+'" width="12" height="'+bh.toFixed(1)+'" fill="'+col+'" opacity="'+(n?(0.45+0.55*n/max).toFixed(2):0.18)+'" style="cursor:pointer"/>';
+  if(h%3===0)bars+='<text x="'+(x+6)+'" y="112" text-anchor="middle" class="axl">'+h+"h</text>";}
+ hourBox.innerHTML='<svg class="chart-svg" viewBox="0 0 386 118" role="img" aria-label="Commits par heure">'+bars+"</svg>";
+ hourMeta.innerHTML="Pointe à <b style='color:var(--volt)'>"+s.peakHour+" h</b> · "+pct1(s.night,tot)+" la nuit (0–6 h). Clic sur une barre = filtrer le flux.";}
+function renderDow(s){
+ const order=[1,2,3,4,5,6,0],L=["L","M","M","J","V","S","D"],max=Math.max(1,...s.dow),tot=s.win.length;
+ let bars="";
+ order.forEach((d,i)=>{const n=s.dow[d],bh=n?Math.max(4,n/max*74):2,x=i*45+6,y=96-bh;
+  const col=(d===0||d===6)?"#FF2E88":"#EDFF00";
+  bars+='<rect data-action="dow" data-dow="'+d+'" data-tip="'+esc(["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][d]+" — "+n+" commit"+(n>1?"s":"")+" ("+pct1(n,tot)+") — clic : filtrer")+'" x="'+x+'" y="'+y.toFixed(1)+'" width="32" height="'+bh.toFixed(1)+'" fill="'+col+'" opacity="'+(n?(0.45+0.55*n/max).toFixed(2):0.18)+'" style="cursor:pointer"/>'+
+  '<text x="'+(x+16)+'" y="110" text-anchor="middle" class="axl">'+L[i]+"</text>";});
+ dowBox.innerHTML='<svg class="chart-svg" viewBox="0 0 322 116" role="img" aria-label="Commits par jour de semaine">'+bars+"</svg>";
+ dowMeta.innerHTML="Week-end : <b style='color:var(--mag)'>"+pct1(s.weekend,tot)+"</b> · rose = sam/dim. Clic = filtrer le flux.";}
+function renderRelChart(){
+ const rels=state.releases.filter(r=>!r.draft).slice().sort((a,b)=>a.published-b.published);
+ relCount2.textContent=rels.length+" REL.";
+ if(!rels.length){relChartBox.innerHTML='<div class="empty">'+ic("tag",30)+"<b>0 RELEASE</b><p>La cadence apparaîtra dès la première release publiée.</p></div>";relChartMeta.textContent="—";return;}
+ const now=Date.now();
+ const t0=Math.min(rels[0].published,now-30*864e5),t1=now;
+ const W=640,H=150,pl=26,pr=16,base=112;
+ const X=t=>pl+(t-t0)/(t1-t0||1)*(W-pl-pr);
+ const maxDl=Math.max(1,...rels.map(r=>r.dlTotal||0));
+ let g="";
+ for(let i=0;i<=3;i++){const t=t0+(t1-t0)*i/3;g+='<line x1="'+X(t).toFixed(1)+'" y1="18" x2="'+X(t).toFixed(1)+'" y2="'+base+'" stroke="#1C2010"/><text x="'+X(t).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="axl">'+fmtD(t)+"</text>";}
+ g+='<line x1="'+pl+'" y1="'+base+'" x2="'+(W-pr)+'" y2="'+base+'" stroke="#2A2E14" stroke-width="1.5"/>';
+ g+='<line x1="'+X(now).toFixed(1)+'" y1="14" x2="'+X(now).toFixed(1)+'" y2="'+base+'" stroke="#3EC9FF" stroke-dasharray="3 4" opacity=".6"/><text x="'+(X(now)-4).toFixed(1)+'" y="12" text-anchor="end" class="axl" fill="#3EC9FF">AUJ.</text>';
+ rels.forEach((r,i)=>{
+  const x=X(r.published),h=16+Math.log10((r.dlTotal||0)+1)/Math.log10(maxDl+1)*58+(i%2?10:0);
+  const y=base-h,col=r.pre?"#FFB300":"#EDFF00";
+  const tip=esc(r.tag+"\n"+fmtD(r.published,{day:"numeric",month:"short",year:"numeric"})+" · "+(r.nAssets||0)+" fichier(s) · "+(r.dlTotal||0)+" téléch.\nClic : ouvrir les versions");
+  g+='<line x1="'+x.toFixed(1)+'" y1="'+base+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+col+'" stroke-width="2" opacity=".55"/>'+
+  '<circle data-action="openrel" data-tip="'+tip+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i===rels.length-1?7:5)+'" fill="'+col+'" style="cursor:pointer"'+(i===rels.length-1?' stroke="#FBFF4D" stroke-width="2"':"")+"/>";});
+ relChartBox.innerHTML='<svg class="chart-svg" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Cadence des releases">'+g+"</svg>";
+ const s=state.stats;
+ const span=s&&s.spanRels?("1 release / "+s.spanRels.toFixed(1).replace(".",",")+" j"):"—";
+ relChartMeta.innerHTML="Hauteur = téléchargements (log) · <b style='color:var(--volt)'>"+span+"</b> · volt = stable, ambre = pré-release.";}
+function renderComparator(){
+ const m=state.repoMetric;
+ cmpTabs.querySelectorAll(".cmp-tab").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ let rows=state.repos.slice();
+ if(m==="size")rows.sort((a,b)=>b.sizeKB-a.sizeKB);
+ else if(m==="stars")rows.sort((a,b)=>b.stars-a.stars);
+ else rows.sort((a,b)=>b.pushed-a.pushed);
+ rows=rows.slice(0,8);
+ const maxV=Math.max(1,...rows.map(r=>m==="size"?r.sizeKB:m==="stars"?r.stars:(Date.now()-r.pushed)/864e5));
+ cmpBox.innerHTML=rows.map(r=>{
+  const act=state.repo&&r.full===state.repo.full;
+  let w,val,col;
+  if(m==="size"){w=Math.sqrt(r.sizeKB/maxV)*100;val=fmtBytes(r.sizeKB*1024);col=langColor(r.lang||"Autres");}
+  else if(m==="stars"){w=r.stars/maxV*100;val=r.stars+" ★";col="#EDFF00";}
+  else{const d=(Date.now()-r.pushed)/864e5;w=Math.min(100,d/60*100);val=relTime(r.pushed).replace("il y a ","");col=d<7?"#EDFF00":d<30?"#FFB300":"#5c6242";}
+  return'<button class="cmp-row'+(act?" act":"")+'" data-action="repo" data-full="'+esc(r.full)+'" data-tip="'+esc(r.name+" — "+val)+'">'+
+  '<span class="cmp-name"><i style="background:'+langColor(r.lang||"Autres")+'"></i>'+esc(r.name)+"</span>"+
+  '<span class="cmp-track"><span class="cmp-bar" data-w="'+Math.max(1.5,w).toFixed(1)+'" style="background:'+col+'"></span></span>'+
+  '<span class="cmp-val">'+esc(val)+"</span></button>";}).join("");
+ requestAnimationFrame(()=>cmpBox.querySelectorAll(".cmp-bar").forEach(b=>{b.style.width=b.dataset.w+"%";}));}
+function renderCoverage(){
+ const s=state.stats;
+ coverageTxt.innerHTML="<b>"+fmtNum(state.pool.length)+"</b> commits analysés"+(s&&s.oldest?" · depuis "+fmtD(s.oldest,{day:"numeric",month:"short",year:"numeric"}):"")+" · "+state.poolPages+" page"+(state.poolPages>1?"s":"");
+ btnDeep.disabled=state.poolLoading||!state.poolHasMore;
+ btnDeep.textContent=state.poolLoading?"ANALYSE…":(state.poolHasMore?"ANALYSER +100":"TOUT ANALYSÉ ✓");
+ depthSelect.value=String(settings.depth);}
+function renderStatsAll(){
+ state.stats=computeStats();const s=state.stats;
+ renderKPIs(s);renderHeatmap(s);renderRecords(s);renderCumulative(s);renderDonuts(s);
+ renderHourly(s);renderDow(s);renderRelChart();renderComparator();renderCoverage();renderTicker();
+ rangeTabs.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.range===String(state.range)));}
+function renderAll(){renderHero();renderTicker();renderBranchSelect();renderCommits();renderVersions();renderActivity();renderRepos();renderStatus();renderBanner();renderFooter();updateTitle();updateLive();}
+
+/* ---- horloge ---- */
+let countdown=settings.interval,tickN=0;
+function updateLive(){
+ liveTxt.textContent=state.loading?"SYNC…":(settings.auto?"LIVE · "+countdown+"s":"PAUSE");
+ liveChip.classList.toggle("paused",!settings.auto);
+ btnRefresh.classList.toggle("off",!settings.auto);
+ ringFg.style.strokeDashoffset=settings.auto?String(81.68*(1-Math.max(0,countdown)/settings.interval)):"0";}
+function startTick(){setInterval(()=>{tickN++;
+ if(!document.hidden&&settings.auto&&!state.loading){countdown--;if(countdown<=0){countdown=settings.interval;refresh(false);}}
+ updateLive();if(tickN%30===0)updateRelTimes();},1000);}
+
+/* ---- actions ---- */
+function openSettings(force){settingsPop.hidden=force?false:!settingsPop.hidden;
+ if(!settingsPop.hidden){tokenInput.value=settings.token;intervalSelect.value=String(settings.interval);notifyToggle.checked=settings.notify;renderFooter();}}
+function saveToken(){settings.token=tokenInput.value.trim();lsSet(K.set,settings);etags={};lsSet(K.etags,etags);
+ toast(settings.token?"Jeton enregistré — 5 000 req/h.":"Jeton retiré.","ok");settingsPop.hidden=true;refresh(false);}
+function markRead(){if(state.repo){const rec=seen[state.repo.full]||{sha:state.commits[0]?state.commits[0].sha:null,unread:[]};rec.unread=[];seen[state.repo.full]=rec;lsSet(K.seen,seen);}
+ state.newShas.clear();renderCommits();updateTitle();toast("Commits marqués comme lus.","ok");}
+function applyFeedFilter(kind,val,label){
+ if(kind==="day")state.dayFilter=val;
+ if(kind==="hour")state.hourFilter=val;
+ if(kind==="dow")state.dowFilter=val;
+ if(kind==="cat")state.catFilter=val;
+ AudioFX.play("tick");renderCommits();
+ toast("Filtre appliqué : "+label+" — le flux est mis à jour.","info",{label:"VOIR",action:()=>$("commits").scrollIntoView({behavior:"smooth"})});
+ $("commits").scrollIntoView({behavior:"smooth"});}
+function doExport(){
+ const s=state.stats||computeStats();
+ const payload={site:"SF PULSE",exportedAt:new Date().toISOString(),user:state.user,repo:state.repo,branch:state.branch,
+  latestVersion:latestVersion(),stats:{commitsAnalysed:state.pool.length,last7:s.last7,last30:s.last30,streak:s.streak,maxStreak:s.maxStreakAll,bestDay:{date:s.bestAll.k?new Date(s.bestAll.k).toISOString():null,n:s.bestAll.n},peakHour:s.peakHour,weekendShare:s.win.length?s.weekend/s.win.length:0,nightShare:s.win.length?s.night/s.win.length:0,medianGapMs:s.median,downloads:s.dlTotal},
+  commits:state.commits,pool:state.pool,releases:state.releases,tags:state.tags,languages:state.languages};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="sf-pulse-"+(state.repo?state.repo.name:"stef302")+"-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast("Export JSON téléchargé (stats incluses).","ok");}
+function doSummary(){const r=state.repo;if(!r)return;const s=state.stats||computeStats();
+ const lines=["# "+r.name+" — veille SF PULSE ("+new Date().toLocaleString("fr-FR")+")",
+  "Dernière version : "+(latestVersion()||"—"),"Dernier push : "+relTime(r.pushed),"Branche : "+state.branch,
+  "7 jours : "+s.last7+" commits ("+(s.last7/7).toFixed(1).replace(".",",")+"/j) · série : "+s.streak+" j",
+  "Record : "+s.bestAll.n+" commits le "+(s.bestAll.k?fmtD(s.bestAll.k,{day:"numeric",month:"long",year:"numeric"}):"—"),
+  "Téléchargements : "+s.dlTotal,"","## Derniers commits",
+  ...state.commits.slice(0,5).map(c=>"- "+c.sha.slice(0,7)+" "+c.msg+" ("+relTime(c.date)+")"),"",r.url];
+ copyText(lines.join("\n")).then(ok=>toast(ok?"Résumé Markdown copié (stats incluses).":"Copie impossible.",ok?"ok":"err"));}
+
+document.addEventListener("click",e=>{
+ if(!settingsPop.hidden&&!e.target.closest("#settingsPop")&&!e.target.closest("#btnSettings"))settingsPop.hidden=true;
+ const t=e.target.closest("[data-action]");if(!t)return;
+ const a=t.dataset.action;
+ switch(a){
+  case"refresh":case"retry":refresh(true);break;
+  case"toggle-live":settings.auto=!settings.auto;lsSet(K.set,settings);countdown=settings.interval;updateLive();renderTicker();toast(settings.auto?"Veille automatique activée.":"Veille automatique en pause.","info");break;
+  case"toggle-sound":settings.sound=!settings.sound;lsSet(K.set,settings);
+   icoSoundOn.classList.toggle("hide",!settings.sound);icoSoundOff.classList.toggle("hide",settings.sound);
+   btnSound.setAttribute("aria-pressed",String(settings.sound));if(settings.sound)AudioFX.play("tick");
+   toast(settings.sound?"Son activé.":"Son coupé.","info");break;
+  case"open-settings":openSettings();break;
+  case"open-token":openSettings(true);tokenInput.focus();break;
+  case"save-token":saveToken();break;
+  case"clear-token":tokenInput.value="";saveToken();break;
+  case"clear-cache":
+   if(t.dataset.armed){try{Object.values(K).forEach(k=>localStorage.removeItem(k));}catch(err){}location.reload();}
+   else{t.dataset.armed="1";t.textContent="CONFIRMER ? (RECHARGE)";setTimeout(()=>{if(document.body.contains(t)){delete t.dataset.armed;t.textContent="Vider le cache local";}},3000);}
+   break;
+  case"dismiss-banner":if(state.netError)state.netError.dismissed=true;renderBanner();break;
+  case"copy-clone":if(state.repo)copyText("git clone "+state.repo.clone).then(ok=>toast(ok?"Commande git clone copiée.":"Copie impossible.",ok?"ok":"err"));break;
+  case"copy-sha":copyText(t.dataset.sha).then(ok=>{toast(ok?"SHA "+t.dataset.sha.slice(0,7)+" copié.":"Copie impossible.",ok?"ok":"err");
+   if(ok){t.classList.add("did");setTimeout(()=>t.classList.remove("did"),900);}});break;
+  case"copy-summary":doSummary();break;
+  case"export":doExport();break;
+  case"markread":markRead();break;
+  case"loadmore":loadMore();break;
+  case"clear-filter":searchInput.value="";state.filter="";renderCommits();break;
+  case"clear-day":state.dayFilter=null;renderCommits();break;
+  case"clear-hour":state.hourFilter=null;renderCommits();break;
+  case"clear-dow":state.dowFilter=null;renderCommits();break;
+  case"clear-cat":state.catFilter=null;renderCommits();break;
+  case"clear-all":state.dayFilter=state.hourFilter=state.dowFilter=state.catFilter=null;searchInput.value="";state.filter="";renderCommits();break;
+  case"clear-lang":state.repoLangFilter=null;renderRepos();break;
+  case"tab":state.vtab=t.dataset.tab;renderVersions();break;
+  case"details":case"rdetails":{const art=t.closest("article");if(!art)break;
+   const box=art.querySelector(a==="details"?".cfull":".rbody");if(!box)break;
+   const open=box.classList.toggle("open");t.textContent=open?"− Réduire":(a==="details"?"+ Détails":"+ Notes de version");break;}
+  case"assets":{const art=t.closest("article");if(!art)break;const box=art.querySelector(".assets");if(!box)break;
+   const open=box.classList.toggle("open");t.classList.toggle("open",open);break;}
+  case"repo":{const full=t.dataset.full;
+   if(state.repo&&full===state.repo.full){$("projet").scrollIntoView({behavior:"smooth"});break;}
+   settings.follow=false;settings.manualRepo=full;lsSet(K.set,settings);AudioFX.play("tick");refresh(false);break;}
+  case"follow-toggle":
+   if(settings.follow){settings.follow=false;settings.manualRepo=state.repo?state.repo.full:null;lsSet(K.set,settings);renderRepos();toast("Suivi auto désactivé — dépôt épinglé.","info");}
+   else{settings.follow=true;settings.manualRepo=null;lsSet(K.set,settings);refresh(false);}break;
+  case"unfollow":settings.follow=true;settings.manualRepo=null;lsSet(K.set,settings);refresh(false);break;
+  case"range":state.range=t.dataset.range;AudioFX.play("tick");renderStatsAll();break;
+  case"deep":fetchPoolPage().then(n=>{if(n>0)toast(n+" commits de plus analysés 📊","ok");});break;
+  case"day":applyFeedFilter("day",+t.dataset.day,fmtD(+t.dataset.day,{weekday:"long",day:"numeric",month:"long"}));break;
+  case"hour":applyFeedFilter("hour",+t.dataset.hour,t.dataset.hour+" h");break;
+  case"dow":applyFeedFilter("dow",+t.dataset.dow,["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][+t.dataset.dow]);break;
+  case"cat":applyFeedFilter("cat",t.dataset.key,t.dataset.key);break;
+  case"lang":state.repoLangFilter=t.dataset.key;renderRepos();AudioFX.play("tick");
+   toast("Dépôts filtrés : "+t.dataset.key,"info",{label:"VOIR",action:()=>$("depots").scrollIntoView({behavior:"smooth"})});
+   $("depots").scrollIntoView({behavior:"smooth"});break;
+  case"metric":state.repoMetric=t.dataset.m;renderComparator();break;
+  case"openrel":state.vtab="releases";renderVersions();$("versions").scrollIntoView({behavior:"smooth"});AudioFX.play("tick");break;
+  case"cum":{const m=state.cumMeta;if(!m)break;const svg=t.getBoundingClientRect();
+   const vx=(e.clientX-svg.left)/svg.width*m.W;const idx=Math.max(0,Math.min(m.days.length-1,Math.round((vx-m.pl)/m.step)));
+   const d=m.days[idx];if(d.n>0)applyFeedFilter("day",d.k,fmtD(d.k,{weekday:"long",day:"numeric",month:"long"}));break;}
+ }});
+document.addEventListener("mousemove",e=>{
+ const svg=e.target.closest&&e.target.closest("#cumSvg");
+ const m=state.cumMeta;
+ if(!svg||!m){if(tipMode==="cum")hideTip();return;}
+ const r=svg.getBoundingClientRect();const vx=(e.clientX-r.left)/r.width*m.W;
+ const idx=Math.max(0,Math.min(m.days.length-1,Math.round((vx-m.pl)/m.step)));
+ const d=m.days[idx];const x=m.pl+idx*m.step;
+ const cross=svg.querySelector("#cumCross"),dot=svg.querySelector("#cumDot");
+ if(cross){cross.setAttribute("x1",x);cross.setAttribute("x2",x);cross.setAttribute("opacity",".5");}
+ if(dot){const maxC=Math.max(1,m.days[m.days.length-1].cum);const y=14+142-(d.cum/maxC)*142;
+  dot.setAttribute("cx",x);dot.setAttribute("cy",y.toFixed(1));dot.setAttribute("opacity","1");}
+ tipMode="cum";
+ showTip("<b>"+fmtD(d.k,{weekday:"short",day:"numeric",month:"short"})+"</b>\n+"+d.n+" ce jour · cumul "+fmtNum(d.cum)+"\nmoy. 7 j : "+d.ma.toFixed(1).replace(".",",")+(d.n?"\nclic : filtrer ce jour":""),e.clientX,e.clientY);});
+searchInput.addEventListener("input",()=>{state.filter=searchInput.value;renderCommits();});
+branchSelect.addEventListener("change",()=>setBranch(branchSelect.value));
+intervalSelect.addEventListener("change",()=>{settings.interval=+intervalSelect.value||90;lsSet(K.set,settings);
+ countdown=Math.min(countdown,settings.interval);updateLive();renderTicker();});
+depthSelect.addEventListener("change",()=>{settings.depth=+depthSelect.value||300;lsSet(K.set,settings);renderCoverage();ensureDepth();});
+notifyToggle.addEventListener("change",async()=>{
+ if(notifyToggle.checked){
+  if(!("Notification"in window)){toast("Notifications non supportées par ce navigateur.","warn");notifyToggle.checked=false;return;}
+  let perm=Notification.permission;
+  if(perm!=="granted")perm=await Notification.requestPermission();
+  if(perm!=="granted"){toast("Permission refusée — notifications désactivées.","warn");notifyToggle.checked=false;settings.notify=false;lsSet(K.set,settings);return;}
+  settings.notify=true;toast("Notifications bureau activées 🔔","ok");
+ }else{settings.notify=false;toast("Notifications bureau désactivées.","info");}
+ lsSet(K.set,settings);});
+tokenInput.addEventListener("keydown",e=>{if(e.key==="Enter")saveToken();});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){settingsPop.hidden=true;hideTip();return;}
+ const tag=(e.target.tagName||"").toLowerCase();
+ if(tag==="input"||tag==="select"||tag==="textarea"||e.target.isContentEditable)return;
+ if(e.key==="/"){e.preventDefault();searchInput.focus();}
+ else if(e.key==="r"||e.key==="R")refresh(true);
+ else if(e.key==="s"||e.key==="S")$("stats").scrollIntoView({behavior:"smooth"});
+ else if(e.key==="m"||e.key==="M"){const b=$("btnSound");if(b)b.click();}});
+document.addEventListener("pointerdown",()=>AudioFX.unlock(),{passive:true});
+document.addEventListener("keydown",()=>AudioFX.unlock());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&settings.auto&&state.lastSync&&Date.now()-state.lastSync>settings.interval*1000)refresh(false);});
+window.addEventListener("online",()=>{toast("Connexion rétablie — synchronisation.","info");refresh(false);});
+window.addEventListener("offline",()=>{state.netError={kind:"network",dismissed:false};renderStatus();renderBanner();});
+function buildObservers(){
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{threshold:.06});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+ const nio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id));}),{rootMargin:"-40% 0px -55% 0px"});
+ ["projet","commits","versions","depots","stats"].forEach(id=>{const el=$(id);if(el)nio.observe(el);});}
+
+/* ---- init ---- */
+initState();
+icoSoundOn.classList.toggle("hide",!settings.sound);icoSoundOff.classList.toggle("hide",settings.sound);
+btnSound.setAttribute("aria-pressed",String(settings.sound));
+buildObservers();
+renderAll();renderStatsAll();
+startTick();
+refresh(false);
+if(document.documentElement.classList.contains("stats-embed")){
+ const reportHeight=()=>window.parent.postMessage({type:"sf-pulse-height",height:document.documentElement.scrollHeight},"*");
+ new ResizeObserver(reportHeight).observe(document.body);
+ reportHeight();
+}
+</script>
+</body>
+</html>
